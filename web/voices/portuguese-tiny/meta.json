@@ -41,11 +41,6 @@
   "meta_bytes": 416,
   "n_tensors": 46
  },
- "checkpoints": {
-  "duration": "artifacts/voices/pt_BR-tiny/duration/duration-student.pt",
-  "acoustic": "artifacts/voices/pt_BR-tiny/joint/latent-student.pt",
-  "decoder": "artifacts/voices/pt_BR-tiny/joint/decoder-student.pt"
- },
  "front": "front_f16.bin",
  "front_widened_sha256": "19cf83cc9c769a3c60ebf59e98cb8730ece862fcda9afef020b7e8a2c3532114",
  "dec": "dec_f16.bin",

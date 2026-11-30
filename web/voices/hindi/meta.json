@@ -40,10 +40,5 @@
   "weight_floats": 639528,
   "meta_bytes": 416,
   "n_tensors": 46
- },
- "checkpoints": {
-  "duration": "artifacts/frozen-four-restore/saanotts-preserved-six-checkpoints-20260702/hindi-pratham-a5-a23-a103/checkpoints/duration.pt",
-  "acoustic": "artifacts/frozen-four-restore/saanotts-preserved-six-checkpoints-20260702/hindi-pratham-a5-a23-a103/checkpoints/acoustic.pt",
-  "decoder": "artifacts/frozen-four-restore/saanotts-preserved-six-checkpoints-20260702/hindi-pratham-a5-a23-a103/checkpoints/decoder.pt"
  }
 }

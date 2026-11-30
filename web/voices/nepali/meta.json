@@ -40,10 +40,5 @@
   "weight_floats": 639528,
   "meta_bytes": 416,
   "n_tensors": 46
- },
- "checkpoints": {
-  "duration": "artifacts/frozen-four-restore/saanotts-preserved-six-checkpoints-20260702/nepali-chitwan-a5-a16-a91/checkpoints/duration.pt",
-  "acoustic": "artifacts/frozen-four-restore/saanotts-preserved-six-checkpoints-20260702/nepali-chitwan-a5-a16-a91/checkpoints/acoustic.pt",
-  "decoder": "artifacts/frozen-four-restore/saanotts-preserved-six-checkpoints-20260702/nepali-chitwan-a5-a16-a91/checkpoints/decoder.pt"
  }
 }

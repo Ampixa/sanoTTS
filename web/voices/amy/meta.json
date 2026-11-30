@@ -40,10 +40,5 @@
   "weight_floats": 1000321,
   "meta_bytes": 416,
   "n_tensors": 46
- },
- "checkpoints": {
-  "duration": "artifacts/sub10m-search/root-a-piper-vits/en_US-amy-medium-retrain-20260712/a5-duration/duration-student.pt",
-  "acoustic": "artifacts/sub10m-search/root-a-piper-vits/en_US-amy-medium-retrain-20260712/e2-wide192-ac64-joint/latent-student.pt",
-  "decoder": "artifacts/sub10m-search/root-a-piper-vits/en_US-amy-medium-retrain-20260712/e2-wide192-ac64-joint/decoder-student.pt"
  }
 }

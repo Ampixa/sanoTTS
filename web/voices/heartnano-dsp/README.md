@@ -2,7 +2,7 @@
 
 This is the **sanotts 0.5.7 `heart-nano` voice**: 104,215 parameters (duration
 14,746 + acoustic 42,235 + harmonic-plus-noise decoder 47,234), English,
-24 kHz, distilled from Kokoro-82M `af_heart`. `web/index.html` plays it as
+24 kHz, in the voice of Kokoro-82M `af_heart`. `web/index.html` plays it as
 `heart-nano` through `web/heartnano_dsp.js`, a plain-JavaScript port of the
 Python package (`sanotts/nano.py` local-feature front end and
 `sanotts/nano_dsp.py` decoder).
@@ -17,7 +17,7 @@ deployed older copies of the page keep working.
 |---|---|---|---|
 | `front_q8.bin` | 75,504 | `a8681189df2e8299800c56179b66d8c274cc6756cee2114492ef9b6898354acb` | int8 front end (durations + acoustic model), **byte-identical** to the package's `front_q8.bin` |
 | `dsp_decoder_f32.bin` | 188,936 | `c453281fb2b408ec93af079e12838fd343857fb41b54397a10e77d1947b2ba15` | the 34 float tensors of the package's `dsp_decoder.npz` (47,234 floats), little-endian float32, concatenated; lossless (the npz stores float32) |
-| `meta.json` | 8,723 | `57384535034491910feb3f1cf30faec5b345a9f50e0bf7a1f38560d868a790d1` | byte offsets and shapes from `nano_q8_meta.h` (`offsets`), the tensor table (`dsp_tensors`: name, shape, float offset), the decoder's integer fields (`dsp_config`), blob sizes and sha256s, the synthesis seed, and the source hashes (`source`) |
+| `meta.json` | 8,423 | `622e51670782653dbe793ba5e66832774db7992c26a930016d5dac475ef19224` | byte offsets and shapes from `nano_q8_meta.h` (`offsets`), the tensor table (`dsp_tensors`: name, shape, float offset), the decoder's integer fields (`dsp_config`), blob sizes and sha256s, the synthesis seed, and the source hashes (`source`) |
 
 The page checks both blobs' size and sha256 against `meta.json` when it
 fetches them (`fetchVoiceFile`), and `SaanoNanoDsp.createVoice` re-checks sizes,
@@ -39,11 +39,6 @@ that package's `meta.json`:
 | `front_q8.bin` | `a8681189df2e8299800c56179b66d8c274cc6756cee2114492ef9b6898354acb` |
 | `nano_q8_meta.h` | `fb6298b5d2cb595139151796374e32d87532f05f6b7340d942f2d963e68d5692` |
 | `dsp_decoder.npz` | `caca0d0ab83ff2b774e61d28bd5dd409e053ba9f8632b48a3f1c8a003fc44029` |
-
-Lineage (from the package's `meta.json`): heartnanos front end (k3 local
-features) + harmonic-plus-noise decoder hn-s48 (ControlNet dim 48, 80
-harmonics with minimum-phase phases, 512-point noise), 65k steps, EMA;
-exported 2026-11-24.
 
 This folder is not yet mirrored under `web/voices/heartnano-dsp/` on Hugging
 Face. The page tries Hugging Face first and falls back to GitHub, then to this
@@ -77,4 +72,4 @@ row; the decoder alone (JS on the package's mel) was within 8.2e-8 of
 ## Licence
 
 GPL-3.0-or-later, as the rest of `ampixa/sanoTTS` (see the repository
-`LICENSE`). The teacher, Kokoro-82M, is Apache-2.0.
+`LICENSE`). The source voice, Kokoro-82M `af_heart`, is Apache-2.0.

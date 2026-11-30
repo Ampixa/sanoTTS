@@ -41,11 +41,6 @@
   "meta_bytes": 416,
   "n_tensors": 46
  },
- "checkpoints": {
-  "duration": "artifacts/voices/zh_CN/duration/duration-student.pt",
-  "acoustic": "artifacts/voices/zh_CN/joint/latent-student.pt",
-  "decoder": "artifacts/voices/zh_CN/joint/decoder-student.pt"
- },
  "phoneme_type": "pinyin",
  "phoneme_id_map": {
   "_": 0,

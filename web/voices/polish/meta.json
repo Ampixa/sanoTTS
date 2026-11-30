@@ -41,11 +41,6 @@
   "meta_bytes": 416,
   "n_tensors": 46
  },
- "checkpoints": {
-  "duration": "artifacts/voices/pl_PL-gosia-medium/duration/duration-student.pt",
-  "acoustic": "artifacts/voices/pl_PL-gosia-medium/joint/latent-student.pt",
-  "decoder": "artifacts/voices/pl_PL-gosia-medium/joint/decoder-student.pt"
- },
  "front": "front_f16.bin",
  "front_widened_sha256": "ffd5f45d124d1a3a71d99dcbfe191fcf59141abcad72751e1e9642fddffafb37",
  "dec": "dec_f16.bin",

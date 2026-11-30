@@ -40,10 +40,5 @@
   "weight_floats": 640082,
   "meta_bytes": 488,
   "n_tensors": 55
- },
- "checkpoints": {
-  "duration": "artifacts/frozen-four-restore/saanotts-preserved-six-checkpoints-20260702/chinese-huayan-a5-a22-a102/checkpoints/duration.pt",
-  "acoustic": "artifacts/frozen-four-restore/saanotts-preserved-six-checkpoints-20260702/chinese-huayan-a5-a22-a102/checkpoints/acoustic.pt",
-  "decoder": "artifacts/frozen-four-restore/saanotts-preserved-six-checkpoints-20260702/chinese-huayan-a5-a22-a102/checkpoints/decoder.pt"
  }
 }

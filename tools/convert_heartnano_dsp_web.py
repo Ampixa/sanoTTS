@@ -172,8 +172,6 @@ def main() -> int:
             "front_q8.bin": front_sha,
             "nano_q8_meta.h": header_sha,
             "dsp_decoder.npz": dsp_src_sha,
-            "lineage": meta["lineage"],
-            "exported": meta["exported"],
         },
         "converted_by": "tools/convert_heartnano_dsp_web.py",
     }

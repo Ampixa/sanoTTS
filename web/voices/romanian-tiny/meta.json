@@ -41,11 +41,6 @@
   "meta_bytes": 416,
   "n_tensors": 46
  },
- "checkpoints": {
-  "duration": "artifacts/voices/ro_RO-tiny/duration/duration-student.pt",
-  "acoustic": "artifacts/voices/ro_RO-tiny/joint/latent-student.pt",
-  "decoder": "artifacts/voices/ro_RO-tiny/joint/decoder-student.pt"
- },
  "front": "front_f16.bin",
  "front_widened_sha256": "75b65de75310be721a18da102c70f2596ff34ee43e1ccb84c0ff57b9860867a0",
  "dec": "dec_f16.bin",

@@ -1,7 +1,6 @@
 {
  "key": "heartnano",
  "runtime": "snt_nano",
- "lineage": "en_us_e13b",
  "module": "snt_nano_heartnano.js",
  "export_name": "SaanoNanoHeartNano",
  "weights": "int8",
@@ -23,11 +22,5 @@
   "acoustic": 65299,
   "decoder": 206122
  },
- "checkpoints": {
-  "duration": "artifacts/kokoro-corpus-af_heart-20260821/runs/e12-nano-duration/duration-student.pt",
-  "acoustic": "artifacts/kokoro-corpus-af_heart-20260821/runs/e13-armb-acoustic/latent-student.pt",
-  "decoder": "artifacts/kokoro-corpus-af_heart-20260821/runs/e13-armb-decoder/tiny-vocos-student.pt"
- },
- "golden_fixture": "mcu/test/fixtures/en_us_e13b",
- "exported": "2026-09-02 on k2 via tools/export_e12_nano_q8.py"
+ "golden_fixture": "mcu/test/fixtures/en_us_e13b"
 }

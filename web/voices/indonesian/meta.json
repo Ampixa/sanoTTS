@@ -40,10 +40,5 @@
   "weight_floats": 730721,
   "meta_bytes": 416,
   "n_tensors": 46
- },
- "checkpoints": {
-  "duration": "artifacts/sub10m-search/root-a-piper-vits/id_ID-news_tts-medium-retrain-20260712/a5-duration/duration-student.pt",
-  "acoustic": "artifacts/sub10m-search/root-a-piper-vits/id_ID-news_tts-medium-retrain-20260712/a93-joint/latent-student.pt",
-  "decoder": "artifacts/sub10m-search/root-a-piper-vits/id_ID-news_tts-medium-retrain-20260712/a93-joint/decoder-student.pt"
  }
 }

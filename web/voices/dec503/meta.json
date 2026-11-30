@@ -40,10 +40,5 @@
   "weight_floats": 502827,
   "meta_bytes": 488,
   "n_tensors": 55
- },
- "checkpoints": {
-  "duration": "releases/dec503-20260705/web/duration-student.pt",
-  "acoustic": "releases/dec503-20260705/web/latent-student.pt",
-  "decoder": "releases/dec503-20260705/web/decoder-student.pt"
  }
 }

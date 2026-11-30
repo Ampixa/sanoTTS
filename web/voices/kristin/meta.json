@@ -40,10 +40,5 @@
   "weight_floats": 1000875,
   "meta_bytes": 488,
   "n_tensors": 55
- },
- "checkpoints": {
-  "duration": "releases/kristin-20260707/web/duration-student-36k.pt",
-  "acoustic": "releases/kristin-20260707/web/acoustic-latent-student-359k.pt",
-  "decoder": "releases/kristin-20260707/web/decoder-student-1p0m-demetalB.pt"
  }
 }
