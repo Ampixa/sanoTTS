@@ -24,6 +24,10 @@
 // our own Pages host.
 const DEFAULT_ASSET_BASE = 'https://ampixa.github.io/sanoTTS/';
 
+export { createPiperFrontend } from './piper_front.js';
+import { isPiperNanoMeta, loadPiperNanoVoice, DEFAULT_NANO_SEED } from './nano_piper_voice.js';
+export { isPiperNanoMeta, loadPiperNanoVoice, DEFAULT_NANO_SEED };
+
 // Where the voice WEIGHTS live, which is a different question: they are
 // 0.3-9 MB each and are plain fetch() calls, so they come from Hugging Face,
 // which is built to serve model weights, sends `access-control-allow-origin`,
@@ -37,6 +41,11 @@ const VOICE_SCRIPT = 'snt_voice.js';
 const G2P_GLOBAL = 'SaanoG2P';
 const VOICE_GLOBAL = 'SaanoVoice';
 
+// The Piper 1.8 espeak build (11.6 MB of espeak data) used by the nano voices only; loaded the
+// first time such a voice is used.
+const PIPER_G2P_SCRIPT = 'snt_g2p_piper18.js';
+const PIPER_G2P_GLOBAL = 'SaanoG2PPiper18';
+
 const TRELLIS_SCRIPT = 'trellis_frontend.js';
 const TRELLIS_GLOBAL = 'SaanoTrellisFrontend';
 
@@ -44,7 +53,7 @@ const MAX_PHONEME_IDS = 1024;
 const DEFAULT_MAX_SECONDS = 20; // output-buffer cap passed to snt_voice_synthesize
 
 // snt_nano working memory. The arena is one contiguous allocation inside the
-// wasm heap; 16 MB is far above what any shipped lineage needs (the 294k
+// wasm heap; 16 MB is far above what any shipped voice needs (the 294k
 // voice peaks near 100 KB for a 3 s utterance) and costs nothing on a
 // browser heap. The output cap bounds a single synthesize() call.
 const NANO_ARENA = 16 * 1024 * 1024;
@@ -203,14 +212,22 @@ export const KNOWN_VOICES = Object.freeze([
   { key: 'nepali', label: 'Nepali', language: 'Nepali', flag: '🇳🇵' },
   { key: 'hindi', label: 'Hindi', language: 'Hindi', flag: '🇮🇳' },
   { key: 'chinese', label: 'Chinese', language: 'Chinese', flag: '🇨🇳' },
+  { key: 'german-nano', label: 'German (nano)', language: 'German', flag: '🇩🇪' },
+  { key: 'french-nano', label: 'French (nano)', language: 'French', flag: '🇫🇷' },
+  { key: 'spanish-nano', label: 'Spanish (nano)', language: 'Spanish', flag: '🇪🇸' },
+  { key: 'italian-nano', label: 'Italian (nano)', language: 'Italian', flag: '🇮🇹' },
+  { key: 'vietnamese-nano', label: 'Vietnamese (nano)', language: 'Vietnamese', flag: '🇻🇳' },
+  { key: 'russian-nano', label: 'Russian (nano)', language: 'Russian', flag: '🇷🇺' },
+  { key: 'hindi-nano', label: 'Hindi (nano)', language: 'Hindi', flag: '🇮🇳' },
 ]);
 
 export class SanoTTS {
   /** @private — use SanoTTS.load() */
-  constructor({ G2P, Voice, assetBase }) {
+  constructor({ G2P, Voice, assetBase, piperG2P = null }) {
     this._G2P = G2P;
     this._Voice = Voice;
     this._assetBase = assetBase;
+    this._piperG2P = piperG2P ? Promise.resolve(piperG2P) : null; // snt_g2p_piper18 module (lazy)
     this._setVoiceFn = null;
     this._voiceBundles = new Map(); // "voiceBase\0key" -> Promise<{meta,front,dec}>
     this._nanoModules = new Map();  // export name -> Promise<Emscripten module>
@@ -296,15 +313,40 @@ export class SanoTTS {
    * @returns {Promise<{meta: object, front: Uint8Array, dec: Uint8Array}>}
    */
   loadVoice(key, opts = {}) {
+    return this._loadVoiceBundle(key, opts);
+  }
+
+  /** @private — the snt_g2p_piper18 module, injected from assetBase on first use. */
+  _loadPiperG2P() {
+    if (!this._piperG2P) {
+      const assetBase = this._assetBase;
+      this._piperG2P = (async () => {
+        const factory = await loadGlobalScript(joinUrl(assetBase, PIPER_G2P_SCRIPT), PIPER_G2P_GLOBAL);
+        return factory({ locateFile: (path) => joinUrl(assetBase, path) });
+      })();
+      this._piperG2P.catch(() => { this._piperG2P = null; });
+    }
+    return this._piperG2P;
+  }
+
+  /** @private */
+  _loadVoiceBundle(key, opts) {
     const explicitBase = typeof opts.voiceBase === 'string';
     let voiceBase = explicitBase ? opts.voiceBase : DEFAULT_VOICE_BASE;
     if (!voiceBase.endsWith('/')) voiceBase += '/';
-    const cacheKey = voiceBase + ' ' + key;
+    const cacheKey = voiceBase + '\u0000' + key;
     let pending = this._voiceBundles.get(cacheKey);
     if (!pending) {
       const bases = explicitBase ? [voiceBase] : [voiceBase, DEFAULT_ASSET_BASE];
       pending = (async () => {
         const { dir, meta } = await fetchVoiceMeta(key, bases);
+        // A nano voice on Piper phoneme ids (meta.json frontend "piper-espeak" + dsp_decoder) runs in
+        // JavaScript (nano_piper_voice.js): Piper 1.8 ids -> int8 front -> harmonic-plus-noise decoder.
+        if (isPiperNanoMeta(meta)) {
+          const g2p = await this._loadPiperG2P();
+          const voice = await loadPiperNanoVoice({ meta, g2p, readFile: (name) => fetchBytes(dir + name) });
+          return { meta, voice };
+        }
         // Blob filenames come from meta.json rather than being assumed: the
         // nano voices ship front_q8/model_q8 (or *_f32 for the 2.27M one),
         // not front_f32/dec_f32, and hardcoding either would break the other.
@@ -343,7 +385,7 @@ export class SanoTTS {
   /**
    * Lazily load one snt_nano voice module.
    *
-   * These are per-lineage builds: a module compiled for int8 weights cannot
+   * These are per-voice builds: a module compiled for int8 weights cannot
    * read f32 blobs and vice versa, which is why meta.json names both the
    * module file and its global. Loading is lazy because most consumers never
    * touch a nano voice, and eagerly pulling two more wasm modules would slow
@@ -471,7 +513,15 @@ export class SanoTTS {
       voice, voiceBase === undefined ? {} : { voiceBase });
 
     // Which runtime a voice needs is a property of the voice, recorded in its
-    // own meta.json, so adding a lineage needs no change here.
+    // own meta.json, so adding such a voice needs no change here.
+    if (bundle.voice) {
+      const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      const r = bundle.voice.synthesize(text, lengthScale !== undefined ? { lengthScale } : {});
+      const cap = Math.round(r.sampleRate * maxSeconds);
+      const samples = r.samples.length > cap ? r.samples.slice(0, cap) : r.samples;
+      const elapsedMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
+      return { samples, sampleRate: r.sampleRate, phonemeCount: r.phonemeCount, elapsedMs };
+    }
     if (bundle.meta.runtime === 'snt_nano') {
       return this._synthesizeNano(text, bundle, { assetBase: this._assetBase, maxSeconds });
     }
@@ -504,6 +554,30 @@ export class SanoTTS {
       Voice._free(idsPtr);
       Voice._free(outPtr);
     }
+  }
+}
+
+/**
+ * Stream speech piece by piece (nano voices: the first piece is 768 samples, about 32 ms, and is
+ * ready a few milliseconds after the call). Other voices yield their whole synthesize() result once.
+ *
+ * @param {SanoTTS} tts
+ * @param {string} text
+ * @param {object} [opts] - voice, voiceBase, lengthScale as for synthesize()
+ * @returns {AsyncGenerator<{samples: Float32Array, sampleRate: number, sentence: number, sentences: number}>}
+ */
+export async function* synthesizeStream(tts, text, { voice = 'amy', voiceBase, lengthScale } = {}) {
+  if (typeof text !== 'string' || text.length === 0) {
+    throw new Error('sanotts-web: synthesizeStream() requires a non-empty string');
+  }
+  const bundle = await tts.loadVoice(voice, voiceBase === undefined ? {} : { voiceBase });
+  if (!bundle.voice) {
+    const r = await tts.synthesize(text, { voice, voiceBase, lengthScale });
+    yield { samples: r.samples, sampleRate: r.sampleRate, sentence: 0, sentences: 1 };
+    return;
+  }
+  for (const p of bundle.voice.stream(text, lengthScale !== undefined ? { lengthScale } : {})) {
+    yield { samples: p.samples, sampleRate: bundle.voice.sampleRate, sentence: p.sentence, sentences: p.sentences };
   }
 }
 

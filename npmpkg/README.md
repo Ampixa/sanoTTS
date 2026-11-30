@@ -2,7 +2,7 @@
 
 Browser-native neural text-to-speech — WebAssembly, no server, no API key.
 This package wraps the same runtime that powers the live demo at
-[ampixa.github.io/sanoTTS](https://ampixa.github.io/sanoTTS): an espeak-ng
+[ampixa.com/sanotts](https://ampixa.com/sanotts/): an espeak-ng
 phonemizer compiled to wasm, feeding a tiny duration/acoustic/decoder stack,
 also compiled to wasm.
 
@@ -18,7 +18,8 @@ voice's own `meta.json` — nothing to configure:
 Measured in headless Chromium on an M-series Mac, `heartnano` renders 4.2 s of
 speech in **51 ms** — roughly 80× faster than real time.
 
-Zero runtime dependencies. `dist/` ships the wasm runtime (~2.7 MB); voice
+Zero runtime dependencies. `dist/` ships the wasm runtime (~4.4 MB, plus 11.6 MB of espeak data for the nano
+voices' Piper 1.8 phonemizer), built by `npm run build`; voice
 weights are fetched lazily at runtime (see [Voices](#voices) below).
 
 ## Install
@@ -117,6 +118,45 @@ The wasm modules are a separate question and still come from `assetBase`.
 They are injected as `<script>` tags, which is fussy about MIME types, so
 they stay on the Pages host unless you self-host them.
 
+### Nano voices (German, French, Spanish, Italian, Vietnamese, Russian, Hindi)
+
+Seven voices of 109k-110k parameters at 24 kHz are a different kind of voice: `german-nano`, `french-nano`,
+`spanish-nano`, `italian-nano`, `vietnamese-nano`, `russian-nano` and `hindi-nano`. `synthesize()` recognises them
+from their `meta.json`, where `frontend.type` is `"piper-espeak"` and a `dsp_decoder` is named, and routes them to a
+pure JavaScript runtime:
+
+1. Piper 1.8 phoneme ids come from `snt_g2p_piper18.{js,wasm,data}`. This is a separate espeak-ng build with
+   11.6 MB of data, injected from `assetBase` the first time such a voice is used.
+2. An int8 duration + acoustic front end (`nano_front.js`) turns the ids into mel frames.
+3. A harmonic-plus-noise decoder (`nano_dsp.js`) turns the mel frames into audio.
+
+Each voice is `meta.json`, `front_q8.bin` (96-99 KB), `nano_q8_meta.h`, `dsp_decoder.npz` (104 KB) and
+`piper-phoneme-config.json`, about 215 KB in all. Sizes and sha256 values are checked against `meta.json`.
+
+```js
+import { SanoTTS, synthesizeStream } from 'sanotts-web';
+const tts = await SanoTTS.load();
+for await (const piece of synthesizeStream(tts, 'Guten Morgen! Wie geht es dir?', { voice: 'german-nano' })) {
+  // piece.samples: Float32Array at piece.sampleRate (24000); the first piece is 768 samples
+}
+```
+
+| Voice | Params | WER plain / symbols, 200 held-out sentences | Source voice licence |
+|---|---:|---|---|
+| `german-nano` | 110,143 | 8.33% / 11.41% | thorsten (CC0) |
+| `french-nano` | 110,143 | 7.13% / 10.54% | SIWIS, CC-BY 4.0: attribution required |
+| `spanish-nano` | 110,143 | 5.12% / 8.44% | davefx (CC0) |
+| `italian-nano` | 110,143 | 4.95% / 6.69% | serena-synthetic-it-27h, CC-BY 4.0: attribution required |
+| `vietnamese-nano` | 110,143 | 17.61% / 13.77% | VAIS-1000, CC-BY 4.0: attribution required |
+| `russian-nano` | 109,288 | 10.35% / 9.15% | irina (RHVoice): licence unknown |
+| `hindi-nano` | 109,630 | 10.73% / 14.43% | pratham, CC-BY-NC-SA 4.0: non-commercial |
+
+The attribution text for each voice is in `web/voices/<key>/README.md` in the repo. If you offer a CC-BY voice, show
+that attribution where the voice is offered. Do not use `hindi-nano` commercially.
+
+`npm test` builds `dist/` and checks every nano voice through the built package against the Python package, on
+three held-out rows per voice (audio max |diff| at most 3.3e-4).
+
 ## Deploy on your own site
 
 ### Option A — npm install
@@ -134,8 +174,8 @@ const result = await tts.synthesize('Hello from my own server.', {
 playAudio(result);
 ```
 
-Copy this package's `dist/` (the wasm runtime, ~2.5 MB total including the
-espeak-ng phoneme data) and the `voices/` directory from
+Copy this package's `dist/` (the wasm runtime and JS modules: ~16 MB, of which
+11.6 MB is the Piper 1.8 espeak data only the nano voices need) and the `voices/` directory from
 [the sanoTTS repo](https://github.com/Ampixa/sanoTTS) (or scrape it from the
 live Pages site) to your own static host, and point `assetBase`/`voiceBase`
 at it.
