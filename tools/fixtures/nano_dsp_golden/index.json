@@ -1,0 +1,726 @@
+{
+ "generator": "tools/dump_nano_dsp_golden.py",
+ "python_module": "pypkg/sanotts/nano_dsp.py",
+ "python_module_sha256": "22f5c7aef65b2c8fdeeab175c2ac1bc54abe359fc0cf9596f2202cdcdb6cd30a",
+ "numpy": "2.5.3",
+ "weights": "web/voices/german-nano/dsp_decoder.npz",
+ "weights_sha256": "0952a981910f7da26a3af93d06737c440e6340d2c82e47881166bba81756feab",
+ "seed": 7,
+ "sentence_real215": "Guten Morgen, wie geht es Ihnen heute?",
+ "stream_schedule": [
+  7,
+  13,
+  1,
+  29
+ ],
+ "golden_bin_sha256": "f72624403b4b17d34d063c3248ab61dfe5a1839c985073c9f09b20fe00ee4f9e",
+ "weights_info": {
+  "minphase": true,
+  "mp_noclamp": true,
+  "noise_fft": 512,
+  "harm_bands": 40,
+  "noise_bands": 24,
+  "left_halo": 10,
+  "lookahead": 4
+ },
+ "cases": {
+  "real215": {
+   "frames": 215,
+   "samples": 54784,
+   "table_rows": 16,
+   "audio_peak": 0.30473989248275757,
+   "stream_vs_render_max_abs": 1.4901161193847656e-08,
+   "bands_max": 22.52298936063666
+  },
+  "rand30": {
+   "frames": 30,
+   "samples": 7424,
+   "table_rows": 16,
+   "audio_peak": 0.0026238940190523863,
+   "stream_vs_render_max_abs": 1.382431946694851e-10,
+   "bands_max": 21.50536032588944
+  },
+  "rand64": {
+   "frames": 64,
+   "samples": 16128,
+   "table_rows": 16,
+   "audio_peak": 0.012236026115715504,
+   "stream_vs_render_max_abs": 2.9103830456733704e-10,
+   "bands_max": 34.19492089347341
+  },
+  "edge2": {
+   "frames": 2,
+   "samples": 256,
+   "table_rows": 2,
+   "audio_peak": 0.0011522339191287756,
+   "stream_vs_render_max_abs": 0.0,
+   "bands_max": 14.914542124477201
+  }
+ },
+ "alt_cases": {
+  "alt_clamp": {
+   "weights": "tools/fixtures/nano_dsp_golden/alt_clamp.npz",
+   "frames": 40,
+   "samples": 9984,
+   "minphase": true,
+   "mp_noclamp": false,
+   "noise_fft": 1024,
+   "bands_max": 7.2576522898908005,
+   "stream_vs_render_max_abs": 6.103515625e-05,
+   "audio_peak": 1984.318359375,
+   "weights_sha256": "b13db9e48e02f1ee37ca3f8953af13dcecb3152d50b6a772f39ac6f7245f8d46"
+  },
+  "alt_nominphase": {
+   "weights": "tools/fixtures/nano_dsp_golden/alt_nominphase.npz",
+   "frames": 40,
+   "samples": 9984,
+   "minphase": false,
+   "mp_noclamp": false,
+   "noise_fft": 1024,
+   "bands_max": 0.8529492961638852,
+   "stream_vs_render_max_abs": 7.450580596923828e-09,
+   "audio_peak": 4.773937225341797,
+   "weights_sha256": "a50c979974b7fa3ada9ce42325d290ed282afbc8b54a527e9de89e9184d3ea5f"
+  }
+ },
+ "arrays": {
+  "real215.mel": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    100,
+    215
+   ],
+   "offset": 0,
+   "bytes": 86000
+  },
+  "real215.controls": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    215,
+    66
+   ],
+   "offset": 86000,
+   "bytes": 113520
+  },
+  "real215.f0": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    215
+   ],
+   "offset": 199520,
+   "bytes": 1720
+  },
+  "real215.amp": {
+   "dtype": "float32",
+   "python_dtype": "float64",
+   "shape": [
+    215,
+    80
+   ],
+   "offset": 201240,
+   "bytes": 68800
+  },
+  "real215.env": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    257,
+    215
+   ],
+   "offset": 270040,
+   "bytes": 221020
+  },
+  "real215.th": {
+   "dtype": "float32",
+   "python_dtype": "float64",
+   "shape": [
+    215,
+    80
+   ],
+   "offset": 491064,
+   "bytes": 68800
+  },
+  "real215.tables": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    16,
+    1027
+   ],
+   "offset": 559864,
+   "bytes": 65728
+  },
+  "real215.harm": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    54784
+   ],
+   "offset": 625592,
+   "bytes": 219136
+  },
+  "real215.noise": {
+   "dtype": "float32",
+   "python_dtype": "float64",
+   "shape": [
+    54784
+   ],
+   "offset": 844728,
+   "bytes": 219136
+  },
+  "real215.audio": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    54784
+   ],
+   "offset": 1063864,
+   "bytes": 219136
+  },
+  "real215.stream": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    54784
+   ],
+   "offset": 1283000,
+   "bytes": 219136
+  },
+  "real215.stream_sizes": {
+   "dtype": "int64",
+   "python_dtype": "int64",
+   "shape": [
+    18
+   ],
+   "offset": 1502136,
+   "bytes": 144
+  },
+  "rand30.mel": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    100,
+    30
+   ],
+   "offset": 1502280,
+   "bytes": 12000
+  },
+  "rand30.controls": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    30,
+    66
+   ],
+   "offset": 1514280,
+   "bytes": 15840
+  },
+  "rand30.f0": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    30
+   ],
+   "offset": 1530120,
+   "bytes": 240
+  },
+  "rand30.amp": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    30,
+    80
+   ],
+   "offset": 1530360,
+   "bytes": 19200
+  },
+  "rand30.env": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    257,
+    30
+   ],
+   "offset": 1549560,
+   "bytes": 30840
+  },
+  "rand30.th": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    30,
+    80
+   ],
+   "offset": 1580400,
+   "bytes": 19200
+  },
+  "rand30.tables": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    16,
+    1027
+   ],
+   "offset": 1599600,
+   "bytes": 65728
+  },
+  "rand30.phase": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    7424
+   ],
+   "offset": 1665328,
+   "bytes": 59392
+  },
+  "rand30.harm": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    7424
+   ],
+   "offset": 1724720,
+   "bytes": 29696
+  },
+  "rand30.noise": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    7424
+   ],
+   "offset": 1754416,
+   "bytes": 59392
+  },
+  "rand30.audio": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    7424
+   ],
+   "offset": 1813808,
+   "bytes": 29696
+  },
+  "rand30.stream": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    7424
+   ],
+   "offset": 1843504,
+   "bytes": 29696
+  },
+  "rand30.stream_sizes": {
+   "dtype": "int64",
+   "python_dtype": "int64",
+   "shape": [
+    4
+   ],
+   "offset": 1873200,
+   "bytes": 32
+  },
+  "rand64.mel": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    100,
+    64
+   ],
+   "offset": 1873232,
+   "bytes": 25600
+  },
+  "rand64.controls": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    64,
+    66
+   ],
+   "offset": 1898832,
+   "bytes": 33792
+  },
+  "rand64.f0": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    64
+   ],
+   "offset": 1932624,
+   "bytes": 512
+  },
+  "rand64.amp": {
+   "dtype": "float32",
+   "python_dtype": "float64",
+   "shape": [
+    64,
+    80
+   ],
+   "offset": 1933136,
+   "bytes": 20480
+  },
+  "rand64.env": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    257,
+    64
+   ],
+   "offset": 1953616,
+   "bytes": 65792
+  },
+  "rand64.th": {
+   "dtype": "float32",
+   "python_dtype": "float64",
+   "shape": [
+    64,
+    80
+   ],
+   "offset": 2019408,
+   "bytes": 20480
+  },
+  "rand64.tables": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    16,
+    1027
+   ],
+   "offset": 2039888,
+   "bytes": 65728
+  },
+  "rand64.harm": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    16128
+   ],
+   "offset": 2105616,
+   "bytes": 64512
+  },
+  "rand64.noise": {
+   "dtype": "float32",
+   "python_dtype": "float64",
+   "shape": [
+    16128
+   ],
+   "offset": 2170128,
+   "bytes": 64512
+  },
+  "rand64.audio": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    16128
+   ],
+   "offset": 2234640,
+   "bytes": 64512
+  },
+  "rand64.stream": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    16128
+   ],
+   "offset": 2299152,
+   "bytes": 64512
+  },
+  "rand64.stream_sizes": {
+   "dtype": "int64",
+   "python_dtype": "int64",
+   "shape": [
+    6
+   ],
+   "offset": 2363664,
+   "bytes": 48
+  },
+  "edge2.mel": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    100,
+    2
+   ],
+   "offset": 2363712,
+   "bytes": 800
+  },
+  "edge2.controls": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    2,
+    66
+   ],
+   "offset": 2364512,
+   "bytes": 1056
+  },
+  "edge2.f0": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    2
+   ],
+   "offset": 2365568,
+   "bytes": 16
+  },
+  "edge2.amp": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    2,
+    80
+   ],
+   "offset": 2365584,
+   "bytes": 1280
+  },
+  "edge2.env": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    257,
+    2
+   ],
+   "offset": 2366864,
+   "bytes": 2056
+  },
+  "edge2.th": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    2,
+    80
+   ],
+   "offset": 2368920,
+   "bytes": 1280
+  },
+  "edge2.tables": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    2,
+    1027
+   ],
+   "offset": 2370200,
+   "bytes": 8216
+  },
+  "edge2.phase": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    256
+   ],
+   "offset": 2378416,
+   "bytes": 2048
+  },
+  "edge2.harm": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    256
+   ],
+   "offset": 2380464,
+   "bytes": 1024
+  },
+  "edge2.noise": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    256
+   ],
+   "offset": 2381488,
+   "bytes": 2048
+  },
+  "edge2.audio": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    256
+   ],
+   "offset": 2383536,
+   "bytes": 1024
+  },
+  "edge2.stream": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    256
+   ],
+   "offset": 2384560,
+   "bytes": 1024
+  },
+  "edge2.stream_sizes": {
+   "dtype": "int64",
+   "python_dtype": "int64",
+   "shape": [
+    1
+   ],
+   "offset": 2385584,
+   "bytes": 8
+  },
+  "alt_clamp.mel": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    100,
+    40
+   ],
+   "offset": 2385592,
+   "bytes": 16000
+  },
+  "alt_clamp.controls": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    40,
+    22
+   ],
+   "offset": 2401592,
+   "bytes": 7040
+  },
+  "alt_clamp.audio": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    9984
+   ],
+   "offset": 2408632,
+   "bytes": 39936
+  },
+  "alt_clamp.stream_sizes": {
+   "dtype": "int64",
+   "python_dtype": "int64",
+   "shape": [
+    4
+   ],
+   "offset": 2448568,
+   "bytes": 32
+  },
+  "alt_nominphase.mel": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    100,
+    40
+   ],
+   "offset": 2448600,
+   "bytes": 16000
+  },
+  "alt_nominphase.controls": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    40,
+    22
+   ],
+   "offset": 2464600,
+   "bytes": 7040
+  },
+  "alt_nominphase.audio": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    9984
+   ],
+   "offset": 2471640,
+   "bytes": 39936
+  },
+  "alt_nominphase.stream_sizes": {
+   "dtype": "int64",
+   "python_dtype": "int64",
+   "shape": [
+    4
+   ],
+   "offset": 2511576,
+   "bytes": 32
+  },
+  "matrix.him": {
+   "dtype": "float32",
+   "python_dtype": "float64",
+   "shape": [
+    40,
+    513
+   ],
+   "offset": 2511608,
+   "bytes": 82080
+  },
+  "matrix.mpm": {
+   "dtype": "float32",
+   "python_dtype": "float64",
+   "shape": [
+    40,
+    513
+   ],
+   "offset": 2593688,
+   "bytes": 82080
+  },
+  "matrix.nim": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    24,
+    257
+   ],
+   "offset": 2675768,
+   "bytes": 49344
+  },
+  "white.cached_0_40.re": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    257,
+    40
+   ],
+   "offset": 2725112,
+   "bytes": 41120
+  },
+  "white.cached_0_40.im": {
+   "dtype": "float32",
+   "python_dtype": "float32",
+   "shape": [
+    257,
+    40
+   ],
+   "offset": 2766232,
+   "bytes": 41120
+  },
+  "white.4094_4099.re": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    257,
+    5
+   ],
+   "offset": 2807352,
+   "bytes": 10280
+  },
+  "white.4094_4099.im": {
+   "dtype": "float64",
+   "python_dtype": "float64",
+   "shape": [
+    257,
+    5
+   ],
+   "offset": 2817632,
+   "bytes": 10280
+  },
+  "splitmix64.in": {
+   "dtype": "uint64",
+   "python_dtype": "uint64",
+   "shape": [
+    8
+   ],
+   "offset": 2827912,
+   "bytes": 64
+  },
+  "splitmix64.out": {
+   "dtype": "uint64",
+   "python_dtype": "uint64",
+   "shape": [
+    8
+   ],
+   "offset": 2827976,
+   "bytes": 64
+  }
+ }
+}
