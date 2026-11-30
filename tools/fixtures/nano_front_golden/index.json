@@ -1,0 +1,98 @@
+{
+ "generator": "tools/dump_nano_front_golden.py",
+ "manifest": "manifest-00.jsonl",
+ "manifest_sha256": "e9dd2e2dd7bfdc63220255e9ed042e1ef6e110ee961bd865c57c24891025971b",
+ "numpy": "2.5.3",
+ "seed": "2236265385529901705",
+ "first_chunk_frames": 4,
+ "chunk_frames": 128,
+ "front_sha256": "33a0ef1676b94cc4a75f0f129058d16767378dc977d82642e23c1b145b8f0d48",
+ "header_sha256": "5758d1c667f048534fc25628367542eb027a32c9ac5f287a7ada1f1f1c4dc4ef",
+ "dsp_sha256": "0952a981910f7da26a3af93d06737c440e6340d2c82e47881166bba81756feab",
+ "nano_py_sha256": "77cd305cc7683ee9d2994ef06016cc29f3dbdcac9b4ee697262152983fc90191",
+ "nano_dsp_py_sha256": "22f5c7aef65b2c8fdeeab175c2ac1bc54abe359fc0cf9596f2202cdcdb6cd30a",
+ "golden_bin_sha256": "7bd14084c9b1cb2c7e9193093824c39791fe0aa3eaf5758d02991e5562b1bc5a",
+ "rows": 382,
+ "cases": {
+  "de.plain-heldout-00091": {
+   "frames": 185,
+   "samples": 47104,
+   "first_piece": 768,
+   "pieces": 5,
+   "python_stream_vs_whole_max_abs": 9.313225746154785e-10,
+   "rms": 0.04702393543199229,
+   "peak": 0.26042819023132324
+  },
+  "de.symbols-heldout-00121": {
+   "frames": 504,
+   "samples": 128768,
+   "first_piece": 768,
+   "pieces": 7,
+   "python_stream_vs_whole_max_abs": 1.4901161193847656e-08,
+   "rms": 0.05015585789000364,
+   "peak": 0.3349144458770752
+  },
+  "de.plain-heldout-00148": {
+   "frames": 470,
+   "samples": 120064,
+   "first_piece": 768,
+   "pieces": 7,
+   "python_stream_vs_whole_max_abs": 1.4901161193847656e-08,
+   "rms": 0.05148935978732065,
+   "peak": 0.3112744688987732
+  }
+ },
+ "arrays": {
+  "de.plain-heldout-00091.mel": {
+   "dtype": "float32",
+   "shape": [
+    100,
+    185
+   ],
+   "offset": 0,
+   "bytes": 74000
+  },
+  "de.plain-heldout-00091.stream": {
+   "dtype": "float32",
+   "shape": [
+    47104
+   ],
+   "offset": 74000,
+   "bytes": 188416
+  },
+  "de.symbols-heldout-00121.mel": {
+   "dtype": "float32",
+   "shape": [
+    100,
+    504
+   ],
+   "offset": 262416,
+   "bytes": 201600
+  },
+  "de.symbols-heldout-00121.stream": {
+   "dtype": "float32",
+   "shape": [
+    128768
+   ],
+   "offset": 464016,
+   "bytes": 515072
+  },
+  "de.plain-heldout-00148.mel": {
+   "dtype": "float32",
+   "shape": [
+    100,
+    470
+   ],
+   "offset": 979088,
+   "bytes": 188000
+  },
+  "de.plain-heldout-00148.stream": {
+   "dtype": "float32",
+   "shape": [
+    120064
+   ],
+   "offset": 1167088,
+   "bytes": 480256
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "generator": "tools/dump_nano_voice_golden.py",
+ "manifest": "it-heldout.jsonl",
+ "manifest_sha256": "cc38cfd31c0cf1b85325517d8c9e8991b25c780aad1560e194ea1839389613c7",
+ "package_path": "sanotts sources (hashes below)",
+ "numpy": "2.5.5",
+ "seed": "2236265385529901705",
+ "first_chunk_frames": 4,
+ "chunk_frames": 128,
+ "front_sha256": "af3f832dc514c228b0b8674520467596af82c7785e49b0876e8b39edf0bf4b31",
+ "header_sha256": "6badc0292f752dd295729417a24a0779356c96038b54b30202b38c84b1cf09e4",
+ "dsp_sha256": "68e34cdb0ab6eb0893e501143478b4b922775107bf4fd742b50f0c47a8c4eacb",
+ "nano_py_sha256": "77cd305cc7683ee9d2994ef06016cc29f3dbdcac9b4ee697262152983fc90191",
+ "nano_dsp_py_sha256": "22f5c7aef65b2c8fdeeab175c2ac1bc54abe359fc0cf9596f2202cdcdb6cd30a",
+ "golden_bin_sha256": "4f7933ddbf850fd5cb006849efce79130f2e1adfcfb93767fa63f825e776ac01",
+ "rows": 386,
+ "cases": {
+  "it.plain-heldout-00000": {
+   "frames": 300,
+   "samples": 76544,
+   "first_piece": 768,
+   "pieces": 6,
+   "rms": 0.11089013306888176,
+   "peak": 0.7230221629142761
+  },
+  "it.plain-heldout-00100": {
+   "frames": 580,
+   "samples": 148224,
+   "first_piece": 768,
+   "pieces": 8,
+   "rms": 0.11658135523386681,
+   "peak": 0.7018555402755737
+  },
+  "it.plain-heldout-00199": {
+   "frames": 622,
+   "samples": 158976,
+   "first_piece": 768,
+   "pieces": 8,
+   "rms": 0.12336985452199557,
+   "peak": 0.9279201626777649
+  }
+ },
+ "arrays": {
+  "it.plain-heldout-00000.mel": {
+   "dtype": "float32",
+   "shape": [
+    100,
+    300
+   ],
+   "offset": 0,
+   "bytes": 120000
+  },
+  "it.plain-heldout-00000.stream": {
+   "dtype": "float32",
+   "shape": [
+    76544
+   ],
+   "offset": 120000,
+   "bytes": 306176
+  },
+  "it.plain-heldout-00100.mel": {
+   "dtype": "float32",
+   "shape": [
+    100,
+    580
+   ],
+   "offset": 426176,
+   "bytes": 232000
+  },
+  "it.plain-heldout-00100.stream": {
+   "dtype": "float32",
+   "shape": [
+    148224
+   ],
+   "offset": 658176,
+   "bytes": 592896
+  },
+  "it.plain-heldout-00199.mel": {
+   "dtype": "float32",
+   "shape": [
+    100,
+    622
+   ],
+   "offset": 1251072,
+   "bytes": 248800
+  },
+  "it.plain-heldout-00199.stream": {
+   "dtype": "float32",
+   "shape": [
+    158976
+   ],
+   "offset": 1499872,
+   "bytes": 635904
+  }
+ }
+}

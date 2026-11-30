@@ -1,0 +1,24 @@
+{
+  "key": "hindi-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 97168,
+  "front_sha256": "08872cb6cb38705269425557e6148baadaca947b4fcd3218e66c914e5d5ac5e1",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 157,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "hi"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "6b791e9d9e194573dce8af93b98bd031d814f0409bfb609d4783e671b4ca641a",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "2d70dfedf30c798e124bed6a3b2fe47978f0a347ab4dae3c4b248c22585ebe7a"
+}

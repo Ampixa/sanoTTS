@@ -1,0 +1,24 @@
+{
+  "key": "vietnamese-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 99216,
+  "front_sha256": "7fe3833a3e96ca2fa4d6e9b7b12b7903b9f703c9fba61f69eac90bf0d3f68bab",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 166,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "vi"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "1b6a589d384ee5e93950097cd04a243fb23c6fc43d0f628623db0d5c14fc6d4d",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "f8168bebe6b0d59796a4bae73c9d15d28cff2d4b8d2088a5da89fc5c90243f04"
+}

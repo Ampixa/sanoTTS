@@ -1,0 +1,6 @@
+{
+  "hi.symbols-heldout-00083": "JS divergence: Devanagari digits after '-' lose some word spaces in the wasm espeak build (native espeak-ng 724808c and piper-tts 1.8.0 keep them)",
+  "hi.symbols-heldout-00114": "JS divergence: Devanagari digits after '-' lose some word spaces in the wasm espeak build (native espeak-ng 724808c and piper-tts 1.8.0 keep them)",
+  "hi.symbols-heldout-00141": "JS divergence: Devanagari digits after '-' lose some word spaces in the wasm espeak build (native espeak-ng 724808c and piper-tts 1.8.0 keep them)",
+  "hi.symbols-heldout-00162": "JS divergence: Devanagari digits after '-' lose some word spaces in the wasm espeak build (native espeak-ng 724808c and piper-tts 1.8.0 keep them)"
+}

@@ -325,6 +325,12 @@
       complete voice in <b>under 1M parameters</b> and runs about <b>5&times; faster</b> in the
       browser than our 1.4M&ndash;1.8M voices. It synthesizes live up there too &mdash; a research
       preview, not yet as natural-sounding as <i>amy</i></li>
+    <li><b>new:</b> <b>nano voices</b> for <b>German, French, Spanish, Italian, Vietnamese, Russian and
+      Hindi</b> &mdash; about <b>110k parameters</b> and ~215&nbsp;KB each, 24&nbsp;kHz, now the default
+      voice of each of those languages in the picker above. Where we can compare them on the same 200
+      held-out sentences, they make fewer word errors than the voices they replace in all five languages.
+      The older voices stay one click away as <i>classic</i> sizes.
+      <a href="#nano">Scores and credits</a></li>
     <li>open source, <b>GPL-3.0</b></li>
   </ul>
 
@@ -472,27 +478,27 @@
       <tr>
         <td class="lt-lang">Italian &#x1F1EE;&#x1F1F9;</td>
         <td class="lt-m" data-h="WER">0.080</td>
-        <td class="lt-samp"><button class="samp" data-voice="italian" title="synthesize a sentence of Italian live, right now">&#9654; 1.57M</button><button class="samp" data-voice="italian-tiny" title="synthesize a sentence of Italian live, right now">&#9654; 512k</button><span class="sampnote"></span></td>
+        <td class="lt-samp"><button class="samp" data-voice="italian-nano" title="synthesize a sentence of Italian live, right now (110k nano voice, the default)">&#9654; 110k nano</button><button class="samp" data-voice="italian" title="synthesize a sentence of Italian live, right now (classic voice)">&#9654; 1.57M</button><button class="samp" data-voice="italian-tiny" title="synthesize a sentence of Italian live, right now (classic voice)">&#9654; 512k</button><span class="sampnote"></span></td>
       </tr>
       <tr>
         <td class="lt-lang">German &#x1F1E9;&#x1F1EA;</td>
         <td class="lt-m" data-h="WER">0.099<span class="alt">512k · 0.145</span></td>
-        <td class="lt-samp"><button class="samp" data-voice="german" title="synthesize a sentence of German live, right now">&#9654; 1.57M</button><button class="samp" data-voice="german-tiny" title="synthesize a sentence of German live, right now">&#9654; 512k</button><span class="sampnote"></span></td>
+        <td class="lt-samp"><button class="samp" data-voice="german-nano" title="synthesize a sentence of German live, right now (110k nano voice, the default)">&#9654; 110k nano</button><button class="samp" data-voice="german" title="synthesize a sentence of German live, right now (classic voice)">&#9654; 1.57M</button><button class="samp" data-voice="german-tiny" title="synthesize a sentence of German live, right now (classic voice)">&#9654; 512k</button><span class="sampnote"></span></td>
       </tr>
       <tr>
         <td class="lt-lang">Russian &#x1F1F7;&#x1F1FA;</td>
         <td class="lt-m" data-h="WER">0.120</td>
-        <td class="lt-samp"><button class="samp" data-voice="russian" title="synthesize a sentence of Russian live, right now">&#9654; 1.57M</button><button class="samp" data-voice="russian-tiny" title="synthesize a sentence of Russian live, right now">&#9654; 512k</button><span class="sampnote"></span></td>
+        <td class="lt-samp"><button class="samp" data-voice="russian-nano" title="synthesize a sentence of Russian live, right now (109k nano voice, the default)">&#9654; 109k nano</button><button class="samp" data-voice="russian" title="synthesize a sentence of Russian live, right now (classic voice)">&#9654; 1.57M</button><button class="samp" data-voice="russian-tiny" title="synthesize a sentence of Russian live, right now (classic voice)">&#9654; 512k</button><span class="sampnote"></span></td>
       </tr>
       <tr>
         <td class="lt-lang">Spanish &#x1F1EA;&#x1F1F8;</td>
         <td class="lt-m" data-h="WER">0.147</td>
-        <td class="lt-samp"><button class="samp" data-voice="spanish" title="synthesize a sentence of Spanish live, right now">&#9654; 1.56M</button><button class="samp" data-voice="spanish-tiny" title="synthesize a sentence of Spanish live, right now">&#9654; 510k</button><span class="sampnote"></span></td>
+        <td class="lt-samp"><button class="samp" data-voice="spanish-nano" title="synthesize a sentence of Spanish live, right now (110k nano voice, the default)">&#9654; 110k nano</button><button class="samp" data-voice="spanish" title="synthesize a sentence of Spanish live, right now (classic voice)">&#9654; 1.56M</button><button class="samp" data-voice="spanish-tiny" title="synthesize a sentence of Spanish live, right now (classic voice)">&#9654; 510k</button><span class="sampnote"></span></td>
       </tr>
       <tr>
         <td class="lt-lang">French &#x1F1EB;&#x1F1F7;</td>
         <td class="lt-m" data-h="WER">0.221</td>
-        <td class="lt-samp"><button class="samp" data-voice="french" title="synthesize a sentence of French live, right now">&#9654; 1.57M</button><span class="sampnote"></span></td>
+        <td class="lt-samp"><button class="samp" data-voice="french-nano" title="synthesize a sentence of French live, right now (110k nano voice, the default)">&#9654; 110k nano</button><button class="samp" data-voice="french" title="synthesize a sentence of French live, right now (classic voice)">&#9654; 1.57M</button><span class="sampnote"></span></td>
       </tr>
       <tr>
         <td class="lt-lang">Indonesian &#x1F1EE;&#x1F1E9;</td>
@@ -527,7 +533,7 @@
       <tr>
         <td class="lt-lang">Vietnamese &#x1F1FB;&#x1F1F3;</td>
         <td class="lt-m" data-h="WER">0.468</td>
-        <td class="lt-samp"><button class="samp" data-voice="vietnamese" title="synthesize a sentence of Vietnamese live, right now">&#9654; 1.46M</button><span class="sampnote"></span></td>
+        <td class="lt-samp"><button class="samp" data-voice="vietnamese-nano" title="synthesize a sentence of Vietnamese live, right now (110k nano voice, the default)">&#9654; 110k nano</button><button class="samp" data-voice="vietnamese" title="synthesize a sentence of Vietnamese live, right now (classic voice)">&#9654; 1.46M</button><span class="sampnote"></span></td>
       </tr>
       <tr>
         <td class="lt-lang">English &#x1F1FA;&#x1F1F8;</td>
@@ -542,7 +548,7 @@
       <tr>
         <td class="lt-lang">Hindi &#x1F1EE;&#x1F1F3;</td>
         <td class="lt-m none" data-h="WER">&mdash;</td>
-        <td class="lt-samp"><button class="samp" data-voice="hindi" title="synthesize a sentence of Hindi live, right now">&#9654; 1.50M</button><span class="sampnote"></span></td>
+        <td class="lt-samp"><button class="samp" data-voice="hindi-nano" title="synthesize a sentence of Hindi live, right now (110k nano voice, the default)">&#9654; 110k nano</button><button class="samp" data-voice="hindi" title="synthesize a sentence of Hindi live, right now (classic voice)">&#9654; 1.50M</button><span class="sampnote"></span></td>
       </tr>
       <tr>
         <td class="lt-lang">Chinese &#x1F1E8;&#x1F1F3;</td>
@@ -552,6 +558,67 @@
     </tbody>
   </table>
   <p class="note">Lower is better. Press play to judge the rest.</p>
+
+  <p class="lead" id="nano" style="margin:32px 0 6px"><b>The nano voices</b></p>
+  <p class="note">Seven languages now default to a <b>nano</b> voice of 109k&ndash;110k parameters: an int8
+  front end and a 47k-parameter harmonic-plus-noise decoder, run in plain JavaScript on Piper 1.8 phoneme
+  ids. The figures are Whisper word error rate, in percent, over 200 held-out sentences per language,
+  as <i>plain</i> text / text with <i>symbols</i> (numbers, dates, abbreviations). These are a different
+  test set from the 16 Tatoeba sentences above, so the two tables do not compare. <i>classic</i> is the
+  voice the nano voice replaces as the default, scored on the same sentences.</p>
+  <table class="langtable">
+    <thead>
+      <tr><th>Language</th><th class="lt-m">nano WER %, plain / symbols</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="lt-lang">German &#x1F1E9;&#x1F1EA;</td>
+        <td class="lt-m" data-h="WER %">8.3 / 11.4<span class="alt">classic &middot; 13.6 / 20.2</span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">French &#x1F1EB;&#x1F1F7;</td>
+        <td class="lt-m" data-h="WER %">7.1 / 10.5<span class="alt">classic &middot; 11.2 / 13.4</span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Spanish &#x1F1EA;&#x1F1F8;</td>
+        <td class="lt-m" data-h="WER %">5.1 / 8.4<span class="alt">classic &middot; 5.4 / 9.1</span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Italian &#x1F1EE;&#x1F1F9;</td>
+        <td class="lt-m" data-h="WER %">5.0 / 6.7<span class="alt">classic &middot; 6.1 / 9.8</span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Vietnamese &#x1F1FB;&#x1F1F3;</td>
+        <td class="lt-m" data-h="WER %">17.6 / 13.8<span class="alt">classic &middot; 34.4 plain</span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Russian &#x1F1F7;&#x1F1FA;</td>
+        <td class="lt-m" data-h="WER %">10.4 / 9.2<span class="alt">classic not scored on this set</span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Hindi &#x1F1EE;&#x1F1F3;</td>
+        <td class="lt-m" data-h="WER %">10.7 / 14.4<span class="alt">classic not scored on this set</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Voice credits.</b> The nano voices are made from
+  <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a> voices and carry the licences of those
+  voices&rsquo; data.
+  French: &ldquo;The SIWIS French Speech Synthesis Database, 2016&rdquo; by Junichi Yamagishi,
+  Pierre-Edouard Honnet, Philip N. Garner and Alexandros Lazaridis, University of Edinburgh, Centre for
+  Speech Technology Research (<a href="https://doi.org/10.7488/ds/1705">doi:10.7488/ds/1705</a>), through the
+  Piper voice fr_FR-siwis-medium,
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  Vietnamese: the <a href="https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus">VAIS-1000
+  Vietnamese speech synthesis corpus</a> and its contributors, through vi_VN-vais1000-medium,
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  Italian: <a href="https://huggingface.co/datasets/committa/serena-synthetic-it-27h">serena-synthetic-it-27h</a>,
+  through it_IT-serena-medium, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  Hindi: pratham, through hi_IN-pratham-medium,
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> &mdash; non-commercial use only.
+  Russian: irina from <a href="https://github.com/RHVoice/RHVoice">RHVoice</a>, through ru_RU-irina-medium;
+  its source does not state a licence.
+  German: Thorsten-Voice (CC0). Spanish: davefx (CC0).</p>
 
   <hr>
 
@@ -598,10 +665,14 @@ const VOICES = [
   {key:"amy",      label:"amy",        params:"1.46M", flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83D\uDC26"},
   {key:"kristin",  label:"kristin",    params:"1.40M", flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD8A"},
   {key:"hfc",      label:"hfc",        params:"1.83M", flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD89"},
-  {key:"vietnamese",label:"Vietnamese",params:"1.46M", flag:"\uD83C\uDDFB\uD83C\uDDF3", live:true, emj:"\uD83D\uDC03"},
+  {key:"vietnamese", group:"vietnamese", label:"Vietnamese (classic)", params:"1.46M", flag:"\uD83C\uDDFB\uD83C\uDDF3", live:true, emj:"\uD83D\uDC03"},
+  {key:"vietnamese-nano", group:"vietnamese", label:"Vietnamese", params:"110k", exact:110143, flag:"\uD83C\uDDFB\uD83C\uDDF3", live:true, emj:"\uD83D\uDC03",
+    metaRuntime:true},
   {key:"indonesian",label:"Indonesian",params:"1.46M", flag:"\uD83C\uDDEE\uD83C\uDDE9", live:true, emj:"\uD83E\uDDA7"},
   {key:"nepali",   label:"Nepali",     params:"1.47M", flag:"\uD83C\uDDF3\uD83C\uDDF5", live:true, emj:"\uD83E\uDD9D"},
-  {key:"hindi",    label:"Hindi",      params:"1.50M", flag:"\uD83C\uDDEE\uD83C\uDDF3", live:true, emj:"\uD83E\uDD9A"},
+  {key:"hindi", group:"hindi", label:"Hindi (classic)", params:"1.50M", flag:"\uD83C\uDDEE\uD83C\uDDF3", live:true, emj:"\uD83E\uDD9A"},
+  {key:"hindi-nano", group:"hindi", label:"Hindi", params:"110k", exact:109630, flag:"\uD83C\uDDEE\uD83C\uDDF3", live:true, emj:"\uD83E\uDD9A",
+    metaRuntime:true},
   // Chinese. This REPLACES the 1.50M espeak-cmn voice that used to sit here
   // (web/voices/chinese/, distilled from zh_CN-huayan-medium). Both were
   // measured on held-out FLORES with folded CER: the old one 0.468, retaining
@@ -657,17 +728,37 @@ const VOICES = [
   // ~511k sibling share a mascot and appear as two size chips, so twenty-eight
   // voices fit in twenty tiles. fr_FR and ar_JO were never trained small, so
   // they have a single chip.
-  {key:"german", group:"german", label:"German", params:"1.57M", exact:1565324, flag:"\uD83C\uDDE9\uD83C\uDDEA", live:true, emj:"\uD83E\uDD8C"},
-  {key:"german-tiny", group:"german", label:"German", params:"512k", exact:511611, flag:"\uD83C\uDDE9\uD83C\uDDEA", live:true, emj:"\uD83E\uDD8C"},
-  {key:"french", group:"french", label:"French", params:"1.57M", exact:1565324, flag:"\uD83C\uDDEB\uD83C\uDDF7", live:true, emj:"\uD83D\uDC13"},
-  {key:"spanish", group:"spanish", label:"Spanish", params:"1.56M", exact:1562924, flag:"\uD83C\uDDEA\uD83C\uDDF8", live:true, emj:"\uD83D\uDC02"},
-  {key:"spanish-tiny", group:"spanish", label:"Spanish", params:"510k", exact:510411, flag:"\uD83C\uDDEA\uD83C\uDDF8", live:true, emj:"\uD83D\uDC02"},
-  {key:"italian", group:"italian", label:"Italian", params:"1.57M", exact:1565484, flag:"\uD83C\uDDEE\uD83C\uDDF9", live:true, emj:"\uD83D\uDC3A"},
-  {key:"italian-tiny", group:"italian", label:"Italian", params:"512k", exact:511691, flag:"\uD83C\uDDEE\uD83C\uDDF9", live:true, emj:"\uD83D\uDC3A"},
+  {key:"german", group:"german", label:"German (classic)", params:"1.57M", exact:1565324, flag:"\uD83C\uDDE9\uD83C\uDDEA", live:true, emj:"\uD83E\uDD8C"},
+  {key:"german-tiny", group:"german", label:"German (classic)", params:"512k", exact:511611, flag:"\uD83C\uDDE9\uD83C\uDDEA", live:true, emj:"\uD83E\uDD8C"},
+  // `metaRuntime`: the runtime is chosen from the voice folder's own meta.json, not from this table. Today that
+  // is one kind of voice: frontend.type "piper-espeak" plus a dsp_decoder (a nano voice on a Piper voice's phoneme
+  // ids: Piper 1.8 ids from snt_g2p_piper18, the int8 local-feature front in nano_front.js, the
+  // harmonic-plus-noise decoder in nano_dsp.js, streamed per sentence by nano_piper_voice.js). Another
+  // language of that kind is a new web/voices/<key>/ folder plus one line here.
+  //
+  // Since 2026-11-30 the nano voice is the default of its language: the picker sorts a tile's sizes small to
+  // large and a tile click picks the smallest, which is the nano voice. The voices it replaced stay selectable
+  // as "classic" size chips; their bundles and URLs are unchanged. Source-voice licences and attributions are in
+  // web/voices/<key>-nano/README.md and the credits at the end of this page.
+  {key:"german-nano", group:"german", label:"German", params:"110k", exact:110143, flag:"\uD83C\uDDE9\uD83C\uDDEA", live:true, emj:"\uD83E\uDD8C",
+    metaRuntime:true},
+  {key:"french", group:"french", label:"French (classic)", params:"1.57M", exact:1565324, flag:"\uD83C\uDDEB\uD83C\uDDF7", live:true, emj:"\uD83D\uDC13"},
+  {key:"french-nano", group:"french", label:"French", params:"110k", exact:110143, flag:"\uD83C\uDDEB\uD83C\uDDF7", live:true, emj:"\uD83D\uDC13",
+    metaRuntime:true},
+  {key:"spanish", group:"spanish", label:"Spanish (classic)", params:"1.56M", exact:1562924, flag:"\uD83C\uDDEA\uD83C\uDDF8", live:true, emj:"\uD83D\uDC02"},
+  {key:"spanish-tiny", group:"spanish", label:"Spanish (classic)", params:"510k", exact:510411, flag:"\uD83C\uDDEA\uD83C\uDDF8", live:true, emj:"\uD83D\uDC02"},
+  {key:"spanish-nano", group:"spanish", label:"Spanish", params:"110k", exact:110143, flag:"\uD83C\uDDEA\uD83C\uDDF8", live:true, emj:"\uD83D\uDC02",
+    metaRuntime:true},
+  {key:"italian", group:"italian", label:"Italian (classic)", params:"1.57M", exact:1565484, flag:"\uD83C\uDDEE\uD83C\uDDF9", live:true, emj:"\uD83D\uDC3A"},
+  {key:"italian-tiny", group:"italian", label:"Italian (classic)", params:"512k", exact:511691, flag:"\uD83C\uDDEE\uD83C\uDDF9", live:true, emj:"\uD83D\uDC3A"},
+  {key:"italian-nano", group:"italian", label:"Italian", params:"110k", exact:110143, flag:"\uD83C\uDDEE\uD83C\uDDF9", live:true, emj:"\uD83D\uDC3A",
+    metaRuntime:true},
   {key:"portuguese", group:"portuguese", label:"Portuguese", params:"1.57M", exact:1565324, flag:"\uD83C\uDDE7\uD83C\uDDF7", live:true, emj:"\uD83E\uDD9C"},
   {key:"portuguese-tiny", group:"portuguese", label:"Portuguese", params:"512k", exact:511611, flag:"\uD83C\uDDE7\uD83C\uDDF7", live:true, emj:"\uD83E\uDD9C"},
-  {key:"russian", group:"russian", label:"Russian", params:"1.57M", exact:1566764, flag:"\uD83C\uDDF7\uD83C\uDDFA", live:true, emj:"\uD83D\uDC3B"},
-  {key:"russian-tiny", group:"russian", label:"Russian", params:"512k", exact:512331, flag:"\uD83C\uDDF7\uD83C\uDDFA", live:true, emj:"\uD83D\uDC3B"},
+  {key:"russian", group:"russian", label:"Russian (classic)", params:"1.57M", exact:1566764, flag:"\uD83C\uDDF7\uD83C\uDDFA", live:true, emj:"\uD83D\uDC3B"},
+  {key:"russian-tiny", group:"russian", label:"Russian (classic)", params:"512k", exact:512331, flag:"\uD83C\uDDF7\uD83C\uDDFA", live:true, emj:"\uD83D\uDC3B"},
+  {key:"russian-nano", group:"russian", label:"Russian", params:"109k", exact:109288, flag:"\uD83C\uDDF7\uD83C\uDDFA", live:true, emj:"\uD83D\uDC3B",
+    metaRuntime:true},
   {key:"czech", group:"czech", label:"Czech", params:"1.57M", exact:1568044, flag:"\uD83C\uDDE8\uD83C\uDDFF", live:true, emj:"\uD83E\uDD94"},
   {key:"czech-tiny", group:"czech", label:"Czech", params:"513k", exact:512971, flag:"\uD83C\uDDE8\uD83C\uDDFF", live:true, emj:"\uD83E\uDD94"},
   {key:"romanian", group:"romanian", label:"Romanian", params:"1.57M", exact:1565164, flag:"\uD83C\uDDF7\uD83C\uDDF4", live:true, emj:"\uD83D\uDC11"},
@@ -696,6 +787,7 @@ const DEFAULT_TEXT = {
   chinese: "你好！今天天气很好。",
   german:     "Hallo! Ich bin eine winzige Stimme in deinem Browser.",
   french:     "Bonjour ! Je suis une toute petite voix dans votre navigateur.",
+  "french-nano": "Bonjour ! Je suis une toute petite voix dans votre navigateur.",
   spanish:    "¡Hola! Soy una voz diminuta que vive en tu navegador.",
   italian:    "Ciao! Sono una vocina che vive nel tuo browser.",
   portuguese: "Olá! Sou uma vozinha que mora no seu navegador.",
@@ -720,6 +812,7 @@ function selectVoice(v) {
   // same cached promise if the prefetch hasn't resolved yet.
   if (v.trellis) loadTrellisBundle(voiceProgress).catch(e => log("prefetch trellis: " + (e && e.message || e)));
   else if (v.nano) loadNanoBundle(v.key, voiceProgress).catch(e => log("prefetch " + v.key + ": " + (e && e.message || e)));
+  else if (v.metaRuntime) loadMetaVoice(v.key, voiceProgress).catch(e => log("prefetch " + v.key + ": " + (e && e.message || e)));
   else if (v.key !== "mcu") loadVoiceBundle(v.key, voiceProgress).catch(e => log("prefetch " + v.key + ": " + (e && e.message || e)));
 }
 // Parameter count of a voice: the exact figure when the table has one, else parsed from its label
@@ -1511,6 +1604,86 @@ async function synthVoice(key, text){
 // applies the Misaki normalization, and the model consumes a character-level
 // tokenization of the result. Verified against the Python packaging path on a
 // 159-sentence corpus (mcu/ports/wasm/verify_trellis_frontend_node.mjs).
+// ---- meta.json-driven voices (metaRuntime) ---------------------------------
+//
+// The Piper 1.8 espeak build (snt_g2p_piper18.{js,wasm,data}, 11.6 MB of espeak data) is a separate module from
+// snt_g2p: it is only fetched when such a voice is first selected. The voice's blobs go through fetchVoiceFile
+// (Hugging Face, GitHub, this site; Cache Storage; size + sha256 against meta.json) like every other voice.
+let piperG2P = null;
+const metaVoices = new Map();   // key -> Promise<voice from nano_piper_voice.js>
+function loadClassicScript(src, globalName){
+  if(self[globalName]) return Promise.resolve(self[globalName]);
+  return new Promise((resolve, reject) => {
+    const el = document.createElement("script");
+    el.src = src; el.async = true;
+    el.onload = () => typeof self[globalName] === "function" ? resolve(self[globalName])
+                     : reject(new Error(src + " loaded but did not define " + globalName));
+    el.onerror = () => reject(new Error("failed to load " + src));
+    document.head.appendChild(el);
+  });
+}
+function loadPiperG2P(){
+  if(!piperG2P){
+    piperG2P = (async () => {
+      const factory = await loadClassicScript("snt_g2p_piper18.js?v=20261130", "SaanoG2PPiper18");
+      return factory({ print: t => console.debug("g2p18: " + t),
+                       printErr: t => (G2P_CHATTER.test(t) ? console.debug : console.error)("g2p18: " + t) });
+    })();
+    piperG2P.catch(() => { piperG2P = null; });
+  }
+  return piperG2P;
+}
+function loadMetaVoice(key, onProgress){
+  if(!metaVoices.has(key)){
+    const pending = (async () => {
+      const meta = await fetchVoiceJson(key + "/meta.json");
+      const engine = await import("./nano_piper_voice.js?v=20261130");
+      if(!engine.isPiperNanoMeta(meta))
+        throw new Error(key + ": meta.json runtime \"" + meta.runtime + "\" (frontend " +
+                        (meta.frontend && meta.frontend.type) + ") is not one this page can play");
+      const note = progressTracker(onProgress, key + " voice");
+      const expect = {};
+      expect[meta.front] = {bytes:meta.front_bytes, sha256:meta.front_sha256};
+      expect[meta.dsp_decoder] = {bytes:meta.dsp_decoder_bytes, sha256:meta.dsp_decoder_sha256};
+      const files = new Map();   // start every download now, in parallel with the g2p module
+      const readFile = name => {
+        if(!files.has(name)) files.set(name, fetchVoiceFile(key + "/" + name, {note, expect:expect[name]}));
+        return files.get(name);
+      };
+      [meta.front, meta.offsets_header, meta.dsp_decoder, meta.frontend.phoneme_config].forEach(readFile);
+      const g2p = await loadPiperG2P();
+      const v = await engine.loadPiperNanoVoice({meta, g2p, readFile});
+      if(onProgress) onProgress(note.summary(), "done");
+      return v;
+    })();
+    pending.catch(() => metaVoices.delete(key));
+    metaVoices.set(key, pending);
+  }
+  return metaVoices.get(key);
+}
+// Streams one text: every piece goes to onPiece(Float32Array, sr) as soon as it is final, with a yield to the
+// event loop between pieces so WebAudio can start playing the first one while the rest is computed.
+async function synthMetaStream(key, text, onPiece){
+  const v = await loadMetaVoice(key);
+  const t0 = performance.now();
+  let first = null, n = 0, ids = 0, sentences = 0, lastSentence = -1, wall = 0;
+  const parts = [];
+  let tc = performance.now();
+  for(const p of v.stream(text)){
+    wall += (performance.now() - tc) / 1000;
+    if(first === null) first = (performance.now() - t0) / 1000;
+    if(p.sentence !== lastSentence){ ids += p.ids.length; lastSentence = p.sentence; sentences = p.sentences; }
+    parts.push(p.samples); n += p.samples.length;
+    onPiece(p.samples, v.sampleRate);
+    await uiBreath();
+    tc = performance.now();
+  }
+  wall += (performance.now() - tc) / 1000;
+  const pcm = new Float32Array(n);
+  let o = 0; for(const p of parts){ pcm.set(p, o); o += p.length; }
+  return {pcm, ids:{length:ids}, wall, sr:v.sampleRate, firstAudio:first, sentences, idSource:"espeak-ng (Piper 1.8) wasm"};
+}
+
 async function synthTrellis(text){
   const bundle = await loadTrellisBundle();
   if(!trellisFrontend){
@@ -1557,8 +1730,37 @@ async function synth(){
     if (voice.key === "mcu") { setState("loading model\u2026"); await uiBreath(); await loadMcuAssets(); }
     else if (voice.trellis) await loadTrellisBundle(onLoad);
     else if (voice.nano) await loadNanoBundle(voice.key, onLoad);
+    else if (voice.metaRuntime) await loadMetaVoice(voice.key, onLoad);
     else await loadVoiceBundle(voice.key, onLoad);
     await uiBreath();
+
+    if (voice.metaRuntime){
+      // Piper splits the sentences itself (splitChunks would cut where Piper does not), and the audio streams
+      // piece by piece inside each sentence rather than one buffer per chunk.
+      setState("synthesizing\u2026"); await uiBreath();
+      let player = null, ttfu = null;
+      const r = await synthMetaStream(voice.key, text, (pcm, sr) => {
+        if(!player){
+          player = makeStreamPlayer(sr);
+          ttfu = (performance.now() - tStart) / 1000;
+          $("time").textContent = ttfu.toFixed(2) + " s to first audio (incl. download)";
+          log("first audio after " + ttfu.toFixed(2) + " s");
+        }
+        player.push(pcm);
+      });
+      lastPcm = r.pcm; lastSr = r.sr;
+      const secs = r.pcm.length / r.sr, rtf = r.wall / secs;
+      log(r.sentences + (r.sentences > 1 ? " sentences: " : " sentence: ") + secs.toFixed(2) + " s audio in " +
+          r.wall.toFixed(3) + " s (first piece after " + (r.firstAudio * 1000).toFixed(1) + " ms of compute)");
+      $("phon").textContent = r.ids.length + " ids (" + r.idSource + ")";
+      $("dur").textContent = secs.toFixed(2) + " s @ " + (r.sr/1000).toFixed(2) + " kHz";
+      $("time").textContent = (ttfu === null ? 0 : ttfu).toFixed(2) + " s to first audio (incl. download) \u00B7 "
+                           + r.wall.toFixed(2) + " s compute";
+      $("rtf").textContent = rtf<1 ? (1/rtf).toFixed(1)+"\u00D7 faster than real time" : rtf.toFixed(2)+"\u00D7 real time";
+      setState("done \u2014 " + r.sentences + (r.sentences>1?" sentences":" sentence") + ".");
+      $("play").disabled = false;
+      return;
+    }
 
     const chunks = splitChunks(text);
     const doChunk = t => voice.trellis ? synthTrellis(t)
@@ -1626,8 +1828,19 @@ async function playSample(btn){
     const onLoad = (m, kind) => say(kind === "done" ? m : m);
     if(v.trellis) await loadTrellisBundle(onLoad);
     else if(v.nano) await loadNanoBundle(v.key, onLoad);
+    else if(v.metaRuntime) await loadMetaVoice(v.key, onLoad);
     else await loadVoiceBundle(v.key, onLoad);
     const loaded = noteEl ? noteEl.textContent : "";
+    if(v.metaRuntime){
+      say((loaded ? loaded + " \u00B7 " : "") + "synthesizing");
+      await uiBreath();
+      const t0m = performance.now();
+      let playerM = null;
+      const r = await synthMetaStream(v.key, text, (pcm, sr) => { if(!playerM) playerM = makeStreamPlayer(sr); playerM.push(pcm); });
+      say((loaded ? loaded + " \u00B7 " : "") + (r.pcm.length / r.sr).toFixed(1) + " s of audio in " +
+          ((performance.now() - t0m) / 1000).toFixed(2) + " s");
+      return;
+    }
     const doChunk = t => v.trellis ? synthTrellis(t)
                        : v.nano ? synthNano(v.key, t) : synthVoice(v.key, t);
     const t0 = performance.now();

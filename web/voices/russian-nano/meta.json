@@ -1,0 +1,24 @@
+{
+  "key": "russian-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 95808,
+  "front_sha256": "db840995bd2f0349e94e3040d7413d154e848c212aded0226418d9c5164f0ad5",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 151,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "ru"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "9dcd76a3072d3d3cae166a9b3b470831bdf6a328da32e7ac63a08d8db53823cf",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "bc9c1e0c6b60fc2f6cc0870bdd4261c8133830d3764ed549b3d6391a953e3b1a"
+}
