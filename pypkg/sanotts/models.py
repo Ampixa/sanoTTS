@@ -1,10 +1,9 @@
-"""Pure-numpy forward passes for the saanoTTS Root-A student stack.
+"""Pure-numpy forward passes for the saanoTTS Root-A model stack.
 
 These mirror the fp32 reference C runtime (mcu/src/snt_front_f32.c and
 mcu/src/snt_piperlite.c in the parent research repo), which itself was
-ported from the PyTorch training code (tools/train_roota_piper_duration_student.py,
-tools/train_roota_piper_latent_student.py, tools/train_roota_piper_decoder_student.py)
-and gated against it at correlation 1.0. Operation *order* here does not need to be
+ported from the PyTorch reference implementation of the duration, acoustic and
+decoder models and gated against it at correlation 1.0. Operation *order* here does not need to be
 bit-identical to either reference (numpy's BLAS-backed matmuls accumulate in a
 different order than the scalar C loops or PyTorch's cuDNN/MKL kernels), only
 numerically equivalent -- differences are float32-rounding-noise sized, far below
@@ -171,7 +170,7 @@ def residual_conv_block(
 
 
 # --------------------------------------------------------------------------
-# Duration student ("architecture": "duration_conv" in the manifest)
+# Duration model ("architecture": "duration_conv" in the manifest)
 # --------------------------------------------------------------------------
 
 def duration_forward(
@@ -224,7 +223,7 @@ def duration_forward(
 
 
 # --------------------------------------------------------------------------
-# Acoustic student ("architecture": "token_context" in the manifest)
+# Acoustic model ("architecture": "token_context" in the manifest)
 # --------------------------------------------------------------------------
 
 def output_adapter_forward(
@@ -233,7 +232,7 @@ def output_adapter_forward(
     config: dict[str, Any],
     prefix: str = "adapter.",
 ) -> np.ndarray:
-    """The decoder-facing latent calibration layer of a `calibrated` student.
+    """The decoder-facing latent calibration layer of a `calibrated` model.
 
     Structurally small: an optional depthwise convolution, an optional low-rank
     residual `x + up(tanh(down(x)))`, then a per-channel scale and bias, over
@@ -241,7 +240,7 @@ def output_adapter_forward(
     training so it can be bolted onto an existing acoustic checkpoint, which is
     why several shipped voices carry one.
 
-    `latent` is `[frames, channels]`, matching the acoustic student's output.
+    `latent` is `[frames, channels]`, matching the acoustic model's output.
     """
 
     mode = str(config.get("mode") or "affine")
@@ -384,7 +383,7 @@ def acoustic_forward(
 
 
 # --------------------------------------------------------------------------
-# Decoder student ("variant": "piperlite" in the manifest)
+# Decoder model ("variant": "piperlite" in the manifest)
 # --------------------------------------------------------------------------
 
 _BANK_KERNELS = (3, 5, 7)

@@ -1,6 +1,6 @@
 """Vietnamese text -> the espeak-shaped IPA the `vi` piperlite voice is keyed on.
 
-`vi-vais1000-1p46m` was distilled from a Piper/VITS teacher whose front end is
+`vi-vais1000-1p46m` is trained to match a Piper/VITS voice whose front end is
 espeak-ng, so the target is the symbol stream that voice was trained on, not
 "correct Vietnamese IPA". This module reaches that stream with hand-written
 rules and no espeak-ng, which is the point: espeak-ng is GPL-3.0 and has no
@@ -36,7 +36,7 @@ a final `c`/`ch` prints as `c` except after a rounded back vowel, where it is
 `k`; the `anh`/`ach` nucleus prints as `e-`, with an ASCII hyphen inside the
 phoneme string; and the tone slot -- which sits after the nucleus and before
 any coda -- prints `ɜ` for the rising `sắc` tone rather than a digit. All of
-that is what the student saw during distillation, so all of it has to be
+that is what the voice was built on, so all of it has to be
 matched.
 
 **Where this deliberately differs from espeak-ng.** espeak-ng carries a

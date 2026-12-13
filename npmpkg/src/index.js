@@ -212,6 +212,9 @@ export const KNOWN_VOICES = Object.freeze([
   { key: 'nepali', label: 'Nepali', language: 'Nepali', flag: '🇳🇵' },
   { key: 'hindi', label: 'Hindi', language: 'Hindi', flag: '🇮🇳' },
   { key: 'chinese', label: 'Chinese', language: 'Chinese', flag: '🇨🇳' },
+  { key: 'amy-nano', label: 'amy (nano)', language: 'English', flag: '🇺🇸' },
+  { key: 'hfc-nano', label: 'hfc (nano)', language: 'English', flag: '🇺🇸' },
+  { key: 'kristin-nano', label: 'kristin (nano)', language: 'English', flag: '🇺🇸' },
   { key: 'german-nano', label: 'German (nano)', language: 'German', flag: '🇩🇪' },
   { key: 'french-nano', label: 'French (nano)', language: 'French', flag: '🇫🇷' },
   { key: 'spanish-nano', label: 'Spanish (nano)', language: 'Spanish', flag: '🇪🇸' },
@@ -219,6 +222,8 @@ export const KNOWN_VOICES = Object.freeze([
   { key: 'vietnamese-nano', label: 'Vietnamese (nano)', language: 'Vietnamese', flag: '🇻🇳' },
   { key: 'russian-nano', label: 'Russian (nano)', language: 'Russian', flag: '🇷🇺' },
   { key: 'hindi-nano', label: 'Hindi (nano)', language: 'Hindi', flag: '🇮🇳' },
+  { key: 'indonesian-nano', label: 'Indonesian (nano)', language: 'Indonesian', flag: '🇮🇩' },
+  { key: 'nepali-nano', label: 'Nepali (nano)', language: 'Nepali', flag: '🇳🇵' },
 ]);
 
 export class SanoTTS {

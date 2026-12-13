@@ -1,160 +1,309 @@
 {
- "_comment": "Alias -> release package name for VOICE_RELEASE_BASE_URL/<package>.tar.gz downloads. Package names match the directories under releases/multivoice-20260713 in the saanoTTS research repo, which is what tools/export_roota_self_contained_package.py produces per voice.",
- "voices": {
-  "amy": {
-   "package": "amy-en-1p46m",
-   "language": "en_US",
-   "sample_rate": 22050
+  "_comment": "Alias -> release package name for Hugging Face and GitHub release downloads.",
+  "voices": {
+    "amy": {
+      "package": "amy-en-1p46m",
+      "language": "en_US",
+      "sample_rate": 22050
+    },
+    "amy-1p1m": {
+      "package": "amy-en-1p1m",
+      "language": "en_US",
+      "sample_rate": 22050
+    },
+    "amy-1p8m": {
+      "package": "amy-en-1p8m",
+      "language": "en_US",
+      "sample_rate": 22050
+    },
+    "hfc": {
+      "package": "hfc-en-1p8m",
+      "language": "en_US",
+      "sample_rate": 22050
+    },
+    "kristin": {
+      "package": "kristin-en-1p4m",
+      "language": "en_US",
+      "sample_rate": 22050
+    },
+    "vi": {
+      "package": "vi-vais1000-1p46m",
+      "language": "vi_VN",
+      "sample_rate": 22050
+    },
+    "id": {
+      "package": "id-newstts-1p46m",
+      "language": "id_ID",
+      "sample_rate": 22050
+    },
+    "ar": {
+      "package": "ar-kareem-1p57m",
+      "language": "ar_JO",
+      "sample_rate": 22050
+    },
+    "cs": {
+      "package": "cs-jirka-1p57m",
+      "language": "cs_CZ",
+      "sample_rate": 22050
+    },
+    "cs-tiny": {
+      "package": "cs-jirka-0p51m",
+      "language": "cs_CZ",
+      "sample_rate": 22050
+    },
+    "de": {
+      "package": "de-thorsten-1p57m",
+      "language": "de_DE",
+      "sample_rate": 22050
+    },
+    "de-tiny": {
+      "package": "de-thorsten-0p51m",
+      "language": "de_DE",
+      "sample_rate": 22050
+    },
+    "es": {
+      "package": "es-davefx-1p56m",
+      "language": "es_ES",
+      "sample_rate": 22050
+    },
+    "es-tiny": {
+      "package": "es-davefx-0p51m",
+      "language": "es_ES",
+      "sample_rate": 22050
+    },
+    "fr": {
+      "package": "fr-siwis-1p57m",
+      "language": "fr_FR",
+      "sample_rate": 22050
+    },
+    "it": {
+      "package": "it-serena-1p57m",
+      "language": "it_IT",
+      "sample_rate": 22050
+    },
+    "it-tiny": {
+      "package": "it-serena-0p51m",
+      "language": "it_IT",
+      "sample_rate": 22050
+    },
+    "pt": {
+      "package": "pt-cadu-1p57m",
+      "language": "pt_BR",
+      "sample_rate": 22050
+    },
+    "pt-tiny": {
+      "package": "pt-cadu-0p51m",
+      "language": "pt_BR",
+      "sample_rate": 22050
+    },
+    "ro": {
+      "package": "ro-mihai-1p57m",
+      "language": "ro_RO",
+      "sample_rate": 22050
+    },
+    "ro-tiny": {
+      "package": "ro-mihai-0p51m",
+      "language": "ro_RO",
+      "sample_rate": 22050
+    },
+    "ru": {
+      "package": "ru-irina-1p57m",
+      "language": "ru_RU",
+      "sample_rate": 22050
+    },
+    "ru-tiny": {
+      "package": "ru-irina-0p51m",
+      "language": "ru_RU",
+      "sample_rate": 22050
+    },
+    "tr": {
+      "package": "tr-dfki-1p56m",
+      "language": "tr_TR",
+      "sample_rate": 22050
+    },
+    "tr-tiny": {
+      "package": "tr-dfki-0p51m",
+      "language": "tr_TR",
+      "sample_rate": 22050
+    },
+    "zh": {
+      "package": "zh-xiaoya-1p55m",
+      "language": "zh_CN",
+      "sample_rate": 22050
+    },
+    "heart-nano": {
+      "package": "heartnano-f16",
+      "language": "en_US",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v2",
+      "parameters": 104215,
+      "archive": "heartnano-f16-s48k65"
+    },
+    "heart-nano-s": {
+      "alias_of": "heart-nano",
+      "package": "heartnano-f16",
+      "language": "en_US",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v2",
+      "parameters": 104215,
+      "archive": "heartnano-f16-s48k65"
+    },
+    "heart": {
+      "package": "heart-dsp",
+      "language": "en_US",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 888097,
+      "archive": "heart-dsp-20261213",
+      "size_bytes": 3443801,
+      "weights": "f32"
+    },
+    "heart-2p27m": {
+      "package": "heart",
+      "language": "en_US",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v2",
+      "parameters": 2272145,
+      "weights": "f32",
+      "archive": "heart-r227f32"
+    },
+    "de-nano": {
+      "package": "de-thorsten-nano",
+      "language": "de_DE",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 110143,
+      "archive": "de-thorsten-nano-20261213",
+      "size_bytes": 216407,
+      "requires_extra": "piper"
+    },
+    "fr-nano": {
+      "package": "fr-siwis-nano",
+      "language": "fr_FR",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 110143,
+      "archive": "fr-siwis-nano-20261213",
+      "size_bytes": 216409,
+      "requires_extra": "piper"
+    },
+    "es-nano": {
+      "package": "es-davefx-nano",
+      "language": "es_ES",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 110143,
+      "archive": "es-davefx-nano-20261213",
+      "size_bytes": 216408,
+      "requires_extra": "piper"
+    },
+    "it-nano": {
+      "package": "it-serena-nano",
+      "language": "it_IT",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 110143,
+      "archive": "it-serena-nano-20261213",
+      "size_bytes": 216258,
+      "requires_extra": "piper"
+    },
+    "vi-nano": {
+      "package": "vi-vais1000-nano",
+      "language": "vi_VN",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 110143,
+      "archive": "vi-vais1000-nano-20261213",
+      "size_bytes": 216446,
+      "requires_extra": "piper"
+    },
+    "ru-nano": {
+      "package": "ru-irina-nano",
+      "language": "ru_RU",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 109288,
+      "archive": "ru-irina-nano-20261213",
+      "size_bytes": 212441,
+      "requires_extra": "piper"
+    },
+    "hi-nano": {
+      "package": "hi-pratham-nano",
+      "language": "hi_IN",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 109630,
+      "archive": "hi-pratham-nano-20261213",
+      "size_bytes": 213930,
+      "requires_extra": "piper"
+    },
+    "id-nano": {
+      "package": "id-newstts-nano",
+      "language": "id_ID",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 109858,
+      "archive": "id-newstts-nano-20261213",
+      "size_bytes": 214946,
+      "requires_extra": "piper"
+    },
+    "ne-nano": {
+      "package": "ne-chitwan-nano",
+      "language": "ne_NP",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 110143,
+      "archive": "ne-chitwan-nano-20261213",
+      "size_bytes": 216211,
+      "requires_extra": "piper"
+    },
+    "amy-nano": {
+      "package": "en-amy-nano",
+      "language": "en_US",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 110143,
+      "archive": "en-amy-nano-20261213",
+      "size_bytes": 216291,
+      "requires_extra": "piper"
+    },
+    "hfc-nano": {
+      "package": "en-hfc-nano",
+      "language": "en_US",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 110143,
+      "archive": "en-hfc-nano-20261213",
+      "size_bytes": 216363,
+      "requires_extra": "piper"
+    },
+    "kristin-nano": {
+      "package": "en-kristin-nano",
+      "language": "en_US",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v3",
+      "parameters": 109630,
+      "archive": "en-kristin-nano-20261213",
+      "size_bytes": 213980,
+      "requires_extra": "piper"
+    }
   },
-  "amy-1p1m": {
-   "package": "amy-en-1p1m",
-   "language": "en_US",
-   "sample_rate": 22050
-  },
-  "amy-1p8m": {
-   "package": "amy-en-1p8m",
-   "language": "en_US",
-   "sample_rate": 22050
-  },
-  "hfc": {
-   "package": "hfc-en-1p8m",
-   "language": "en_US",
-   "sample_rate": 22050
-  },
-  "kristin": {
-   "package": "kristin-en-1p4m",
-   "language": "en_US",
-   "sample_rate": 22050
-  },
-  "vi": {
-   "package": "vi-vais1000-1p46m",
-   "language": "vi_VN",
-   "sample_rate": 22050
-  },
-  "id": {
-   "package": "id-newstts-1p46m",
-   "language": "id_ID",
-   "sample_rate": 22050
-  },
-  "heart-nano": {
-   "package": "heartnano",
-   "language": "en_US",
-   "sample_rate": 24000,
-   "runtime": "nano",
-   "release": "voices-v2",
-   "parameters": 294279,
-   "archive": "heartnano-e13b"
-  },
-  "heart": {
-   "package": "heart",
-   "language": "en_US",
-   "sample_rate": 24000,
-   "runtime": "nano",
-   "release": "voices-v2",
-   "parameters": 2272145,
-   "weights": "f32",
-   "archive": "heart-r227f32"
-  },
-  "ar": {
-   "package": "ar-kareem-1p57m",
-   "language": "ar_JO",
-   "sample_rate": 22050
-  },
-  "cs": {
-   "package": "cs-jirka-1p57m",
-   "language": "cs_CZ",
-   "sample_rate": 22050
-  },
-  "cs-tiny": {
-   "package": "cs-jirka-0p51m",
-   "language": "cs_CZ",
-   "sample_rate": 22050
-  },
-  "de": {
-   "package": "de-thorsten-1p57m",
-   "language": "de_DE",
-   "sample_rate": 22050
-  },
-  "de-tiny": {
-   "package": "de-thorsten-0p51m",
-   "language": "de_DE",
-   "sample_rate": 22050
-  },
-  "es": {
-   "package": "es-davefx-1p56m",
-   "language": "es_ES",
-   "sample_rate": 22050
-  },
-  "es-tiny": {
-   "package": "es-davefx-0p51m",
-   "language": "es_ES",
-   "sample_rate": 22050
-  },
-  "fr": {
-   "package": "fr-siwis-1p57m",
-   "language": "fr_FR",
-   "sample_rate": 22050
-  },
-  "it": {
-   "package": "it-serena-1p57m",
-   "language": "it_IT",
-   "sample_rate": 22050
-  },
-  "it-tiny": {
-   "package": "it-serena-0p51m",
-   "language": "it_IT",
-   "sample_rate": 22050
-  },
-  "pt": {
-   "package": "pt-cadu-1p57m",
-   "language": "pt_BR",
-   "sample_rate": 22050
-  },
-  "pt-tiny": {
-   "package": "pt-cadu-0p51m",
-   "language": "pt_BR",
-   "sample_rate": 22050
-  },
-  "ro": {
-   "package": "ro-mihai-1p57m",
-   "language": "ro_RO",
-   "sample_rate": 22050
-  },
-  "ro-tiny": {
-   "package": "ro-mihai-0p51m",
-   "language": "ro_RO",
-   "sample_rate": 22050
-  },
-  "ru": {
-   "package": "ru-irina-1p57m",
-   "language": "ru_RU",
-   "sample_rate": 22050
-  },
-  "ru-tiny": {
-   "package": "ru-irina-0p51m",
-   "language": "ru_RU",
-   "sample_rate": 22050
-  },
-  "tr": {
-   "package": "tr-dfki-1p56m",
-   "language": "tr_TR",
-   "sample_rate": 22050
-  },
-  "tr-tiny": {
-   "package": "tr-dfki-0p51m",
-   "language": "tr_TR",
-   "sample_rate": 22050
-  },
-  "zh": {
-   "package": "zh-xiaoya-1p55m",
-   "language": "zh_CN",
-   "sample_rate": 22050
-  },
-  "pl": {
-   "package": "pl-gosia-1p57m",
-   "language": "pl_PL",
-   "sample_rate": 22050
-  }
- },
- "_comment_nano": "Voices with \"runtime\": \"nano\" come from the voices-v2 release and run through sanotts.nano, not sanotts.models: a different graph (mel-100 -> ConvNeXt1D -> iSTFT, noise-fed decoder) that models.py rejects. Their packages carry front_q8.bin/model_q8.bin/meta.json rather than the roota.raw-fp16.v1 manifest."
+  "_comment_nano": "Voices with \"runtime\": \"nano\" run through sanotts.nano / sanotts.nano_dsp (24 kHz, streaming).",
+  "_comment_v3": "voices-v3 (sanotts 0.7.0): heart is the 888k voice with the harmonic-plus-noise decoder (package heart-dsp/); the 2.27M voice stays as heart-2p27m (package heart/). The twelve *-nano voices use frontend type \"piper-espeak\" and require the optional extra: pip install \"sanotts[piper]\"."
 }

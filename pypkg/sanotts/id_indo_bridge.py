@@ -2,8 +2,8 @@
 
 ``id_indo_g2p`` is a faithful port and emits ordinary IPA. This module is the
 part that is *not* faithful to anything, and it is separate so that every
-decision in it can be argued with one at a time. ``id-newstts-1p46m`` was
-distilled from a Piper/VITS teacher whose front end is espeak-ng, so its
+decision in it can be argued with one at a time. ``id-newstts-1p46m`` is
+trained to match a Piper/VITS voice whose front end is espeak-ng, so its
 ``phoneme_id_map`` is keyed on the codepoints espeak-ng printed and on no
 standard, and its acoustic model has only ever seen the token distribution
 espeak-ng produces. Four decisions follow from that, and each was measured on
@@ -52,8 +52,8 @@ flag says which half did it.
 Whisper word error rate rather than saving it: 0.2320 against 0.2037 for
 ``id_g2p``, a paired +0.0283 whose 95% confidence interval excludes zero. The
 front end is more correct and the voice is less intelligible, because the voice
-was distilled on the incorrect one. Nothing here is the default. The value of
-this module is as the front end of the next Indonesian training run.
+was built on the incorrect one. Nothing here is the default. The value of
+this module is as the front end of the next Indonesian voice.
 
 Measured end to end in ``experiments/evidence/id-indo-g2p-ab-20260904.json``,
 and read out in ``docs/id-indo-g2p-frontend.md``.

@@ -1,0 +1,44 @@
+# sanotts changelog
+
+## 0.7.0 (2026-12-13)
+
+### Voices
+
+- **heart** is now the 888,097-parameter voice: heart's own front end with a 75,218-parameter harmonic-plus-noise
+  decoder in float16, 3.44 MB instead of 9.14 MB. It streams like heart-nano and downloads into `heart-dsp/` so a
+  cached `heart/` from 0.5.x is not reused. On 200 held-out English sentences: WER 2.83 % plain / 6.23 % symbols
+  (0.5.8 heart: 3.27 % / 6.48 %), UTMOS 4.05 / 4.09 (3.27 / 3.29).
+- **heart-2p27m** keeps the 2,272,145-parameter heart of 0.5.x (`heart/`, neural decoder) unchanged.
+- **Twelve new ~110k nano voices** (~215 KB each, 24 kHz, streaming, harmonic-plus-noise decoder):
+
+  | Voice | Language | Params | WER plain | WER symbols | UTMOS plain |
+  |---|---|---:|---:|---:|---:|
+  | `amy-nano` | English (Amy) | 110,143 | 4.06 % | – | 4.04 |
+  | `hfc-nano` | English (HFC) | 110,143 | 3.89 % | 4.03 % | 4.19 |
+  | `kristin-nano` | English (Kristin) | 109,630 | 4.57 % | 5.14 % | 4.12 |
+  | `de-nano` | German | 110,143 | 8.33 % | 11.41 % | – |
+  | `fr-nano` | French | 110,143 | 7.13 % | 10.54 % | 2.74 |
+  | `es-nano` | Spanish | 110,143 | 5.12 % | 8.44 % | 2.18 |
+  | `it-nano` | Italian | 110,143 | 4.95 % | 6.69 % | 2.91 |
+  | `vi-nano` | Vietnamese | 110,143 | 17.61 % | 13.77 % | 1.96 |
+  | `ru-nano` | Russian | 109,288 | 10.35 % | 9.15 % | 2.96 |
+  | `hi-nano` | Hindi | 109,630 | 10.73 % | 14.43 % | 3.27 |
+  | `id-nano` | Indonesian | 109,858 | 8.27 % | 10.79 % | 2.18 |
+  | `ne-nano` | Nepali | 110,143 | – | – | 2.10 |
+
+  These twelve voices require the optional extra `pip install "sanotts[piper]"`.
+- **Classic multilingual piperlite voices** are also unified in the registry (`ar`, `cs`, `cs-tiny`, `de`,
+  `de-tiny`, `es`, `es-tiny`, `fr`, `it`, `it-tiny`, `pt`, `pt-tiny`, `ro`, `ro-tiny`, `ru`, `ru-tiny`, `tr`,
+  `tr-tiny`, `zh`), alongside `amy`, `amy-1p1m`, `amy-1p8m`, `hfc`, `kristin`, `id`, `vi`, `heart-nano` (104k),
+  and `heart-nano-s`.
+
+### Runtime
+
+- Unified `master` and `release-0.6.0` runtime lines into `0.7.0`: includes the harmonic-plus-noise DSP decoder
+  (`sanotts.nano_dsp`), Piper 1.8 espeak front end (`sanotts.piper_front`), calibrated piperlite output adapters,
+  espeak-free Chinese pinyin G2P (`sanotts.zh_g2p`), Mexican Spanish normalization (`sanotts.mexican_g2p`),
+  parallel Hugging Face package downloads, 96k OOV model (`oov_small_en_us.npz`), clock-time/digit-group
+  normalization, and English `"live"`/`"lived"` pronunciation fixes.
+- Core `sanotts` remains pure-numpy and MIT; `piper` (`piper-tts>=1.8,<2`), `espeak` (`phonemizer-fork` +
+  `espeakng-loader`), and `all` are optional extras.
+- For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).

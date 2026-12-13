@@ -1,6 +1,6 @@
 """Indonesian text -> the espeak-shaped IPA the `id` piperlite voice is keyed on.
 
-`id-newstts-1p46m` was distilled from a Piper/VITS teacher whose front end is
+`id-newstts-1p46m` is trained to match a Piper/VITS voice whose front end is
 espeak-ng, so the target here is not "correct Indonesian IPA" -- it is the
 symbol stream that voice was trained on. This module reaches that stream with
 hand-written rules and no espeak-ng, which is the whole point: espeak-ng is

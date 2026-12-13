@@ -1,0 +1,123 @@
+"""The bundled voice registry (sanotts/tables/voices.json).
+
+Since 0.5.7 the name heart-nano means the streaming 104k voice with the harmonic-plus-noise decoder; since
+0.5.8 it is the same voice with float16 decoder weights and no neural decoder blob (heartnano-f16/; 0.5.7 read
+heartnano-dsp/). 0.5.6 pointed it at heartnanos/ (263k, neural decoder); heart-nano-s is kept as an alias so
+0.5.5 scripts keep working. The first heart-nano (heartnano/, 294k) is no longer in the registry.
+
+Since 0.7.0 heart is the 888k voice with the harmonic-plus-noise decoder (heart-dsp/); the 2.27M voice of 0.5.x
+stays as heart-2p27m (heart/). The twelve voices-v3 nano voices (*-nano) need the piper extra.
+
+Run:  python3 -m pytest pypkg/tests/test_voice_registry.py -v
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "pypkg"))
+
+from sanotts import voicepack  # noqa: E402
+
+
+def _voices():
+    with voicepack.KNOWN_VOICES_TABLE.open(encoding="utf-8") as fh:
+        return json.load(fh)["voices"]
+
+
+def test_heart_nano_is_the_streaming_voice():
+    e = voicepack._registry_entry("heart-nano")
+    assert e["package"] == "heartnano-f16"
+    assert e["parameters"] == 104_215
+    assert e["archive"] == "heartnano-f16-s48k65"
+    assert voicepack.voice_runtime("heart-nano") == "nano"
+
+
+def test_heart_nano_s_is_an_alias():
+    a, b = voicepack._registry_entry("heart-nano-s"), voicepack._registry_entry("heart-nano")
+    assert a.pop("alias_of") == "heart-nano"
+    assert a == b
+
+
+def test_first_heart_nano_is_gone():
+    assert all(v["package"] != "heartnano" for v in _voices().values())
+
+
+def test_aliases_point_at_real_entries():
+    voices = _voices()
+    for name, v in voices.items():
+        target = v.get("alias_of")
+        if target is None:
+            continue
+        assert target in voices and "alias_of" not in voices[target], name
+        same = {k: x for k, x in v.items() if k != "alias_of"}
+        assert same == voices[target], name
+
+
+def test_unknown_voice_lists_names():
+    with pytest.raises(voicepack.VoicePackError, match="heart-nano"):
+        voicepack._registry_entry("heart-nanoo")
+
+
+def test_dsp_voice_has_its_own_cache_directory():
+    assert voicepack._registry_entry("heart-nano")["package"] not in ("heartnanos", "heartnano-dsp")
+
+
+NANO_V3 = {
+    "de-nano": "de_DE",
+    "fr-nano": "fr_FR",
+    "es-nano": "es_ES",
+    "it-nano": "it_IT",
+    "vi-nano": "vi_VN",
+    "ru-nano": "ru_RU",
+    "hi-nano": "hi_IN",
+    "id-nano": "id_ID",
+    "ne-nano": "ne_NP",
+    "amy-nano": "en_US",
+    "hfc-nano": "en_US",
+    "kristin-nano": "en_US",
+}
+
+
+def test_heart_is_the_dsp_voice_and_the_old_one_stays():
+    new, old = voicepack._registry_entry("heart"), voicepack._registry_entry("heart-2p27m")
+    assert (new["package"], new["parameters"], new["release"]) == ("heart-dsp", 888_097, "voices-v3")
+    assert (old["package"], old["parameters"], old["archive"]) == ("heart", 2_272_145, "heart-r227f32")
+    assert new["package"] != old["package"]
+
+
+def test_v3_nano_voices_are_registered():
+    voices = _voices()
+    for name, lang in NANO_V3.items():
+        e = voices[name]
+        assert e["language"] == lang and e["runtime"] == "nano" and e["release"] == "voices-v3", name
+        assert e["requires_extra"] == "piper" and e["sample_rate"] == 24000, name
+        assert 100_000 < e["parameters"] < 120_000 and 200_000 < e["size_bytes"] < 230_000, name
+
+
+def test_every_package_has_one_name_or_an_alias():
+    seen = {}
+    for name, e in _voices().items():
+        if "alias_of" in e:
+            continue
+        assert e["package"] not in seen, (name, seen.get(e["package"]))
+        seen[e["package"]] = name
+
+
+def test_old_names_are_kept():
+    voices = _voices()
+    for name, package in {
+        "amy": "amy-en-1p46m",
+        "vi": "vi-vais1000-1p46m",
+        "id": "id-newstts-1p46m",
+        "zh": "zh-xiaoya-1p55m",
+        "heart-nano": "heartnano-f16",
+        "kristin": "kristin-en-1p4m",
+        "hfc": "hfc-en-1p8m",
+    }.items():
+        assert voices[name]["package"] == package, name

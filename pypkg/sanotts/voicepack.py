@@ -161,8 +161,11 @@ class NanoVoicePack:
     directory: Path
     meta: dict[str, Any]
     front: bytes
-    dec: bytes
+    dec: bytes | None
     offsets: dict[str, int]
+    # Optional harmonic-plus-noise decoder weights (meta.json "dsp_decoder"); when present the voice is decoded
+    # by nano_dsp instead of the neural decoder in `dec`, which still ships so older versions can play it.
+    dsp: bytes | None = None
 
     @property
     def sample_rate(self) -> int:
@@ -191,9 +194,14 @@ def _load_nano_directory(name: str, directory: Path) -> NanoVoicePack:
         raise VoicePackError(
             f"{directory}: meta.json runtime is {meta.get('runtime')!r}, expected 'snt_nano'"
         )
-    blobs: dict[str, bytes] = {}
+    blobs: dict[str, bytes | None] = {}
     for key in ("front", "dec"):
         filename = meta.get(key)
+        if key == "dec" and not filename and meta.get("dsp_decoder"):
+            # A voice decoded by the harmonic-plus-noise decoder needs no neural decoder blob; one that ships
+            # without it cannot be played by sanotts <= 0.5.6 and must not be registered for those versions.
+            blobs[key] = None
+            continue
         if not filename:
             raise VoicePackError(f"{directory}: meta.json has no {key!r} entry")
         path = directory / filename
@@ -239,8 +247,24 @@ def _load_nano_directory(name: str, directory: Path) -> NanoVoicePack:
     from .nano import parse_meta_header  # noqa: PLC0415 - avoids a cycle at import time
 
     offsets = parse_meta_header(header_path)
+    dsp = None
+    dsp_name = meta.get("dsp_decoder")
+    if dsp_name:
+        dsp_path = directory / dsp_name
+        if not dsp_path.is_file():
+            raise VoicePackError(f"{directory}: meta.json names dsp_decoder {dsp_name} but the file is missing")
+        dsp = dsp_path.read_bytes()
+        if meta.get("dsp_decoder_bytes") is not None and len(dsp) != int(meta["dsp_decoder_bytes"]):
+            raise VoicePackError(f"{dsp_path}: size {len(dsp)} != meta dsp_decoder_bytes {meta['dsp_decoder_bytes']}")
+        want = meta.get("dsp_decoder_sha256")
+        if not want:
+            raise VoicePackError(f"{directory}: dsp_decoder without dsp_decoder_sha256")
+        got = _sha256_hex(dsp)
+        if got != want:
+            raise VoicePackError(f"{dsp_path}: sha256 mismatch (meta={want}, actual={got}); "
+                                 "the voice package is corrupt or was tampered with")
     return NanoVoicePack(name=name, directory=directory, meta=meta,
-                         front=blobs["front"], dec=blobs["dec"], offsets=offsets)
+                         front=blobs["front"], dec=blobs["dec"], offsets=offsets, dsp=dsp)
 
 
 def _load_from_directory(name: str, directory: Path) -> VoicePack:
@@ -327,12 +351,7 @@ def _fetch_from_hf(package_name: str, dest_dir: Path) -> None:
     staging = dest_dir.with_name(dest_dir.name + ".partial")
     shutil.rmtree(staging, ignore_errors=True)
     staging.mkdir(parents=True)
-    # Prose is not a runtime input. A package carries a README and a
-    # runtime-kernels note for people reading the repository, and fetching them
-    # cost two extra round trips -- about a second of the first call -- to put
-    # files on disk that nothing ever opens. Skipping by suffix rather than by
-    # name keeps the "list, do not assume" property that the rest of this
-    # function exists for: a new *data* file still arrives without a code change.
+    # Prose is not a runtime input; skip markdown/text docs during download.
     wanted = [f for f in files if not f.lower().endswith((".md", ".txt"))]
     if not wanted:
         raise VoicePackError(f"{HF_REPO}/{package_name} has only documentation in it")
@@ -346,16 +365,10 @@ def _fetch_from_hf(package_name: str, dest_dir: Path) -> None:
         target.write_bytes(_http_get(f"{HF_RESOLVE_BASE}/{rfilename}"))
 
     try:
-        # These were serial, and a voice is half a dozen files each costing a
-        # round trip to the same host -- so the first call spent most of its
-        # time waiting rather than transferring. The work is IO-bound, so
-        # threads are enough and bring no dependency.
         if len(wanted) > 1:
             from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
 
             with ThreadPoolExecutor(max_workers=min(8, len(wanted))) as pool:
-                # list() so an exception in any worker propagates here, before
-                # the staging directory is promoted.
                 list(pool.map(fetch_one, wanted))
         else:
             fetch_one(wanted[0])

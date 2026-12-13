@@ -62,7 +62,7 @@ def _add_say_args(parser: argparse.ArgumentParser) -> None:
         choices=PIPERLITE_G2P_CHOICES,
         default=DEFAULT_PIPERLITE_G2P,
         help=("Grapheme-to-phoneme path for the piperlite voices (amy, kristin, "
-              "hfc, id, vi): 'espeak' is what they were distilled against and "
+              "hfc, id, vi): 'espeak' is what they were built against and "
               "needs espeak-ng; 'lexicon' is the default and reaches the same "
               "phoneme ids with no espeak-ng -- from the vendored misaki "
               "dictionaries for the English voices, and from written-out "

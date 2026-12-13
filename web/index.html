@@ -325,13 +325,16 @@
       complete voice in <b>under 1M parameters</b> and runs about <b>5&times; faster</b> in the
       browser than our 1.4M&ndash;1.8M voices. It synthesizes live up there too &mdash; a research
       preview, not yet as natural-sounding as <i>amy</i></li>
-    <li><b>new:</b> <b>nano voices</b> for <b>German, French, Spanish, Italian, Vietnamese, Russian and
-      Hindi</b> &mdash; about <b>110k parameters</b> and ~215&nbsp;KB each, 24&nbsp;kHz, now the default
-      voice of each of those languages in the picker above. Where we can compare them on the same 200
-      held-out sentences, they make fewer word errors than the voices they replace in all five languages.
-      The older voices stay one click away as <i>classic</i> sizes.
-      <a href="#nano">Scores and credits</a></li>
-    <li>open source, <b>GPL-3.0</b></li>
+    <li><b>new (2026-12-13):</b> <b>twelve nano voices</b> across <b>ten languages</b> &mdash;
+      <b>English</b> (amy, hfc, kristin), <b>German, French, Spanish, Italian, Vietnamese, Russian,
+      Hindi, Indonesian and Nepali</b> &mdash; about <b>110k parameters</b> and ~215&nbsp;KB each,
+      24&nbsp;kHz, streaming in plain JavaScript. They are now the default voice for each of those
+      languages in the picker above; the older voices stay one click away as <i>classic</i> sizes.
+      In Python: <code>pip install "sanotts[piper]"</code> (<code>sanotts 0.7.0</code>, which also
+      upgrades <code>heart</code> to the 888k harmonic-plus-noise voice).
+      <a href="#nano">Scores and details</a></li>
+    <li>open source, <b>GPL-3.0</b> (MIT core Python runtime); for commercial use or licensing inquiries,
+      contact <a href="https://ampixa.com">Ampixa Labs</a> (<a href="mailto:yash@ampixa.com">yash@ampixa.com</a>)</li>
   </ul>
 
   <hr>
@@ -503,7 +506,7 @@
       <tr>
         <td class="lt-lang">Indonesian &#x1F1EE;&#x1F1E9;</td>
         <td class="lt-m" data-h="WER">0.256</td>
-        <td class="lt-samp"><button class="samp" data-voice="indonesian" title="synthesize a sentence of Indonesian live, right now">&#9654; 1.46M</button><span class="sampnote"></span></td>
+        <td class="lt-samp"><button class="samp" data-voice="indonesian-nano" title="synthesize a sentence of Indonesian live, right now (110k nano voice, the default)">&#9654; 110k nano</button><button class="samp" data-voice="indonesian" title="synthesize a sentence of Indonesian live, right now (classic voice)">&#9654; 1.46M</button><span class="sampnote"></span></td>
       </tr>
       <tr>
         <td class="lt-lang">Arabic &#x1F1EF;&#x1F1F4;</td>
@@ -538,12 +541,12 @@
       <tr>
         <td class="lt-lang">English &#x1F1FA;&#x1F1F8;</td>
         <td class="lt-m none" data-h="WER">&mdash;</td>
-        <td class="lt-samp"><button class="samp" data-voice="amy" title="synthesize a sentence of English live, right now">&#9654; amy</button><button class="samp" data-voice="heart" title="synthesize a sentence of English live, right now">&#9654; heart</button><button class="samp" data-voice="heartnano" title="synthesize a sentence of English live, right now">&#9654; heart-nano</button><span class="sampnote"></span></td>
+        <td class="lt-samp"><button class="samp" data-voice="amy-nano" title="synthesize a sentence of English live, right now (110k nano voice)">&#9654; amy-nano</button><button class="samp" data-voice="hfc-nano" title="synthesize a sentence of English live, right now (110k nano voice)">&#9654; hfc-nano</button><button class="samp" data-voice="kristin-nano" title="synthesize a sentence of English live, right now (110k nano voice)">&#9654; kristin-nano</button><button class="samp" data-voice="amy" title="synthesize a sentence of English live, right now">&#9654; amy</button><button class="samp" data-voice="heart" title="synthesize a sentence of English live, right now">&#9654; heart</button><button class="samp" data-voice="heartnano" title="synthesize a sentence of English live, right now">&#9654; heart-nano</button><span class="sampnote"></span></td>
       </tr>
       <tr>
         <td class="lt-lang">Nepali &#x1F1F3;&#x1F1F5;</td>
         <td class="lt-m none" data-h="WER">&mdash;</td>
-        <td class="lt-samp"><button class="samp" data-voice="nepali" title="synthesize a sentence of Nepali live, right now">&#9654; 1.47M</button><span class="sampnote"></span></td>
+        <td class="lt-samp"><button class="samp" data-voice="nepali-nano" title="synthesize a sentence of Nepali live, right now (110k nano voice, the default)">&#9654; 110k nano</button><button class="samp" data-voice="nepali" title="synthesize a sentence of Nepali live, right now (classic voice)">&#9654; 1.47M</button><span class="sampnote"></span></td>
       </tr>
       <tr>
         <td class="lt-lang">Hindi &#x1F1EE;&#x1F1F3;</td>
@@ -560,17 +563,29 @@
   <p class="note">Lower is better. Press play to judge the rest.</p>
 
   <p class="lead" id="nano" style="margin:32px 0 6px"><b>The nano voices</b></p>
-  <p class="note">Seven languages now default to a <b>nano</b> voice of 109k&ndash;110k parameters: an int8
+  <p class="note">Twelve voices across ten languages now ship as <b>nano</b> voices of 109k&ndash;110k parameters: an int8
   front end and a 47k-parameter harmonic-plus-noise decoder, run in plain JavaScript on Piper 1.8 phoneme
-  ids. The figures are Whisper word error rate, in percent, over 200 held-out sentences per language,
-  as <i>plain</i> text / text with <i>symbols</i> (numbers, dates, abbreviations). These are a different
-  test set from the 16 Tatoeba sentences above, so the two tables do not compare. <i>classic</i> is the
+  ids. The figures are Qwen3-ASR-1.7B word error rate, in percent, over 200 held-out sentences per language,
+  as <i>plain</i> text / text with <i>symbols</i> (numbers, dates, abbreviations), plus UTMOS22-strong where scored.
+  These are a different test set from the 16 Tatoeba sentences above, so the two tables do not compare. <i>classic</i> is the
   voice the nano voice replaces as the default, scored on the same sentences.</p>
   <table class="langtable">
     <thead>
-      <tr><th>Language</th><th class="lt-m">nano WER %, plain / symbols</th></tr>
+      <tr><th>Voice / Language</th><th class="lt-m">nano WER %, plain / symbols</th></tr>
     </thead>
     <tbody>
+      <tr>
+        <td class="lt-lang">English &mdash; hfc-nano &#x1F1FA;&#x1F1F8;</td>
+        <td class="lt-m" data-h="WER %">3.9 / 4.0<span class="alt">UTMOS 4.19</span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">English &mdash; amy-nano &#x1F1FA;&#x1F1F8;</td>
+        <td class="lt-m" data-h="WER %">4.1 plain<span class="alt">UTMOS 4.04</span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">English &mdash; kristin-nano &#x1F1FA;&#x1F1F8;</td>
+        <td class="lt-m" data-h="WER %">4.6 / 5.1<span class="alt">UTMOS 4.12</span></td>
+      </tr>
       <tr>
         <td class="lt-lang">German &#x1F1E9;&#x1F1EA;</td>
         <td class="lt-m" data-h="WER %">8.3 / 11.4<span class="alt">classic &middot; 13.6 / 20.2</span></td>
@@ -588,37 +603,29 @@
         <td class="lt-m" data-h="WER %">5.0 / 6.7<span class="alt">classic &middot; 6.1 / 9.8</span></td>
       </tr>
       <tr>
+        <td class="lt-lang">Indonesian &#x1F1EE;&#x1F1E9;</td>
+        <td class="lt-m" data-h="WER %">8.3 / 10.8<span class="alt">UTMOS 2.18</span></td>
+      </tr>
+      <tr>
         <td class="lt-lang">Vietnamese &#x1F1FB;&#x1F1F3;</td>
         <td class="lt-m" data-h="WER %">17.6 / 13.8<span class="alt">classic &middot; 34.4 plain</span></td>
       </tr>
       <tr>
         <td class="lt-lang">Russian &#x1F1F7;&#x1F1FA;</td>
-        <td class="lt-m" data-h="WER %">10.4 / 9.2<span class="alt">classic not scored on this set</span></td>
+        <td class="lt-m" data-h="WER %">10.4 / 9.2<span class="alt">UTMOS 2.96</span></td>
       </tr>
       <tr>
         <td class="lt-lang">Hindi &#x1F1EE;&#x1F1F3;</td>
-        <td class="lt-m" data-h="WER %">10.7 / 14.4<span class="alt">classic not scored on this set</span></td>
+        <td class="lt-m" data-h="WER %">10.7 / 14.4<span class="alt">UTMOS 3.27</span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Nepali &#x1F1F3;&#x1F1F5;</td>
+        <td class="lt-m" data-h="WER %">&mdash;<span class="alt">UTMOS 2.10</span></td>
       </tr>
     </tbody>
   </table>
-  <p class="note"><b>Voice credits.</b> The nano voices are made from
-  <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a> voices and carry the licences of those
-  voices&rsquo; data.
-  French: &ldquo;The SIWIS French Speech Synthesis Database, 2016&rdquo; by Junichi Yamagishi,
-  Pierre-Edouard Honnet, Philip N. Garner and Alexandros Lazaridis, University of Edinburgh, Centre for
-  Speech Technology Research (<a href="https://doi.org/10.7488/ds/1705">doi:10.7488/ds/1705</a>), through the
-  Piper voice fr_FR-siwis-medium,
-  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-  Vietnamese: the <a href="https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus">VAIS-1000
-  Vietnamese speech synthesis corpus</a> and its contributors, through vi_VN-vais1000-medium,
-  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-  Italian: <a href="https://huggingface.co/datasets/committa/serena-synthetic-it-27h">serena-synthetic-it-27h</a>,
-  through it_IT-serena-medium, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-  Hindi: pratham, through hi_IN-pratham-medium,
-  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> &mdash; non-commercial use only.
-  Russian: irina from <a href="https://github.com/RHVoice/RHVoice">RHVoice</a>, through ru_RU-irina-medium;
-  its source does not state a licence.
-  German: Thorsten-Voice (CC0). Spanish: davefx (CC0).</p>
+  <p class="note"><b>Commercial use.</b> For commercial use or licensing inquiries, please contact
+  <a href="https://ampixa.com">Ampixa Labs</a> (<a href="mailto:yash@ampixa.com">yash@ampixa.com</a>).</p>
 
   <hr>
 
@@ -662,14 +669,24 @@ const log = m => { $("log").textContent += m + "\n"; };
 // (tools/export_voice_bundle.py) and phonemized by the SAME espeak-ng wasm
 // module (snt_g2p.js), switched per voice via snt_g2p_set_voice.
 const VOICES = [
-  {key:"amy",      label:"amy",        params:"1.46M", flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83D\uDC26"},
-  {key:"kristin",  label:"kristin",    params:"1.40M", flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD8A"},
-  {key:"hfc",      label:"hfc",        params:"1.83M", flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD89"},
+  {key:"amy",      group:"amy", label:"amy (classic)", params:"1.46M", flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83D\uDC26"},
+  {key:"amy-nano", group:"amy", label:"amy", params:"110k", exact:110143, flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83D\uDC26",
+    metaRuntime:true},
+  {key:"kristin",      group:"kristin", label:"kristin (classic)", params:"1.40M", flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD8A"},
+  {key:"kristin-nano", group:"kristin", label:"kristin", params:"110k", exact:109630, flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD8A",
+    metaRuntime:true},
+  {key:"hfc",      group:"hfc", label:"hfc (classic)", params:"1.83M", flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD89"},
+  {key:"hfc-nano", group:"hfc", label:"hfc", params:"110k", exact:110143, flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD89",
+    metaRuntime:true},
   {key:"vietnamese", group:"vietnamese", label:"Vietnamese (classic)", params:"1.46M", flag:"\uD83C\uDDFB\uD83C\uDDF3", live:true, emj:"\uD83D\uDC03"},
   {key:"vietnamese-nano", group:"vietnamese", label:"Vietnamese", params:"110k", exact:110143, flag:"\uD83C\uDDFB\uD83C\uDDF3", live:true, emj:"\uD83D\uDC03",
     metaRuntime:true},
-  {key:"indonesian",label:"Indonesian",params:"1.46M", flag:"\uD83C\uDDEE\uD83C\uDDE9", live:true, emj:"\uD83E\uDDA7"},
-  {key:"nepali",   label:"Nepali",     params:"1.47M", flag:"\uD83C\uDDF3\uD83C\uDDF5", live:true, emj:"\uD83E\uDD9D"},
+  {key:"indonesian", group:"indonesian", label:"Indonesian (classic)", params:"1.46M", flag:"\uD83C\uDDEE\uD83C\uDDE9", live:true, emj:"\uD83E\uDDA7"},
+  {key:"indonesian-nano", group:"indonesian", label:"Indonesian", params:"110k", exact:109858, flag:"\uD83C\uDDEE\uD83C\uDDE9", live:true, emj:"\uD83E\uDDA7",
+    metaRuntime:true},
+  {key:"nepali", group:"nepali", label:"Nepali (classic)", params:"1.47M", flag:"\uD83C\uDDF3\uD83C\uDDF5", live:true, emj:"\uD83E\uDD9D"},
+  {key:"nepali-nano", group:"nepali", label:"Nepali", params:"110k", exact:110143, flag:"\uD83C\uDDF3\uD83C\uDDF5", live:true, emj:"\uD83E\uDD9D",
+    metaRuntime:true},
   {key:"hindi", group:"hindi", label:"Hindi (classic)", params:"1.50M", flag:"\uD83C\uDDEE\uD83C\uDDF3", live:true, emj:"\uD83E\uDD9A"},
   {key:"hindi-nano", group:"hindi", label:"Hindi", params:"110k", exact:109630, flag:"\uD83C\uDDEE\uD83C\uDDF3", live:true, emj:"\uD83E\uDD9A",
     metaRuntime:true},

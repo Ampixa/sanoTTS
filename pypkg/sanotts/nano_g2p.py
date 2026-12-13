@@ -22,9 +22,9 @@ one is measured against (see docs/nano-espeak-free-frontend.md).
 
 Provenance of the vendored data is in `g2p_data/NOTICE.md`. In short: the
 dictionaries are misaki's own `us_gold.json` / `us_silver.json` (Apache-2.0,
-with corrections documented in NOTICE.md), and the OOV
+byte-identical to the misaki 0.9.4 wheel that built the packs), and the OOV
 model is PeterReid/graphemes_to_phonemes_en_us (Apache-2.0), trained on those
-same dictionaries rather than distilled from espeak.
+same dictionaries rather than derived from espeak.
 
 What is ported and what is approximated
 ---------------------------------------
@@ -52,6 +52,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+import copy
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable
@@ -975,8 +976,60 @@ def _keeps_final_period(word: str) -> bool:
             and len(max(word.split("."), key=len)) < 3)
 
 
+# Clock times. misaki (and so this port) has no rule for them: "3:30" lost its digits and was read as ":" only.
+# H:MM with two-digit minutes (00-59), hours 0-23, not part of a longer d:d:d run or a decimal; an am/pm written
+# straight after ("3:30pm") is split off. Read the usual English way: 3:30 -> "3 30" (three thirty),
+# 10:05 -> "10 oh 5", 3:00 -> "3 o'clock", but "3 PM" when am/pm follows.
+_TIME_RE = re.compile(r"(?<![\d:.])\b([01]?\d|2[0-3]):([0-5]\d)(?![\d:])(\s*(?:[aApP]\.?[mM]\.?)(?![^\W\d_]))?")
+
+
+def _time_words(match: re.Match) -> str:
+    hour, minute, ampm = int(match.group(1)), int(match.group(2)), match.group(3)
+    if minute == 0:
+        spoken = f"{hour}" if ampm else f"{hour} o'clock"
+    elif minute < 10:
+        spoken = f"{hour} oh {minute}"
+    else:
+        spoken = f"{hour} {minute}"
+    return spoken + (" " + _ampm(ampm) if ampm else "")
+
+
+def _ampm(word: str) -> str:
+    """'AM' / 'am' would be read as the word "am" (/æm/); the dotted form is read as letters (a.m. -> /ˌAˈɛm/)."""
+    return "a.m." if word.strip().lower().startswith("a") else "p.m."
+
+
+# an hour followed by am/pm without minutes: "10 AM", "7pm"
+_HOUR_AMPM_RE = re.compile(r"(?<![\d:.])\b((?:[01]?\d|2[0-3]))\s*([aApP]\.?[mM]\.?)(?![^\W\d_])")
+
+
+# other digit groups the tokenizer would drop silently (measured: "2:1" -> ":", "100km" -> "km", "mp3" -> "mp"):
+_HMS_RE = re.compile(r"(?<![\d:.])\b(\d{1,2}):([0-5]\d):([0-5]\d)(?![\d:])")       # 2:30:15 -> 2 30 15
+_RATIO_RE = re.compile(r"(?<![\d:.])\b(\d+):(\d+)(?![\d:])")                         # 2:1 -> 2 to 1
+_NUM_WORD_RE = re.compile(r"(\d)((?!(?:st|nd|rd|th)s?\b|s\b)[^\W\d_]{2,})")          # 100km -> 100 km (not 4th, 3rds)
+# letters then digits are only dropped when the letters include lower case ("mp3", "VOCl2", "CuZn3"); all-caps
+# codes ("EJ255", "U2") are already read digit-group-wise and stay as they are
+_WORD_NUM_RE = re.compile(r"\b((?=[^\W\d_]*[a-z])[^\W\d_]{2,})(\d)")                   # mp3 -> mp 3
+
+
+def normalize_times(text: str) -> str:
+    """Rewrite clock times, am/pm after an hour, and digit groups the tokenizer drops (see the regexes above) before
+    tokenizing; text without digits is returned unchanged."""
+    if not any(c.isdigit() for c in text):
+        return text
+    if ":" in text:
+        text = _HMS_RE.sub(lambda m: f"{int(m.group(1))} {m.group(2)} {m.group(3)}", text)
+        text = _TIME_RE.sub(_time_words, text)
+        text = _RATIO_RE.sub(lambda m: f"{m.group(1)} to {m.group(2)}", text)
+    if "m" in text or "M" in text:
+        text = _HOUR_AMPM_RE.sub(lambda m: f"{m.group(1)} {_ampm(m.group(2))}", text)
+    text = _NUM_WORD_RE.sub(r"\1 \2", text)
+    return _WORD_NUM_RE.sub(r"\1 \2", text)
+
+
 def tokenize(text: str) -> list[Token]:
     """Text -> tagged tokens, in place of `spacy.load('en_core_web_sm')`."""
+    text = normalize_times(text)
     tokens: list[Token] = []
     quote_open = True
     sentence_start = True
@@ -1212,29 +1265,24 @@ class NanoG2P:
     def __call__(self, text: str) -> tuple[str, list[Token]]:
         """misaki/en.py: G2P.__call__ (preprocess reduced to a left strip).
 
-        With the neural fallback, the text is first converted with a
-        recording stand-in for the model: words it already knows are
-        answered, the others are collected. If nothing was collected that
-        pass is the result. Otherwise the collected words are decoded in one
-        batch and the text is converted again, now with every answer known,
-        so the result is what one pass with the real model gives (each word's
-        phonemes depend only on the word), with one decoding loop for all of
-        the unknown words instead of one per word.
+        Unknown words go to the fallback as the conversion reaches them; the
+        neural fallback memoises each answer, so a word costs one decode per
+        process however often it recurs.
         """
-        fallback = self.fallback
-        if isinstance(fallback, _NeuralFallback):
-            model = fallback.model()
-            recorder = _RecordingModel(model)
-            result = self._convert(text, _NeuralFallback(recorder))
-            if not recorder.pending:
-                return result
-            model.prefetch(recorder.pending)
-        return self._convert(text, fallback)
+        # One pass with the real fallback. The record-then-batch-decode second
+        # pass that used to run here only paid off while the model was faster
+        # in batches; its single-word path is now as fast (nano_g2p_oov.prefetch),
+        # and each word's phonemes depend on the word alone, so one pass gives
+        # the same result without converting the text twice.
+        return self._convert(text, self.fallback)
 
-    def _convert(self, text: str, fallback) -> tuple[str, list[Token]]:
-        tokens: list[Token | list[Token]] = NanoG2P.retokenize(
-            NanoG2P.fold_left(tokenize(text.lstrip()))
-        )
+    @staticmethod
+    def _tokens(text: str) -> list:
+        return NanoG2P.retokenize(NanoG2P.fold_left(tokenize(text.lstrip())))
+
+    def _convert(self, text: str, fallback, tokens: list | None = None) -> tuple[str, list[Token]]:
+        if tokens is None:
+            tokens = self._tokens(text)
         ctx = TokenContext()
         for _i, word in reversed(list(enumerate(tokens))):
             if not isinstance(word, list):
@@ -1509,6 +1557,91 @@ def phonemize(text: str, *, vocabulary: dict[str, int] | None = None,
             f"phoneme sequence has {len(ids)} tokens including BOS/EOS; maximum is {max_tokens}",
         )
     return ids, "".join(dropped)
+
+
+def _phoneme_ids(ps: str, vocabulary: dict[str, int] | None) -> tuple[list[int], str]:
+    """The id body (no <bos>/<eos>) of a phoneme string, and what was dropped."""
+    from .nano_frontend import DEFAULT_VOCABULARY, SPECIAL_IDS  # noqa: PLC0415
+
+    vocab = vocabulary or DEFAULT_VOCABULARY
+    kept: list[int] = []
+    dropped: list[str] = []
+    for ch in ps:
+        if ch in vocab:
+            if ch not in SPECIAL_IDS:
+                kept.append(int(vocab[ch]))
+        else:
+            dropped.append(ch)
+    return kept, "".join(dropped)
+
+
+class StreamingPhonemes:
+    """Phoneme ids of a text, the first words before the rest.
+
+    `prefix_ids` is <bos> plus the ids of the first `prefix_items` token items,
+    converted with `lookahead` items of right context; `full()` converts the
+    whole text and returns what `phonemize` would (including the per-chunk
+    <bos>/<eos>), and checks that it starts with `prefix_ids`.
+
+    Why the prefix is exact: tokenizing and tagging (cheap, rule-based, with
+    left-to-right state) always run over the whole text. Conversion runs right
+    to left, and a word's phonemes see only the TokenContext built from the
+    word after it, which depends on that word's text and the class (vowel,
+    consonant or punctuation) of its first phoneme; that first phoneme does
+    not depend on context for any lexicon entry. Converting `lookahead` items
+    past the prefix therefore reaches the same context the whole text gives.
+    full() verifies the claim on every call rather than trusting it; a
+    mismatch raises, since a stream must never contradict what it already sent.
+    """
+
+    def __init__(self, text: str, *, vocabulary: dict[str, int] | None = None,
+                 prefix_items: int = 6, lookahead: int = 3,
+                 g2p: NanoG2P | None = None) -> None:
+        if not isinstance(text, str) or not text.strip():
+            raise FrontendError("empty", "text must be a non-empty string")
+        self.text = text
+        self.vocabulary = vocabulary
+        self.engine = g2p if g2p is not None else shared_g2p()
+        self._tokens = self.engine._tokens(text)
+        self.prefix_items = min(prefix_items, len(self._tokens))
+        self.prefix_ids: list[int] | None = None
+        if self.prefix_items < len(self._tokens):
+            stop = min(len(self._tokens), self.prefix_items + lookahead)
+            part = [[copy.copy(t) for t in tk] if isinstance(tk, list) else copy.copy(tk)
+                    for tk in self._tokens[:stop]]
+            _ps, flat = self.engine._convert(text, self.engine.fallback, tokens=part)
+            head = flat[: self.prefix_items]
+            for tk in head:
+                if tk.phonemes is None:
+                    tk.phonemes = ""
+            prefix_ps = "".join(tk.phonemes + (" " if tk.whitespace else "") for tk in head).lstrip()
+            body, _dropped = _phoneme_ids(prefix_ps, vocabulary)
+            if body:
+                from .nano_frontend import SPECIAL_IDS  # noqa: PLC0415
+                self.prefix_ids = [SPECIAL_IDS["<bos>"], *body]
+
+    def full(self) -> tuple[list[int], str]:
+        """(ids, dropped) for the whole text, as `phonemize` gives them (no length cap)."""
+        _result, tokens = self.engine._convert(self.text, self.engine.fallback, tokens=self._tokens)
+        chunks = en_chunks(tokens)
+        if not chunks:
+            raise FrontendError("empty", f"phonemization produced no symbols for text: {self.text!r}")
+        from .nano_frontend import SPECIAL_IDS  # noqa: PLC0415
+        ids: list[int] = []
+        dropped: list[str] = []
+        for chunk in chunks:
+            if len(chunk) > MAX_PS_CHARS:
+                chunk = chunk[:MAX_PS_CHARS]
+            body, chunk_dropped = _phoneme_ids(chunk, self.vocabulary)
+            if not body:
+                raise FrontendError("empty", "phonemization produced no symbols in the packaged vocabulary")
+            ids.extend([SPECIAL_IDS["<bos>"], *body, SPECIAL_IDS["<eos>"]])
+            dropped.append(chunk_dropped)
+        if self.prefix_ids is not None and ids[: len(self.prefix_ids)] != self.prefix_ids:
+            raise FrontendError(
+                "internal",
+                f"streaming prefix disagrees with the whole-text conversion for {self.text!r}")
+        return ids, "".join(dropped)
 
 
 def phonemize_to_string(text: str, *, g2p: NanoG2P | None = None) -> str:

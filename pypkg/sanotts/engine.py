@@ -16,19 +16,24 @@ logger = logging.getLogger("sanotts.engine")
 # The nano decoder is noise-fed, so a rendering is only reproducible if the
 # seed is fixed. Callers that want variation pass their own.
 DEFAULT_NANO_SEED = 2236265385529901705
+# First streamed chunk, in decoder frames. A nano frame is 256 samples at 24 kHz
+# and the iSTFT holds back n_fft/2 = 512 samples, so 4 frames give 512 samples
+# (~21 ms) of first audio; 3 would give none and fall through to the next chunk.
+NANO_FIRST_CHUNK_FRAMES = 4
+PIPERLITE_FIRST_CHUNK_FRAMES = 8
 
 # Which grapheme-to-phoneme path the nano voices use.
 #   "espeak"  nano_frontend: espeak-ng on every word, then misaki's E2M rewrite.
 #             Needs phonemizer-fork + espeakng-loader, both GPL-3.0.
 #   "lexicon" nano_g2p: misaki's own dictionaries, then a small numpy model for
 #             out-of-vocabulary words. No espeak, no GPL dependency, and closer
-#             to what the voices were distilled from -- see
+#             to what the voices were built on -- see
 #             docs/nano-espeak-free-frontend.md for the measurement.
 # "lexicon" is the default. Audio quality is a wash between the two -- a paired
 # 24-sentence A/B on both voices put every confidence interval across zero
 # (experiments/evidence/nano-frontend-ab-20260904.json) -- so the choice is made
 # on the other three counts: no GPL dependency, a token stream that matches what
-# the voices were actually distilled on (82.1% of sentences reproduce real
+# the voices were actually built on (82.1% of sentences reproduce real
 # misaki, against 1.8% for espeak), and a 10x faster cold start. Pass
 # nano_g2p="espeak" to get the old path back.
 NANO_G2P_CHOICES = ("espeak", "lexicon")
@@ -36,7 +41,7 @@ DEFAULT_NANO_G2P = "lexicon"
 
 # Which grapheme-to-phoneme path the piperlite voices use.
 #   "espeak"  frontend: espeak-ng through phonemizer-fork, then piper's exact
-#             phonemes_to_ids framing. This is what the voices were distilled
+#             phonemes_to_ids framing. This is what the voices were built
 #             against. No longer the default, and no longer installed by
 #             default -- it needs the GPL-3.0 pair, so `pip install
 #             sanotts[espeak]`.
@@ -47,8 +52,8 @@ DEFAULT_NANO_G2P = "lexicon"
 #             id_g2p and "vi" through vi_g2p, rule front ends written from
 #             Indonesian and Vietnamese orthography. A voice in any other
 #             language raises rather than falling back to English.
-# Unlike the nano voices, the piperlite voices were distilled from Piper/VITS
-# teachers whose own front end is espeak, so "lexicon" feeds them a token
+# Unlike the nano voices, the piperlite voices are trained to match Piper/VITS
+# voices whose own front end is espeak, so "lexicon" feeds them a token
 # distribution they were not trained on. That was the reason to measure it
 # rather than assume it: across amy, kristin and hfc, 14 of 15 paired
 # confidence intervals cross zero and the one that does not favours the
@@ -69,13 +74,13 @@ DEFAULT_NANO_G2P = "lexicon"
 #             for espeak-ng and 67.1% for "lexicon", and emits 78 of the 78
 #             required glottal stops against espeak-ng's 1.
 #             It is the default, with one cost accepted knowingly: the current
-#             weights were distilled on espeak's phonemes, so correct ones are a
+#             weights were built on espeak's phonemes, so correct ones are a
 #             distribution they never saw, and on 100 held-out sentences that
 #             costs Whisper word error rate -- 0.2320 against "lexicon"'s
 #             0.2037, a paired +0.0283 whose 95% CI [+0.0097, +0.0463] excludes
 #             zero, while every MOS predictor sees nothing. The phonemes are
 #             right and the weights are what need to move: the next Indonesian
-#             distillation runs through this front end, and the regression goes
+#             voice update runs through this front end, and the regression goes
 #             with it. Pass piperlite_g2p="lexicon" for the espeak-shaped
 #             phonemes the current weights were trained on. See
 #             experiments/evidence/id-indo-g2p-ab-20260904.json and
@@ -121,14 +126,24 @@ class Synthesizer:
         # they take a different path entirely rather than being squeezed into
         # the piperlite one. Both expose the same synthesize()/sample_rate.
         self.is_nano = isinstance(self.pack, voicepack.NanoVoicePack)
+        self._piper_front = None
         if self.is_nano:
             from . import nano_frontend  # noqa: PLC0415
-            self._vocabulary = nano_frontend.vocabulary_for(self.pack.meta)
+            fe = self.pack.meta.get("frontend")
+            if isinstance(fe, dict) and fe.get("type") == "piper-espeak":
+                # A nano voice that reads Piper's own phoneme ids (sanotts.piper_front). piper-tts is an optional
+                # extra; refuse here, with the install command, rather than on the first synthesize() call.
+                from . import piper_front  # noqa: PLC0415
+                piper_front.require_piper(f"voice {self.pack.name!r}")
+                self._piper_front = piper_front.PiperFront(self.pack.directory / str(fe["phoneme_config"]))
+                self._vocabulary = None
+            else:
+                self._vocabulary = nano_frontend.vocabulary_for(self.pack.meta)
             self._max_tokens = int(self.pack.offsets.get(
                 "NANO_DUR_MAX_TOKENS", nano_frontend.DEFAULT_MAX_TOKENS))
             self.phoneme_table = None
             self._nano_w = None
-            if self.nano_g2p == "lexicon":
+            if self.nano_g2p == "lexicon" and self._piper_front is None:
                 _warm_english_g2p()
             # The default seed's noise for the longest utterance the duration
             # window allows, built now rather than inside a request.
@@ -152,6 +167,28 @@ class Synthesizer:
     @property
     def sample_rate(self) -> int:
         return self.pack.sample_rate
+
+    def _dsp_weights(self):
+        """The voice's harmonic-plus-noise decoder (meta.json dsp_decoder), or None; built once."""
+        if self.pack.dsp is None:
+            return None
+        if getattr(self, "_dsp_w", None) is None:
+            from . import nano_dsp  # noqa: PLC0415
+            self._dsp_w = nano_dsp.DspWeights.from_bytes(self.pack.dsp)
+        return self._dsp_w
+
+    def _local_pieces(self, prefix_ids, full_ids, *, seed, length_scale, first_chunk_frames=4, chunk_frames=128):
+        """A local voice's audio pieces, through the DSP decoder when the voice has one."""
+        from . import nano  # noqa: PLC0415
+
+        dsp = self._dsp_weights()
+        if dsp is not None:
+            from . import nano_dsp  # noqa: PLC0415
+            return nano_dsp.stream_local(self._nano_weights(), dsp, prefix_ids, full_ids, seed=seed,
+                                         length_scale=length_scale, first_chunk_frames=first_chunk_frames,
+                                         chunk_frames=chunk_frames)
+        return nano.stream_local(self._nano_weights(), prefix_ids, full_ids, seed=seed, length_scale=length_scale,
+                                 first_chunk_frames=first_chunk_frames, chunk_frames=chunk_frames)
 
     def _nano_weights(self):
         """The voice's dequantised nano layers, built once and reused."""
@@ -186,16 +223,20 @@ class Synthesizer:
         from . import nano  # noqa: PLC0415
 
         scale, seed = self._nano_scale_seed(duration_length_scale, seed)
-        audio = nano.synthesize_ids(
-            self.pack.front, self.pack.dec, self.pack.offsets,
-            np.asarray(phoneme_ids, dtype=np.int64),
-            seed=seed, length_scale=scale, weights=self._nano_weights(),
-        )
+        if nano.is_local(self.pack.offsets) or self.pack.dsp is not None:
+            ids = list(np.asarray(phoneme_ids, dtype=np.int64))
+            audio = np.concatenate(list(self._local_pieces(None, lambda: ids, seed=seed, length_scale=scale)))
+        else:
+            audio = nano.synthesize_ids(
+                self.pack.front, self.pack.dec, self.pack.offsets,
+                np.asarray(phoneme_ids, dtype=np.int64),
+                seed=seed, length_scale=scale, weights=self._nano_weights(),
+            )
         return SynthesisResult(audio=np.clip(audio, -1.0, 1.0).astype(np.float32),
                                sample_rate=self.sample_rate)
 
     def synthesize_ids_stream(self, phoneme_ids, *, duration_length_scale: float | None = None,
-                              seed: int | None = None, first_chunk_frames: int = 8,
+                              seed: int | None = None, first_chunk_frames: int = 4,
                               chunk_frames: int = 128) -> Iterator[np.ndarray]:
         """synthesize_ids(), yielded as float32 chunks while it is decoded.
 
@@ -206,6 +247,12 @@ class Synthesizer:
         from . import nano  # noqa: PLC0415
 
         scale, seed = self._nano_scale_seed(duration_length_scale, seed)
+        if self.pack.dsp is not None:
+            ids = list(np.asarray(phoneme_ids, dtype=np.int64))
+            for piece in self._local_pieces(None, lambda: ids, seed=seed, length_scale=scale,
+                                            first_chunk_frames=first_chunk_frames, chunk_frames=chunk_frames):
+                yield np.clip(piece, -1.0, 1.0).astype(np.float32)
+            return
         for piece in nano.stream_ids(
                 self.pack.front, self.pack.dec, self.pack.offsets,
                 np.asarray(phoneme_ids, dtype=np.int64),
@@ -242,11 +289,7 @@ class Synthesizer:
             except piper_g2p.PiperG2PError as exc:
                 if exc.kind != "language":
                     raise
-                # No espeak-free front end exists for this language yet. espeak
-                # is not a degraded fallback here -- it is the front end these
-                # weights were distilled on, so it is the correct path and the
-                # only reason it is not the default is the GPL-3.0 dependency.
-                # Routing here beats raising at the caller, who did nothing wrong.
+                # No espeak-free front end exists for this language yet; fall back to espeak-ng.
                 logger.debug("sanotts: no espeak-free front end for %r; using espeak",
                              self.phoneme_table.espeak_voice)
                 ids = frontend.text_to_phoneme_ids(text, self.phoneme_table)
@@ -262,7 +305,48 @@ class Synthesizer:
         )
         return models.acoustic_forward(self._acoustic_tensors, self._acoustic_config, ids, durations)
 
+    def _local_stream(self, text: str, duration_length_scale: float | None,
+                      first_chunk_frames: int, chunk_frames: int) -> Iterator[np.ndarray]:
+        """A local nano voice (NANO_LOCAL_FEATURES): phonemize the first words,
+        stream from them, then the rest (nano_g2p.StreamingPhonemes, nano.stream_local)."""
+        from . import nano, nano_g2p  # noqa: PLC0415
+
+        if self.nano_g2p != "lexicon":
+            raise NotImplementedError("a local nano voice streams through the lexicon G2P only")
+        scale, seed = self._nano_scale_seed(duration_length_scale, None)
+        # Enough leading words that the prefix ids cover the duration and token-stage
+        # right context plus a first chunk (~5 phoneme ids per word item); two items
+        # of look-ahead reach the whole-text context (verified on 50.5k sentences).
+        meta = self.pack.offsets
+        need = nano.duration_halo_tokens(meta) + nano.token_halo_tokens(meta) + 6
+        phonemes = nano_g2p.StreamingPhonemes(text, vocabulary=self._vocabulary,
+                                              prefix_items=max(3, -(-need // 5)), lookahead=2)
+        for piece in self._local_pieces(
+                phonemes.prefix_ids, lambda: phonemes.full()[0], seed=seed, length_scale=scale,
+                first_chunk_frames=first_chunk_frames, chunk_frames=chunk_frames):
+            yield np.clip(piece, -1.0, 1.0).astype(np.float32)
+
+    def _is_local(self) -> bool:
+        from . import nano  # noqa: PLC0415
+
+        return self.is_nano and nano.is_local(self.pack.offsets)
+
+    def _piper_stream(self, text: str, duration_length_scale: float | None,
+                      first_chunk_frames: int, chunk_frames: int) -> Iterator[np.ndarray]:
+        """A Piper-front nano voice: sentence by sentence (Piper's split), each streamed from its ids."""
+        for ids in self._piper_front.sentences(text):
+            yield from self.synthesize_ids_stream(ids, duration_length_scale=duration_length_scale,
+                                                  first_chunk_frames=first_chunk_frames, chunk_frames=chunk_frames)
+
     def synthesize(self, text: str, *, duration_length_scale: float | None = None) -> SynthesisResult:
+        if self._piper_front is not None:
+            audio = np.concatenate(list(self._piper_stream(text, duration_length_scale, NANO_FIRST_CHUNK_FRAMES, 128)))
+            return SynthesisResult(audio=audio, sample_rate=self.sample_rate)
+        if self._is_local():
+            # Defined as the stream concatenated, so the two can never disagree.
+            audio = np.concatenate(list(self._local_stream(
+                text, duration_length_scale, NANO_FIRST_CHUNK_FRAMES, 128)))
+            return SynthesisResult(audio=audio, sample_rate=self.sample_rate)
         if self.is_nano:
             return self.synthesize_ids(self._nano_ids(text), duration_length_scale=duration_length_scale)
 
@@ -272,24 +356,40 @@ class Synthesizer:
         return SynthesisResult(audio=audio, sample_rate=self.sample_rate)
 
     def synthesize_stream(self, text: str, *, duration_length_scale: float | None = None,
-                          first_chunk_frames: int = 8, chunk_frames: int = 128) -> Iterator[np.ndarray]:
+                          first_chunk_frames: int | None = None,
+                          chunk_frames: int = 128) -> Iterator[np.ndarray]:
         """synthesize(), yielded as float32 chunks at self.sample_rate.
 
         Grapheme-to-phoneme, durations and every other utterance-global step
         run over the whole text first (they take a few milliseconds). The
         decoder, which is most of the work, then runs chunk by chunk, and for
         the nano voices so does the acoustic model's frame stage. The first
-        chunk covers `first_chunk_frames` frames (at the default, 64 ms of
-        audio from a nano voice, 93 ms from a piperlite one) and later ones
-        double up to `chunk_frames`. Concatenated, the chunks equal
+        chunk covers `first_chunk_frames` frames and later ones double up to
+        `chunk_frames`. The default is 4 frames for a nano voice (about 21 ms
+        of audio once the iSTFT's centre padding is trimmed; the next chunk is
+        ready in well under that) and 8 for a piperlite one (93 ms). Concatenated, the chunks equal
         synthesize(text).audio to float32 rounding; tests/test_nano_stream.py
         measures this for both voice types. Every chunk is non-empty.
         """
+        if self._piper_front is not None:
+            yield from self._piper_stream(
+                text, duration_length_scale,
+                NANO_FIRST_CHUNK_FRAMES if first_chunk_frames is None else first_chunk_frames, chunk_frames)
+            return
+        if self._is_local():
+            yield from self._local_stream(
+                text, duration_length_scale,
+                NANO_FIRST_CHUNK_FRAMES if first_chunk_frames is None else first_chunk_frames,
+                chunk_frames)
+            return
         if self.is_nano:
             yield from self.synthesize_ids_stream(
                 self._nano_ids(text), duration_length_scale=duration_length_scale,
-                first_chunk_frames=first_chunk_frames, chunk_frames=chunk_frames)
+                first_chunk_frames=NANO_FIRST_CHUNK_FRAMES if first_chunk_frames is None else first_chunk_frames,
+                chunk_frames=chunk_frames)
             return
+        if first_chunk_frames is None:
+            first_chunk_frames = PIPERLITE_FIRST_CHUNK_FRAMES
 
         latent = self._piperlite_latent(text, duration_length_scale)
         for piece in models.decoder_stream(self._decoder_tensors, self._decoder_config, latent,

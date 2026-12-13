@@ -16,6 +16,7 @@
     "espeak_voice": "de"
   },
   "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "5758d1c667f048534fc25628367542eb027a32c9ac5f287a7ada1f1f1c4dc4ef",
   "local_features": true,
   "dsp_decoder": "dsp_decoder.npz",
   "dsp_decoder_bytes": 104164,

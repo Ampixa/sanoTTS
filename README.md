@@ -1,36 +1,35 @@
 # sanoTTS — a tiny neural voice that runs anywhere
 
 ***sano*** (सानो) — Nepali for **"small."** A family of tiny neural text-to-speech
-voices — **294k to 2.3M parameters** — that run with **no cloud and no NPU**:
+voices — **104k to 2.3M parameters** — that run with **no cloud and no NPU**:
 real-time on a ~$3 ESP32-S3 (out a GPIO into an LM386 and a speaker), or live
-in the browser via WASM.
+in the browser via WASM and JavaScript.
 
-![sanoTTS — thirty tiny voices, sixteen languages, browser + $3 chip](docs/assets/saanotts-hero-v2.png)
+![sanoTTS — tiny neural voices across sixteen languages, browser + $3 chip](docs/assets/saanotts-hero-v2.png)
 
-- smallest neural TTS family known — **294k to 2.3M parameters**
+- smallest neural TTS family known — **104k to 2.3M parameters**
 - runs **real-time on a $3 microcontroller** — measured **RTF 0.383 on an
   ESP32-S3**, 2.6x faster than real time, with the Xtensa LX7 SIMD kernels the
   Arduino library assembles by default ([BOARDS.md](BOARDS.md), 2026-09-04).
   Scalar C on the same board is 1.58, i.e. slower than real time
-- runs right in your browser — **WebAssembly**, no server
-- **0.3 to 8.7 MB** per voice depending on precision — 337 KB int8 (heart-nano),
-  ~3 MB fp16, 5.5-8.7 MB fp32 — zero dependencies (espeak-ng phonemizer included)
-- **30 voices** across **16 languages** in the browser demo — English, German,
-  French, Spanish, Italian, Portuguese, Russian, Czech, Romanian, Turkish,
-  Arabic, Nepali (नेपाली), Hindi (हिन्दी), Vietnamese (Tiếng Việt),
-  Indonesian (Bahasa), Chinese (中文). The pip package ships 27 of them across
-  13 languages; Nepali, Hindi and Chinese are browser-only for now
-- **new (2026-09-08):** **ten more languages** — German, Turkish, Russian, French,
-  Spanish, Italian, Portuguese, Romanian, Czech and Arabic — each ~1.56M
-  parameters, and eight of them also in a ~511k variant. Whisper word error rate
-  on out-of-domain text runs 0.038 (Portuguese) to 0.392 (Romanian); that is
-  intelligibility over 16 sentences per language, not naturalness, and no one has
-  run a listening test. Numbers and method in
-  [`experiments/evidence/ood-tatoeba-20260908.json`](experiments/evidence/ood-tatoeba-20260908.json)
-- **heart**, our best-sounding voice at **2.27M parameters** (24 kHz), and
-  **heart-nano**, the same voice in **294k parameters** — a complete text-to-speech
-  stack, int8, in 337 KB. Both synthesize live in the browser demo
-- open source, **GPL-3.0**
+- runs right in your browser — **WebAssembly & JavaScript**, no server
+- **~215 KB to 8.7 MB** per voice depending on architecture and precision — ~215 KB
+  for the ~110k nano voices, 3.44 MB for `heart` (888k), ~3 MB fp16, 5.5-8.7 MB fp32
+- **new (2026-12-13, `sanotts 0.7.0` & `sanotts-web 0.4.0`):**
+  - **twelve ~110k-parameter nano voices** (~215 KB each, 24 kHz, streaming,
+    harmonic-plus-noise decoder) across **10 languages**: English (`amy-nano`,
+    `hfc-nano`, `kristin-nano`), German (`de-nano`), French (`fr-nano`),
+    Spanish (`es-nano`), Italian (`it-nano`), Vietnamese (`vi-nano`),
+    Russian (`ru-nano`), Hindi (`hi-nano`), Indonesian (`id-nano`), and
+    Nepali (`ne-nano`)
+  - **heart** upgraded to **888k parameters** (3.44 MB, streaming
+    harmonic-plus-noise decoder, UTMOS 4.05, WER 2.83%); the previous 2.27M
+    voice stays available as `heart-2p27m`
+  - **heart-nano** at **104k parameters** (int8 front end + float16
+    harmonic-plus-noise decoder, streaming)
+- **16 languages** in the browser demo and **42 voice entries** in `pip install sanotts`
+- open source, **GPL-3.0** (MIT core Python runtime); **for commercial use or
+  licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com)**
 
 ## Live demo
 
@@ -55,28 +54,37 @@ client-side.
 CLI + library; voices download on first use:
 
 ```bash
-pip install sanotts
+pip install sanotts                  # pure numpy, MIT (heart, heart-nano, amy, kristin, hfc, vi, id, zh)
+pip install "sanotts[piper]"         # adds the 12 ~110k nano voices (de-nano, fr-nano, ne-nano, amy-nano, ...)
+pip install "sanotts[espeak]"        # adds espeak-ng for the classic European/Arabic piperlite voices
 
-sanotts say "Hello from a two megabyte voice." --voice amy -o hello.wav
-sanotts say "Xin chào!" --voice vi -o xinchao.wav
+sanotts say "Hello from an 888k voice." --voice heart -o hello.wav
+sanotts say "नमस्ते! आज मौसम धेरै राम्रो छ।" --voice ne-nano -o nepali.wav
 ```
 
 ```python
 import sanotts
-result = sanotts.synthesize("Hello world", voice="amy")   # numpy audio @ 22.05 kHz
+result = sanotts.synthesize("Hello world", voice="heart")   # numpy audio @ 24 kHz
 ```
 
-Voices, largest to smallest: `heart` (2.27M), `hfc` and `amy-1p8m` (1.8M),
-`amy`, `kristin`, `vi` and `id` (1.46M), `amy-1p1m` (1.1M), and `heart-nano`
-(294k, 337 KB of weights).
+Nano voices (24 kHz, streaming, harmonic-plus-noise decoder): `heart` (888k, 3.44 MB),
+`heart-nano` (104k), `amy-nano`, `hfc-nano`, `kristin-nano`, `de-nano`, `fr-nano`,
+`es-nano`, `it-nano`, `vi-nano`, `ru-nano`, `hi-nano`, `id-nano`, and `ne-nano`
+(~110k, ~215 KB each). Classic piperlite voices remain available (`amy`, `amy-1p1m`,
+`amy-1p8m`, `hfc`, `kristin`, `vi`, `id`, `zh`, `ar`, `cs`, `de`, `es`, `fr`, `it`,
+`pt`, `ro`, `ru`, `tr`, plus `heart-2p27m`).
 
 They are fetched from
 [huggingface.co/ampixa/sanoTTS](https://huggingface.co/ampixa/sanoTTS) into
 `~/.cache/sanotts/`, and fall back to the GitHub
-[voices-v1](https://github.com/Ampixa/sanoTTS/releases/tag/voices-v1) and
-[voices-v2](https://github.com/Ampixa/sanoTTS/releases/tag/voices-v2) releases
+[voices-v1](https://github.com/Ampixa/sanoTTS/releases/tag/voices-v1),
+[voices-v2](https://github.com/Ampixa/sanoTTS/releases/tag/voices-v2), and
+[voices-v3](https://github.com/Ampixa/sanoTTS/releases/tag/voices-v3) releases
 if Hugging Face cannot be reached. Set `SANOTTS_VOICE_SOURCE=hf` or `=github`
 to pin one host. Pure numpy inference, no torch, no onnxruntime.
+
+For commercial use or licensing inquiries, please contact Ampixa Labs
+(`yash@ampixa.com` / https://ampixa.com).
 
 ### Arduino / PlatformIO
 

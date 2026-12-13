@@ -5,80 +5,56 @@ build-backend = "hatchling.build"
 [project]
 name = "sanotts"
 version = "0.7.0"
-description = "Self-contained, numpy-only inference runtime for sanoTTS voices, including the 294k and 2.27M heart voices."
-readme = { text = "sanotts: pip-installable, numpy-only inference for sanoTTS voices. Two graphs are supported: the piperlite voices (amy, kristin, hfc, vi, id) and the nano voices (heart at 2.27M parameters, heart-nano at 294k), the latter running mel-100 -> ConvNeXt1D -> iSTFT with a noise-fed decoder. Both are gated against the same PyTorch references the C runtime is held to. Voices download on demand or load from a local directory.", content-type = "text/plain" }
+description = "Self-contained, numpy-only inference runtime for sanoTTS voices: heart (888k), heart-nano (104k), twelve ~110k nano voices across ten languages, and the classic piperlite voices."
+readme = { text = "sanotts: pip-installable, numpy-only inference for sanoTTS voices. Two graphs are supported: the classic piperlite voices (amy, kristin, hfc, vi, id, zh, and ten European/Arabic languages) and the nano voices (heart at 888k parameters, heart-nano at 104k, and twelve ~110k-parameter voices for English [amy-nano, hfc-nano, kristin-nano], German, French, Spanish, Italian, Vietnamese, Russian, Hindi, Indonesian and Nepali), all streaming, with the nano voices running mel-100 -> a harmonic-plus-noise decoder. The Piper-espeak nano voices phonemize with Piper's espeak-ng: install them with pip install \"sanotts[piper]\" (sanotts itself stays MIT and numpy-only). Voices download on demand or load from a local directory. For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).", content-type = "text/plain" }
 license = { text = "MIT" }
 requires-python = ">=3.10"
 # numpy is the only runtime dependency, which is the point of this package.
-# phonemizer-fork and espeakng-loader used to be here for grapheme-to-phoneme;
-# both are GPL-3.0 and they were the sole reason this package could not be MIT.
-# Every voice now has an espeak-free front end, so they are an opt-in extra for
-# anyone who specifically wants the old espeak path back.
+# GPL-3.0 phonemizers are opt-in extras so the core runtime stays MIT and numpy-only.
 dependencies = [
   "numpy>=1.24",
-  # espeak-ng, via these two. Required, not optional, since 0.5.0.
-  #
-  # sanotts' own code is MIT and the English, Indonesian and Vietnamese voices
-  # still run through the espeak-free front end in g2p_data/ by default. But
-  # every voice distilled from a Piper teacher in another language was trained
-  # on espeak's phonemes, and no espeak-free front end exists for those
-  # languages, so espeak is the only correct front end they have. Shipping it
-  # as an extra meant `pip install sanotts` gave you a German voice that raised
-  # instead of speaking, which is a worse trade than the dependency.
-  #
-  # phonemizer-fork is GPL-3.0. That does not change sanotts' MIT licence --
-  # this is a dependency, not vendored code -- but installing sanotts now
-  # installs GPL-3.0 packages, and anyone who needs to avoid that can hold at
-  # 0.4.x or use only the en/id/vi voices with these two uninstalled.
-  "phonemizer-fork>=3.3,<4",
-  "espeakng-loader>=0.2,<1",
 ]
 
 [project.optional-dependencies]
-# Kept as a no-op alias so `pip install sanotts[espeak]`, which the 0.4.x docs
-# and every existing README tell people to run, does not start erroring.
-espeak = []
+espeak = [
+  "phonemizer-fork>=3.3,<4",
+  "espeakng-loader>=0.2,<1",
+]
+# The nano voices with meta.json frontend type "piper-espeak" (de-nano, fr-nano, es-nano, it-nano,
+# vi-nano, ru-nano, hi-nano, id-nano, ne-nano, amy-nano, hfc-nano, kristin-nano) phonemize with
+# piper-tts's bundled espeak-ng (>=1.8).
+piper = [
+  "piper-tts>=1.8,<2",
+]
+all = [
+  "phonemizer-fork>=3.3,<4",
+  "espeakng-loader>=0.2,<1",
+  "piper-tts>=1.8,<2",
+]
 
 [project.scripts]
 sanotts = "sanotts.cli:main"
 
-# Explicit include rather than hatchling's VCS-tracked-files default: the
-# tables/*.json registry is data, and a selection rule that silently drops it
-# produces a wheel that imports fine and then cannot resolve a single voice.
-# g2p_data/ is the same story for the espeak-free nano front end: the two misaki
-# dictionaries and the .npz fallback model are the front end, and its NOTICE.md
-# carries the Apache-2.0 attribution that redistributing them requires.
+# Explicit include rather than hatchling's VCS-tracked-files default so data
+# tables and compressed G2P assets always ship in both sdist and wheel.
 [tool.hatch.build]
 include = [
   "sanotts/**/*.py",
   "sanotts/tables/*.json",
   "sanotts/g2p_data/*.json",
-  "sanotts/g2p_data/*.npz",
-  # The OOV model's precomputed answers for common words (tools/build_oov_table.py).
+  # The small OOV model only; oov_bart_en_us.npz (751k, the word table's source) stays in the repo.
+  "sanotts/g2p_data/oov_small_en_us.npz",
   "sanotts/g2p_data/oov_table_en_us.npz.xz",
   "sanotts/g2p_data/NOTICE.md",
   "sanotts/g2p_data/LICENSE.misaki.txt",
-  # The MIT indo-g2p tables behind the selectable Indonesian path. Already
-  # xz-compressed, so the wheel stores them as they are: 189 KB for the five
-  # that ship. NOTICE.md carries their attribution and MANIFEST.json the
-  # sha256 of every payload.
   "sanotts/g2p_data/indo_g2p/*.xz",
   "sanotts/g2p_data/indo_g2p/MANIFEST.json",
-  # The MIT pypinyin tables behind the Chinese pinyin front end: 358 KB for the
-  # three that ship, against the 152 MB BERT piper uses for the same job.
-  # NOTICE.md carries their attribution and MANIFEST.json the sha256 of every
-  # payload.
   "sanotts/g2p_data/zh_pinyin/*.xz",
   "sanotts/g2p_data/zh_pinyin/MANIFEST.json",
 ]
-# `include` alone is not enough for the out-of-vocabulary model: hatchling
-# honours .gitignore when selecting files, the repo ignores *.npz for training
-# artifacts, and the result is a wheel that imports fine and then fails every
-# English voice with "fallback model not found". `artifacts` is the documented
-# escape hatch for exactly that -- files that must ship even though the VCS
-# ignores them.
+# hatchling honours .gitignore (*.npz); `artifacts` ensures the shipped small OOV .npz model is included.
 artifacts = [
-  "sanotts/g2p_data/*.npz",
+  "sanotts/g2p_data/oov_small_en_us.npz",
 ]
 
 [tool.hatch.build.targets.wheel]

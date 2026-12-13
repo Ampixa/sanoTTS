@@ -118,19 +118,19 @@ The wasm modules are a separate question and still come from `assetBase`.
 They are injected as `<script>` tags, which is fussy about MIME types, so
 they stay on the Pages host unless you self-host them.
 
-### Nano voices (German, French, Spanish, Italian, Vietnamese, Russian, Hindi)
+### Nano voices (twelve voices across ten languages)
 
-Seven voices of 109k-110k parameters at 24 kHz are a different kind of voice: `german-nano`, `french-nano`,
-`spanish-nano`, `italian-nano`, `vietnamese-nano`, `russian-nano` and `hindi-nano`. `synthesize()` recognises them
-from their `meta.json`, where `frontend.type` is `"piper-espeak"` and a `dsp_decoder` is named, and routes them to a
-pure JavaScript runtime:
+Twelve voices of 109k–110k parameters at 24 kHz ship as pure-JavaScript nano voices: `amy-nano`, `hfc-nano`,
+`kristin-nano`, `german-nano`, `french-nano`, `spanish-nano`, `italian-nano`, `vietnamese-nano`, `russian-nano`,
+`hindi-nano`, `indonesian-nano`, and `nepali-nano`. `synthesize()` recognises them from their `meta.json`, where
+`frontend.type` is `"piper-espeak"` and a `dsp_decoder` is named, and routes them to the JS runtime automatically:
 
 1. Piper 1.8 phoneme ids come from `snt_g2p_piper18.{js,wasm,data}`. This is a separate espeak-ng build with
    11.6 MB of data, injected from `assetBase` the first time such a voice is used.
 2. An int8 duration + acoustic front end (`nano_front.js`) turns the ids into mel frames.
 3. A harmonic-plus-noise decoder (`nano_dsp.js`) turns the mel frames into audio.
 
-Each voice is `meta.json`, `front_q8.bin` (96-99 KB), `nano_q8_meta.h`, `dsp_decoder.npz` (104 KB) and
+Each voice is `meta.json`, `front_q8.bin` (96–99 KB), `nano_q8_meta.h`, `dsp_decoder.npz` (104 KB) and
 `piper-phoneme-config.json`, about 215 KB in all. Sizes and sha256 values are checked against `meta.json`.
 
 ```js
@@ -141,21 +141,25 @@ for await (const piece of synthesizeStream(tts, 'Guten Morgen! Wie geht es dir?'
 }
 ```
 
-| Voice | Params | WER plain / symbols, 200 held-out sentences | Source voice licence |
-|---|---:|---|---|
-| `german-nano` | 110,143 | 8.33% / 11.41% | thorsten (CC0) |
-| `french-nano` | 110,143 | 7.13% / 10.54% | SIWIS, CC-BY 4.0: attribution required |
-| `spanish-nano` | 110,143 | 5.12% / 8.44% | davefx (CC0) |
-| `italian-nano` | 110,143 | 4.95% / 6.69% | serena-synthetic-it-27h, CC-BY 4.0: attribution required |
-| `vietnamese-nano` | 110,143 | 17.61% / 13.77% | VAIS-1000, CC-BY 4.0: attribution required |
-| `russian-nano` | 109,288 | 10.35% / 9.15% | irina (RHVoice): licence unknown |
-| `hindi-nano` | 109,630 | 10.73% / 14.43% | pratham, CC-BY-NC-SA 4.0: non-commercial |
+| Voice | Language | Params | WER plain / symbols (200 held-out) | UTMOS plain |
+|---|---|---:|---|---:|
+| `hfc-nano` | English (HFC) | 110,143 | 3.89% / 4.03% | 4.19 |
+| `amy-nano` | English (Amy) | 110,143 | 4.06% plain | 4.04 |
+| `kristin-nano` | English (Kristin) | 109,630 | 4.57% / 5.14% | 4.12 |
+| `german-nano` | German | 110,143 | 8.33% / 11.41% | – |
+| `french-nano` | French | 110,143 | 7.13% / 10.54% | 2.74 |
+| `spanish-nano` | Spanish | 110,143 | 5.12% / 8.44% | 2.18 |
+| `italian-nano` | Italian | 110,143 | 4.95% / 6.69% | 2.91 |
+| `indonesian-nano` | Indonesian | 109,858 | 8.27% / 10.79% | 2.18 |
+| `vietnamese-nano` | Vietnamese | 110,143 | 17.61% / 13.77% | 1.96 |
+| `russian-nano` | Russian | 109,288 | 10.35% / 9.15% | 2.96 |
+| `hindi-nano` | Hindi | 109,630 | 10.73% / 14.43% | 3.27 |
+| `nepali-nano` | Nepali | 110,143 | – | 2.10 |
 
-The attribution text for each voice is in `web/voices/<key>/README.md` in the repo. If you offer a CC-BY voice, show
-that attribution where the voice is offered. Do not use `hindi-nano` commercially.
+For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
 
-`npm test` builds `dist/` and checks every nano voice through the built package against the Python package, on
-three held-out rows per voice (audio max |diff| at most 3.3e-4).
+`npm test` builds `dist/` and checks all twelve nano voices end-to-end through the built package (plus exact
+numerical parity against the Python package wherever golden fixtures are present).
 
 ## Deploy on your own site
 

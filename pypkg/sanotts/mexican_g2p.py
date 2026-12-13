@@ -31,7 +31,7 @@ from __future__ import annotations
 
 import re
 
-# espeak's Latin-American Spanish voice, which is what an es_MX Piper teacher
+# espeak's Latin-American Spanish voice, which is what an es_MX Piper voice
 # declares. Peninsular "es" is deliberately excluded: the toponym fixes suit it,
 # but the peso and phone-number rules do not.
 _MEXICAN_VOICES = ("es-419", "es_mx", "es-mx", "es_419")

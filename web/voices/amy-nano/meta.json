@@ -1,0 +1,24 @@
+{
+  "key": "amy-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 99216,
+  "front_sha256": "547089bac430d42b9f33e8799e4b6ea36b6c34749c1ef988231e6089c3c65f0b",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 166,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "en-us"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "c5e6e753acafd59c1524deed77938ad44edad7e51766a0c176af81908cccf07b",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "492830b0653f8f2667572cf4ed4dc71dd38d078c619b33138665be72d917459f"
+}

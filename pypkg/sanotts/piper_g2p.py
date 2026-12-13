@@ -8,8 +8,8 @@ are rule front ends written from Indonesian and Vietnamese orthography rather
 than from any dictionary. An unknown language raises instead of falling back to
 English.
 
-The piperlite voices (amy, kristin, hfc, id, vi) are distilled from Piper/VITS
-teachers whose own front end is espeak-ng, so the default path stays
+The piperlite voices (amy, kristin, hfc, id, vi) are trained to match Piper/VITS
+voices whose own front end is espeak-ng, so the default path stays
 ``frontend.py``: espeak-ng through phonemizer-fork, then piper's exact
 ``phonemes_to_ids`` framing. This module is a *second, selectable* path that
 reaches the same phoneme-id space from the espeak-free lexicon front end built
@@ -152,7 +152,7 @@ def _long_i_positions(token: str) -> set[int]:
 
     * ``i`` directly before ``ə`` is short. espeak writes ``pˈiəɹɪəd``,
       ``ɪtˈæliən``; the trigram ``iːə`` does not occur at all on the
-      development set, so lengthening here would emit a sequence the teacher
+      development set, so lengthening here would emit a sequence the voice
       never saw.
     * with a stress mark earlier in the token, the ``i`` is long only when it is
       the nucleus of that stressed syllable -- no other vowel stands between the
@@ -296,7 +296,7 @@ CHINESE_VOICES: frozenset[str] = frozenset({"zh", "zh-cn", "cmn", "cmn-latn-piny
 #   "lexicon"  id_g2p        -- espeak-ng's own behaviour, reproduced by rule.
 #   "indo"     id_indo_bridge -- the indo-g2p port, which fixes the schwa and
 #                               the glottal stops and is therefore a token
-#                               distribution the voice was not distilled on.
+#                               distribution the voice was not built on.
 ID_PATHS: frozenset[str] = frozenset({"lexicon", "indo"})
 
 

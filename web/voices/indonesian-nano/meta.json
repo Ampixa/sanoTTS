@@ -1,0 +1,24 @@
+{
+  "key": "indonesian-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 98080,
+  "front_sha256": "f74665a44447f7e80ae00021962bd83a11c9bc93998b3cb30b74b915741a4a26",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 161,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "id"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "4daa6492e4bbb87cfbfdfdf5c43ca2541d5edea0d34edec4ce1c62f5671a035a",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "b69077e9ef1758a89ba1f2783cc6bb46705bd1c792ee892204a8f0ff972d75de"
+}

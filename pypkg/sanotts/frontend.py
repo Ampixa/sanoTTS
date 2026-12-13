@@ -90,11 +90,16 @@ class PhonemeTable:
     ``phonemes_to_ids`` a caller must use, so it travels with the map rather
     than being re-derived. It defaults to ``espeak`` so that the many callers
     that build a table by hand keep working unchanged.
+
+    ``vowel_clusters`` (Piper >= 1.5 voice configs): codepoint sequences such as
+    ("a", "ɪ") that Piper merges into one phoneme ("aɪ", its own id) before
+    mapping; empty for older configs, which are purely per-codepoint.
     """
 
     espeak_voice: str
     id_map: dict[str, int]
     phoneme_type: str = PHONEME_TYPE_ESPEAK
+    vowel_clusters: tuple[tuple[str, ...], ...] = ()
 
 
 def load_phoneme_table(piper_config_path: Path) -> PhonemeTable:
@@ -120,7 +125,7 @@ def load_phoneme_table(piper_config_path: Path) -> PhonemeTable:
     if not espeak_voice:
         # A pinyin voice does not need espeak at all, and the language block is
         # the authority for it. xiao_ya happens to carry a leftover
-        # ``espeak.voice`` of "zh"; a pinyin teacher without one must still load.
+        # ``espeak.voice`` of "zh"; a pinyin voice without one must still load.
         if phoneme_type == PHONEME_TYPE_PINYIN:
             espeak_voice = ((config.get("language") or {}).get("family")
                             or (config.get("language") or {}).get("code") or "zh")
@@ -131,12 +136,20 @@ def load_phoneme_table(piper_config_path: Path) -> PhonemeTable:
     if not isinstance(raw_map, dict) or not raw_map:
         raise FrontendError(f"{piper_config_path}: missing/empty phoneme_id_map")
 
+    raw_clusters = config.get("vowel_clusters") or []
+    if not isinstance(raw_clusters, list) or not all(isinstance(c, list) and len(c) >= 2 for c in raw_clusters):
+        raise FrontendError(f"{piper_config_path}: vowel_clusters must be a list of codepoint lists")
+    clusters = tuple(tuple(str(x) for x in c) for c in raw_clusters)
+    cluster_keys = {"".join(c) for c in clusters}
+
     id_map: dict[str, int] = {}
     for key, ids in raw_map.items():
         if not key:
             raise FrontendError(f"{piper_config_path}: empty map key")
-        if phoneme_type == PHONEME_TYPE_ESPEAK and len(key) != 1:
-            raise FrontendError(f"{piper_config_path}: multi-codepoint map key {key!r}")
+        if phoneme_type == PHONEME_TYPE_ESPEAK and len(key) != 1 and key not in cluster_keys:
+            raise FrontendError(
+                f"{piper_config_path}: multi-codepoint map key {key!r} is not a declared vowel cluster"
+            )
         if not isinstance(ids, list) or len(ids) != 1:
             raise FrontendError(f"{piper_config_path}: multi-id map value {key!r} -> {ids!r}")
         id_map[key] = int(ids[0])
@@ -148,8 +161,36 @@ def load_phoneme_table(piper_config_path: Path) -> PhonemeTable:
                 f"{piper_config_path}: framing symbol {sym!r} maps to {got}, expected {want}"
             )
 
+    for key in cluster_keys:
+        if key not in id_map:
+            raise FrontendError(f"{piper_config_path}: vowel cluster {key!r} has no id in phoneme_id_map")
+
     return PhonemeTable(espeak_voice=str(espeak_voice), id_map=id_map,
-                        phoneme_type=str(phoneme_type))
+                        phoneme_type=str(phoneme_type), vowel_clusters=clusters)
+
+
+def merge_vowel_clusters(phonemes: list[str], clusters: tuple[tuple[str, ...], ...]) -> list[str]:
+    """piper.phonemize_espeak._merge_known_vowel_clusters: greedy, longest cluster first, left to right."""
+    if not clusters:
+        return phonemes
+    known = set(clusters)
+    max_len = max(len(c) for c in clusters)
+    out: list[str] = []
+    i = 0
+    while i < len(phonemes):
+        match = None
+        for n in range(min(max_len, len(phonemes) - i), 1, -1):
+            cand = tuple(phonemes[i: i + n])
+            if cand in known:
+                match = cand
+                break
+        if match is not None:
+            out.append("".join(match))
+            i += len(match)
+        else:
+            out.append(phonemes[i])
+            i += 1
+    return out
 
 
 _COMPAT_DIR: Path | None = None
@@ -409,7 +450,7 @@ def text_to_phoneme_ids(text: str, table: PhonemeTable) -> np.ndarray:
     # Gated on the voice: a no-op for everything except espeak's es-419.
     clean_text = normalize_mexican_g2p(clean_text, table.espeak_voice)
     phonemized = _ENGINE.phonemize(clean_text, table.espeak_voice)
-    phonemes = list(unicodedata.normalize("NFD", phonemized))
+    phonemes = merge_vowel_clusters(list(unicodedata.normalize("NFD", phonemized)), table.vowel_clusters)
     ids = phonemes_to_ids(phonemes, table)
     if len(ids) <= 3:
         raise FrontendError(f"phonemization produced no usable phonemes for: {text!r}")
