@@ -45,19 +45,18 @@ Then go to **Settings → Devices & services → Add integration → sanoTTS** a
 pick a voice.
 
 Home Assistant installs the [`sanotts`](https://pypi.org/project/sanotts/)
-package (numpy, phonemizer-fork, espeakng-loader) on first setup.
+package (`sanotts[all]==0.7.0`) on first setup.
 
 ## Voices
 
-| Voice | Language | Parameters |
-| --- | --- | --- |
-| `amy` | English (US) | 1.46 M |
-| `amy-1p1m` | English (US) | 1.08 M |
-| `amy-1p8m` | English (US) | 1.8 M |
-| `hfc` | English (US) | 1.8 M |
-| `kristin` | English (US) | 1.4 M |
-| `vi` | Vietnamese | 1.46 M |
-| `id` | Indonesian | 1.46 M |
+42 voice entries across 17 languages — including the 888k `heart`, 104k `heart-nano`,
+twelve ~110k streaming nano voices (`amy-nano`, `hfc-nano`, `kristin-nano`, `de-nano`,
+`fr-nano`, `es-nano`, `it-nano`, `vi-nano`, `ru-nano`, `hi-nano`, `id-nano`, `ne-nano`),
+and the classic piperlite voices (`amy`, `kristin`, `hfc`, `vi`, `id`, `zh`, `ar`, `cs`,
+`de`, `es`, `fr`, `it`, `pt`, `ro`, `ru`, `tr`, and `heart-2p27m`).
+
+For commercial use or licensing inquiries, please contact Ampixa Labs
+(`yash@ampixa.com` / https://ampixa.com).
 
 The voice chosen during setup is the default. Any voice can be selected per
 call, and Assist shows the ones matching the pipeline language.
