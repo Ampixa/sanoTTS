@@ -98,13 +98,22 @@ try {
     `${res.sched} buffers, ${res.schedSamples} samples, first after ${res.firstSchedMs?.toFixed(0)} ms (incl. download), context ${res.ctx}`);
   check('no console errors', consoleLines.length === 0, consoleLines.slice(0, 5).join(' | '));
 
-  { // a click on the language's tile picks this voice (the tile's default size)
+  { // a click on the language's tile picks this voice (the tile's default size); a notDefault voice is a size
+    // chip of its tile instead: the tile click keeps the default, and the chip picks this voice
     const picked = await evaluate(`(() => { const v = VOICES.find(x => x.key === ${JSON.stringify(KEY)});
       selectVoice(VOICES.find(x => x.key === 'amy'));
-      const tile = [...document.querySelectorAll('#mascots .m')].find(t => t.querySelector('.name') &&
-        t.querySelector('.name').textContent === v.flag + ' ' + v.label);
-      if (!tile) return 'no tile named ' + v.label;
-      tile.querySelector('.art').click();
+      const g = v.group || v.key;
+      const head = VOICES.filter(x => (x.group || x.key) === g && !x.notDefault)
+        .sort((a, b) => paramCount(a) - paramCount(b))[0] || v;
+      const tileOf = () => [...document.querySelectorAll('#mascots .m')].find(t => t.querySelector('.name') &&
+        t.querySelector('.name').textContent === head.flag + ' ' + head.label);
+      if (!tileOf()) return 'no tile named ' + head.label;
+      tileOf().querySelector('.art').click();
+      if (!v.notDefault) return voice.key;
+      if (voice.key !== head.key) return 'tile click picked ' + voice.key + ', not its default ' + head.key;
+      const chip = [...tileOf().querySelectorAll('.chip')].find(c => c.textContent === v.params);
+      if (!chip) return 'no ' + v.params + ' size chip on the ' + head.label + ' tile';
+      chip.click();
       return voice.key; })()`);
     check('tile click picks this voice', picked === KEY, `picked ${picked}`);
   }
