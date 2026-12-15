@@ -1,0 +1,61 @@
+{
+ "model": "en-hfc-26k tiny_f16.bin weights, float32 reference implementation",
+ "rows": [
+  {
+   "name": "t0s0",
+   "text": "Hello world.",
+   "sentence": 0,
+   "n_ids": 15,
+   "frames": 112
+  },
+  {
+   "name": "t1s0",
+   "text": "I'm a voice.",
+   "sentence": 0,
+   "n_ids": 12,
+   "frames": 123
+  },
+  {
+   "name": "t2s0",
+   "text": "The front door is unlocked.",
+   "sentence": 0,
+   "n_ids": 30,
+   "frames": 172
+  },
+  {
+   "name": "t3s0",
+   "text": "It is 7:45 and the temperature is 21 degrees.",
+   "sentence": 0,
+   "n_ids": 72,
+   "frames": 361
+  },
+  {
+   "name": "t4s0",
+   "text": "Wait... what? No! Yes, really.",
+   "sentence": 0,
+   "n_ids": 11,
+   "frames": 99
+  },
+  {
+   "name": "t4s1",
+   "text": "Wait... what? No! Yes, really.",
+   "sentence": 1,
+   "n_ids": 6,
+   "frames": 80
+  },
+  {
+   "name": "t4s2",
+   "text": "Wait... what? No! Yes, really.",
+   "sentence": 2,
+   "n_ids": 15,
+   "frames": 134
+  },
+  {
+   "name": "t5s0",
+   "text": "I had seen how Miss Mulholland had struggled through the years to hold the property.",
+   "sentence": 0,
+   "n_ids": 85,
+   "frames": 405
+  }
+ ]
+}

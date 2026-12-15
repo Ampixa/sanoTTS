@@ -224,7 +224,44 @@ e2e: piperlite_e2e
 	@mkdir -p $(E2E_OUT)
 	./piperlite_e2e $(E2E_FRONT) $(E2E_DEC) $(E2E_LS) $(E2E_OUT) $(E2E_IDS)
 
+# ---- tiny voice (en-hfc-26k, runtime "tiny": snt_tiny.c) -------------------
+# Strict flags on purpose: the runtime must stay clean C99 under gcc and clang.
+# The fixtures (<row>.npz, from tools/make_tiny_audio_golden.py) and the blob
+# are not versioned; tools/tiny_fixtures_to_bin.py (numpy only) turns them into
+# raw files under $(TINY_BIN). Gates and what they mean: test/tiny_golden_main.c.
+#   make test-tiny            golden gate + streaming + negative tests + RTF
+#   make test-tiny-sanitize   the same under ASan + UBSan
+PYTHON ?= python3
+TINY_BLOB ?= models/en-hfc-26k/tiny_f16.bin
+TINY_FIX ?= test/fixtures/en_hfc_26k
+TINY_BIN ?= build/tiny_golden
+TINY_REPS ?= 3
+TINY_CFLAGS ?= -O2 -std=c99 -Wall -Wextra -Werror -pedantic -Iinclude
+TINY_SRC = src/snt_tiny.c test/tiny_golden_main.c include/snt_tiny.h
+
+.PHONY: test-tiny test-tiny-sanitize tiny-fixtures
+
+$(TINY_BIN)/rows.txt: ../tools/tiny_fixtures_to_bin.py $(TINY_FIX)/index.json $(wildcard $(TINY_FIX)/*.npz)
+	$(PYTHON) ../tools/tiny_fixtures_to_bin.py $(TINY_FIX) $(TINY_BIN)
+
+tiny-fixtures: $(TINY_BIN)/rows.txt
+
+tiny_golden_test: $(TINY_SRC)
+	$(CC) $(TINY_CFLAGS) $(filter %.c,$^) -lm -o $@
+
+test-tiny: tiny_golden_test $(TINY_BIN)/rows.txt
+	./tiny_golden_test $(TINY_BLOB) $(TINY_BIN) $(TINY_REPS)
+
+tiny_golden_test_san: $(TINY_SRC)
+	$(CC) $(TINY_CFLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined \
+	      -fno-sanitize-recover=all $(filter %.c,$^) -lm -o $@
+
+test-tiny-sanitize: tiny_golden_test_san $(TINY_BIN)/rows.txt
+	./tiny_golden_test_san $(TINY_BLOB) $(TINY_BIN) 1
+
 clean:
 	rm -f snt_golden_test piperlite_golden_test front_golden_test piperlite_q8_golden_test \
 	      front_q8_golden_test front_q8_f32act_test front_q8_negative_test piperlite_e2e \
-	      snt_nano_golden_test snt_nano_fastmath_test
+	      snt_nano_golden_test snt_nano_fastmath_test \
+	      tiny_golden_test tiny_golden_test_san
+	rm -rf build/tiny_golden

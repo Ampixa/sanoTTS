@@ -1,5 +1,25 @@
 # sanotts changelog
 
+## 0.7.1 (2026-12-16)
+
+### Voices
+
+- **en-hfc-26k**, the hfc speaker in **26,435 parameters** (53,254 bytes, float16, 24 kHz, streaming), choose it
+  with `voice="en-hfc-26k"` next to `hfc-nano` (110k) and `hfc` (classic). It drives the same harmonic-plus-noise
+  synthesizer as the nano voices; the synthesizer adds 80 phase constants, so the file stores 26,515 numbers. On
+  the 200 held-out plain English sentences through the package: WER 4.23 %, UTMOS 3.69 (`hfc-nano`: 3.89 %, 4.19).
+  The same file runs in the browser and Node (`sanotts-web` 0.4.1) and in the portable C99 runtime (`mcu/`,
+  Arduino library 0.2.0). Needs the piper extra: `pip install "sanotts[piper]"`.
+
+### Runtime
+
+- New voice runtime "tiny" (`sanotts.nano_tiny`): a package with meta.json `"runtime": "tiny"` and one blob
+  (`tiny_f16.bin`, self-describing header, float16 weights). It streams: the controls of a sentence are computed
+  first (a few milliseconds), then the synthesizer runs chunk by chunk.
+- `nano_dsp.render_controls()` and `nano_dsp.ControlStream`: the harmonic-plus-noise synthesizer fed with controls
+  directly. `nano_dsp.render()` is now `render_controls()` of the decoder's controls, sample for sample the same.
+- For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
+
 ## 0.7.0 (2026-12-13)
 
 ### Voices

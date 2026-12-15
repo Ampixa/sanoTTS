@@ -394,8 +394,17 @@ def _harm_from_tables(tab, lo, hi, a, phase):
 
 def render(w: DspWeights, mel: np.ndarray, seed: int = 7) -> np.ndarray:
     """Whole-utterance render: mel [100, T] -> float32 audio, (T - 1) * 256 samples."""
-    t = mel.shape[1]
-    h = controls(w, mel, True, True)
+    return render_controls(w, controls(w, mel, True, True), seed=seed)
+
+
+def render_controls(w, h: np.ndarray, seed: int = 7) -> np.ndarray:
+    """Head outputs [T, 66] -> float32 audio, (T - 1) * 256 samples. `w` needs only the synth fields of a
+    DspWeights (theta, minphase, mp_noclamp, harm_bands, noise_bands, noise_fft): the tiny voices predict the
+    controls themselves (nano_tiny)."""
+    h = np.asarray(h, dtype=np.float64)
+    t = h.shape[0]
+    if h.ndim != 2 or h.shape[1] != 2 + w.harm_bands + w.noise_bands or t < 2:
+        raise ValueError(f"render_controls: need controls [T >= 2, {2 + w.harm_bands + w.noise_bands}], got {h.shape}")
     syn = _Synth(w, seed)
     f0, amp, env, th = syn.frame_params(h)
     n = (t - 1) * HOP
@@ -480,6 +489,67 @@ class DspStream:
         k = min(self.harm_buf.size, self.noise_buf.size)
         if final:
             k = min(k, (self.mel.shape[1] - 1) * HOP - self.out_done)
+        out = self.harm_buf[:k] + self.noise_buf[:k]
+        self.harm_buf, self.noise_buf = self.harm_buf[k:], self.noise_buf[k:]
+        self.out_done += k
+        return out.astype(np.float32)
+
+
+class ControlStream:
+    """Incremental synth from controls: push(h [k, 66], final) -> newly final samples (float32). The chunks
+    concatenate to render_controls() of all pushed controls to float rounding: the noise is per-frame
+    counter-based and the harmonic phase is carried in float64."""
+
+    def __init__(self, w, seed: int = 7):
+        self.syn = _Synth(w, seed)
+        self.n_ctl = 2 + w.harm_bands + w.noise_bands
+        self.frames = 0
+        self.final = False
+        self.f0 = np.zeros(0)
+        self.tab = np.zeros((0, TABLE + 3), dtype=TABLE_DTYPE)
+        self.istft = _OLA(w.noise_fft)
+        self.noise_buf = np.zeros(0)
+        self.harm_buf = np.zeros(0)
+        self.harm_done = 0
+        self.out_done = 0
+        self.phase = 0.0
+
+    def push(self, h: np.ndarray, final: bool = False) -> np.ndarray:
+        if self.final:
+            raise RuntimeError("push after final")
+        h = np.asarray(h, dtype=np.float64)
+        if h.ndim != 2 or h.shape[1] != self.n_ctl:
+            raise ValueError(f"ControlStream.push: need controls [k, {self.n_ctl}], got {h.shape}")
+        if h.shape[0] == 0:
+            raise ValueError("ControlStream.push: empty chunk")
+        done = self.frames
+        self.frames += h.shape[0]
+        self.final = final
+        if final and self.frames < 2:
+            raise ValueError("ControlStream: need at least 2 frames in total")
+        f0, amp, env, th = self.syn.frame_params(h)
+        self.f0 = np.concatenate([self.f0, f0])
+        self.tab = np.concatenate([self.tab, self.syn.tables(amp, th)], 0)
+        if final:
+            self.istft.set_total(self.frames)
+        self.noise_buf = np.concatenate([self.noise_buf, self.istft.push(env * self.syn.white(done, self.frames))])
+        t = self.frames
+        ready = (t - 1) * HOP
+        if ready > self.harm_done:
+            n = np.arange(self.harm_done, ready)
+            pos = n / HOP
+            lo = np.minimum(np.floor(pos).astype(np.int64), t - 1)
+            hi = np.minimum(lo + 1, t - 1)
+            a = np.clip(pos - lo, 0.0, 1.0)
+            f0_s = self.f0[lo] * (1 - a) + self.f0[hi] * a
+            cum = self.phase + np.cumsum(2.0 * math.pi * f0_s / SR)
+            self.phase = float(cum[-1])
+            self.harm_buf = np.concatenate([self.harm_buf, _harm_from_tables(self.tab, lo, hi, a,
+                                                                              np.remainder(cum, 2.0 * math.pi))])
+            self.harm_done = ready
+        k = min(self.harm_buf.size, self.noise_buf.size)
+        if final:
+            k = min(k, (t - 1) * HOP - self.out_done)
         out = self.harm_buf[:k] + self.noise_buf[:k]
         self.harm_buf, self.noise_buf = self.harm_buf[k:], self.noise_buf[k:]
         self.out_done += k

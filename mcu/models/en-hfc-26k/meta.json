@@ -1,0 +1,29 @@
+{
+ "key": "en-hfc-26k",
+ "runtime": "tiny",
+ "weights": "float16",
+ "model": "tiny_f16.bin",
+ "model_bytes": 53254,
+ "model_sha256": "66976709c89539ae4420beb34b613943cee1fdfbfddc1deb7b7376daa3977b4e",
+ "sample_rate": 24000,
+ "hop": 256,
+ "vocab_size": 166,
+ "frontend": {
+  "type": "piper-espeak",
+  "phoneme_config": "piper-phoneme-config.json",
+  "espeak_voice": "en-us"
+ },
+ "params": 26435,
+ "synth_constants": 80,
+ "stored_numbers": 26515,
+ "param_note": "26,435 model weights (float16) + 80 harmonic phase constants of the fixed synth (float32)",
+ "synth": {
+  "harm_bands": 40,
+  "noise_bands": 24,
+  "noise_fft": 512,
+  "minphase": true,
+  "mp_noclamp": true,
+  "seed": 7
+ },
+ "language": "en_US"
+}

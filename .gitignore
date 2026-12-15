@@ -112,3 +112,6 @@ scratchpad/**/test_u600_pipe
 # Russian lexicon shards are served as static files, and the blanket
 # *.bin above silently swallows the first one (the page then 404s).
 !web/tashkeel/*.bin
+/mcu/tiny_golden_test
+/mcu/tiny_golden_test_san
+/mcu/build/

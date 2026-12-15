@@ -30,6 +30,11 @@ const b = s.push(lastChunk, true);        // final push flushes the tail
   `_OLA`, `_harm_from_tables`, `_band_interp_matrix`, `_minimum_phase`, `_minphase_matrix`,
   `_noise_interp_matrix`, `_mel_centres`, `_interp_bands`, `_gelu`, `_layernorm`, `_conv_valid`,
   `_pad_edges`, `_splitmix64` (BigInt in, BigInt out).
+- `render_controls(w, h, seed)` and `ControlStream(w, seed).push(h, final)` are the synth alone, fed per-frame
+  controls `h` (`{ data, rows }` or a flat frame-major `[T, 66]` array) instead of a mel; `render()` is the control
+  network followed by `render_controls()`. `w` needs only the synth fields (`theta`, `minphase`, `mp_noclamp`,
+  `harm_bands`, `noise_bands`, `noise_fft`). The tiny voices (`tiny_voice.js`) use them. Added 2026-12-13; the
+  nano voices' output is bit-identical before and after (7 voices, synthesize, render and DspStream compared).
 - `stream_local(frontW, dspW, null, ids, opts)` drives the nano front end (`nano_front.js`) into `DspStream`.
   Only the `prefix_ids === null` form is ported. That is the whole-text path the Piper-front voices use, one
   call per sentence.

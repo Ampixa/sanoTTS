@@ -184,12 +184,52 @@ class NanoVoicePack:
         return int(self.meta["vocab_size"])
 
 
-def _load_nano_directory(name: str, directory: Path) -> NanoVoicePack:
+@dataclass(frozen=True)
+class TinyVoicePack:
+    """A tiny voice (meta.json runtime "tiny"): one weight blob, run by sanotts.nano_tiny."""
+
+    name: str
+    directory: Path
+    meta: dict[str, Any]
+    model: bytes
+
+    @property
+    def sample_rate(self) -> int:
+        return int(self.meta["sample_rate"])
+
+    @property
+    def parameters(self) -> int:
+        return int(self.meta["params"])
+
+
+def _load_tiny_directory(name: str, directory: Path, meta: dict[str, Any]) -> TinyVoicePack:
+    filename = meta.get("model")
+    if not filename:
+        raise VoicePackError(f"{directory}: meta.json has no 'model' entry")
+    path = directory / str(filename)
+    if not path.is_file():
+        raise VoicePackError(f"{directory}: missing model blob {filename}")
+    data = path.read_bytes()
+    if meta.get("model_bytes") is not None and len(data) != int(meta["model_bytes"]):
+        raise VoicePackError(f"{path}: size {len(data)} != meta model_bytes {meta['model_bytes']}")
+    want = meta.get("model_sha256")
+    if not want:
+        raise VoicePackError(f"{directory}: meta.json has no model_sha256")
+    got = _sha256_hex(data)
+    if got != want:
+        raise VoicePackError(f"{path}: sha256 mismatch (meta={want}, actual={got}); "
+                             "the voice package is corrupt or was tampered with")
+    return TinyVoicePack(name=name, directory=directory, meta=meta, model=data)
+
+
+def _load_nano_directory(name: str, directory: Path) -> NanoVoicePack | TinyVoicePack:
     meta_path = directory / "meta.json"
     if not meta_path.is_file():
         raise VoicePackError(f"{directory}: missing meta.json")
     with meta_path.open("r", encoding="utf-8") as handle:
         meta = json.load(handle)
+    if meta.get("runtime") == "tiny":
+        return _load_tiny_directory(name, directory, meta)
     if meta.get("runtime") != "snt_nano":
         raise VoicePackError(
             f"{directory}: meta.json runtime is {meta.get('runtime')!r}, expected 'snt_nano'"
@@ -315,7 +355,7 @@ def _known_voice_archive_name(voice: str) -> str:
 
 
 def voice_runtime(voice: str) -> str:
-    """'nano' or 'piperlite'. Which graph this voice needs."""
+    """'nano', 'tiny' or 'piperlite'. Which graph this voice needs."""
     return str(_registry_entry(voice).get("runtime", "piperlite"))
 
 
@@ -446,7 +486,7 @@ def load_voice(
     *,
     voice_dir: str | Path | None = None,
     cache_dir: str | Path | None = None,
-) -> VoicePack | NanoVoicePack:
+) -> VoicePack | NanoVoicePack | TinyVoicePack:
     """Resolve a voice pack from an explicit directory, or by name (downloading
     into `cache_dir` if it is not already cached there).
 
@@ -467,6 +507,6 @@ def load_voice(
         raise VoicePackError("either voice or voice_dir must be given")
     resolved_cache_dir = Path(cache_dir).expanduser() if cache_dir else DEFAULT_CACHE_DIR
     directory = _download_and_extract(voice, resolved_cache_dir)
-    if voice_runtime(voice) == "nano":
+    if voice_runtime(voice) in ("nano", "tiny"):
         return _load_nano_directory(voice, directory)
     return _load_from_directory(voice, directory)

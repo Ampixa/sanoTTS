@@ -302,8 +302,32 @@
       "archive": "en-kristin-nano-20261213",
       "size_bytes": 213980,
       "requires_extra": "piper"
+    },
+    "en-hfc-26k": {
+      "package": "en-hfc-26k",
+      "language": "en_US",
+      "sample_rate": 24000,
+      "runtime": "tiny",
+      "release": "voices-v3",
+      "parameters": 26435,
+      "archive": "en-hfc-26k-20261213",
+      "size_bytes": 62037,
+      "requires_extra": "piper"
+    },
+    "hfc-26k": {
+      "alias_of": "en-hfc-26k",
+      "package": "en-hfc-26k",
+      "language": "en_US",
+      "sample_rate": 24000,
+      "runtime": "tiny",
+      "release": "voices-v3",
+      "parameters": 26435,
+      "archive": "en-hfc-26k-20261213",
+      "size_bytes": 62037,
+      "requires_extra": "piper"
     }
   },
   "_comment_nano": "Voices with \"runtime\": \"nano\" run through sanotts.nano / sanotts.nano_dsp (24 kHz, streaming).",
-  "_comment_v3": "voices-v3 (sanotts 0.7.0): heart is the 888k voice with the harmonic-plus-noise decoder (package heart-dsp/); the 2.27M voice stays as heart-2p27m (package heart/). The twelve *-nano voices use frontend type \"piper-espeak\" and require the optional extra: pip install \"sanotts[piper]\"."
+  "_comment_v3": "voices-v3 (sanotts 0.7.0): heart is the 888k voice with the harmonic-plus-noise decoder (package heart-dsp/); the 2.27M voice stays as heart-2p27m (package heart/). The twelve *-nano voices use frontend type \"piper-espeak\" and require the optional extra: pip install \"sanotts[piper]\".",
+  "_comment_tiny": "Voices with \"runtime\": \"tiny\" (en-hfc-26k, 26,435 weights, 53 KB) run through sanotts.nano_tiny and the same harmonic-plus-noise synthesizer as the nano voices. parameters counts the weights; the synthesizer adds 80 phase constants (meta.json stored_numbers). They need the piper extra."
 }

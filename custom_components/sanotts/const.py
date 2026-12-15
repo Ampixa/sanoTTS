@@ -53,6 +53,8 @@ VOICES: Final[tuple[VoiceInfo, ...]] = (
     VoiceInfo("heart-nano-s", "Heart nano streaming — English (104k)", "en-US"),
     VoiceInfo("hfc", "HFC — English (1.8M)", "en-US"),
     VoiceInfo("hfc-nano", "HFC nano — English (110k)", "en-US"),
+    VoiceInfo("en-hfc-26k", "HFC 26k — English (26k)", "en-US"),
+    VoiceInfo("hfc-26k", "HFC 26k — English (26k, alias of en-hfc-26k)", "en-US"),
     VoiceInfo("kristin", "Kristin — English (1.4M)", "en-US"),
     VoiceInfo("kristin-nano", "Kristin nano — English (110k)", "en-US"),
     VoiceInfo("es", "Spanish (1.56M)", "es-ES"),

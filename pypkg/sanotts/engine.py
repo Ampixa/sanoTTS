@@ -126,7 +126,20 @@ class Synthesizer:
         # they take a different path entirely rather than being squeezed into
         # the piperlite one. Both expose the same synthesize()/sample_rate.
         self.is_nano = isinstance(self.pack, voicepack.NanoVoicePack)
+        self.is_tiny = isinstance(self.pack, voicepack.TinyVoicePack)
         self._piper_front = None
+        if self.is_tiny:
+            # A tiny voice (sanotts.nano_tiny): Piper ids -> synth controls -> harmonic-plus-noise audio.
+            from . import nano_tiny  # noqa: PLC0415
+            fe = self.pack.meta.get("frontend")
+            if not (isinstance(fe, dict) and fe.get("type") == "piper-espeak"):
+                raise voicepack.VoicePackError(f"{self.pack.name!r}: a tiny voice needs frontend type piper-espeak")
+            from . import piper_front  # noqa: PLC0415
+            piper_front.require_piper(f"voice {self.pack.name!r}")
+            self._piper_front = piper_front.PiperFront(self.pack.directory / str(fe["phoneme_config"]))
+            self._tiny_w = nano_tiny.parse_blob(self.pack.model)
+            self.phoneme_table = None
+            return
         if self.is_nano:
             from . import nano_frontend  # noqa: PLC0415
             fe = self.pack.meta.get("frontend")
@@ -205,7 +218,7 @@ class Synthesizer:
         return scale, int(seed if seed is not None else DEFAULT_NANO_SEED)
 
     def _require_nano(self, what: str) -> None:
-        if not self.is_nano:
+        if not (self.is_nano or self.is_tiny):
             raise NotImplementedError(
                 f"{what} is only implemented for the nano voices; "
                 f"{self.pack.name!r} is a piperlite voice"
@@ -223,6 +236,10 @@ class Synthesizer:
         from . import nano  # noqa: PLC0415
 
         scale, seed = self._nano_scale_seed(duration_length_scale, seed)
+        if self.is_tiny:
+            from . import nano_tiny  # noqa: PLC0415
+            audio = nano_tiny.synthesize_ids(self._tiny_w, phoneme_ids, length_scale=scale, seed=seed)
+            return SynthesisResult(audio=np.clip(audio, -1.0, 1.0).astype(np.float32), sample_rate=self.sample_rate)
         if nano.is_local(self.pack.offsets) or self.pack.dsp is not None:
             ids = list(np.asarray(phoneme_ids, dtype=np.int64))
             audio = np.concatenate(list(self._local_pieces(None, lambda: ids, seed=seed, length_scale=scale)))
@@ -247,6 +264,12 @@ class Synthesizer:
         from . import nano  # noqa: PLC0415
 
         scale, seed = self._nano_scale_seed(duration_length_scale, seed)
+        if self.is_tiny:
+            from . import nano_tiny  # noqa: PLC0415
+            for piece in nano_tiny.stream_ids(self._tiny_w, phoneme_ids, length_scale=scale, seed=seed,
+                                              first_chunk_frames=first_chunk_frames, chunk_frames=chunk_frames):
+                yield np.clip(piece, -1.0, 1.0).astype(np.float32)
+            return
         if self.pack.dsp is not None:
             ids = list(np.asarray(phoneme_ids, dtype=np.int64))
             for piece in self._local_pieces(None, lambda: ids, seed=seed, length_scale=scale,

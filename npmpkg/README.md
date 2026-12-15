@@ -6,20 +6,22 @@ This package wraps the same runtime that powers the live demo at
 phonemizer compiled to wasm, feeding a tiny duration/acoustic/decoder stack,
 also compiled to wasm.
 
-Two model families ship, and `synthesize()` picks the right runtime from the
+Several model families ship, and `synthesize()` picks the right runtime from the
 voice's own `meta.json` — nothing to configure:
 
 | Voice | Params | Rate | Runtime |
 |---|---:|---:|---|
 | `heartnano` | 294,279 | 24 kHz | `snt_nano` |
 | `heart` | 2,272,145 | 24 kHz | `snt_nano` |
+| `german-nano`, `french-nano`, … | 109k–110k | 24 kHz | nano (JavaScript) |
+| `en-hfc-26k` | 26,435 | 24 kHz | tiny (JavaScript) |
 | `amy`, `kristin`, `hfc`, … | 0.75M–1.8M | 22.05 kHz | piperlite |
 
 Measured in headless Chromium on an M-series Mac, `heartnano` renders 4.2 s of
 speech in **51 ms** — roughly 80× faster than real time.
 
-Zero runtime dependencies. `dist/` ships the wasm runtime (~4.4 MB, plus 11.6 MB of espeak data for the nano
-voices' Piper 1.8 phonemizer), built by `npm run build`; voice
+Zero runtime dependencies. `dist/` ships the wasm runtime (~4.4 MB, plus 11.6 MB of espeak data for the nano and
+tiny voices' Piper 1.8 phonemizer), built by `npm run build`; voice
 weights are fetched lazily at runtime (see [Voices](#voices) below).
 
 ## Install
@@ -82,6 +84,12 @@ playAudio(result);
   lazily by `loadVoice()`/`synthesize()`.
 - **`DEFAULT_ASSET_BASE`** — the hosted-demo URL used as the default for
   both `assetBase` and `voiceBase`.
+- **`synthesizeStream(tts, text, opts)`** — an async generator of
+  `{ samples, sampleRate, sentence, sentences }` pieces (nano and tiny voices
+  stream; other voices yield one piece).
+- **`loadTinyVoice({ meta, readFile, g2p })`**, **`loadTinyVoiceFromUrl(base, { g2p })`**,
+  **`isTinyMeta(meta)`**, **`TinyFormatError`** — the tiny voice runtime on its
+  own, without `SanoTTS` (see [Tiny voice](#tiny-voice-english)).
 
 This package is browser-only: it loads the Emscripten wasm glue by injecting
 `<script>` tags (the glue files are UMD builds, not ES modules, so
@@ -161,6 +169,49 @@ For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampi
 `npm test` builds `dist/` and checks all twelve nano voices end-to-end through the built package (plus exact
 numerical parity against the Python package wherever golden fixtures are present).
 
+### Tiny voice (English)
+
+`en-hfc-26k` is an English voice of **26,435 weights: 53 KB** of float16 (`tiny_f16.bin`, 53,254 bytes), 24 kHz,
+espeak voice `en-us`. `synthesize()` recognises it from its `meta.json` (`"runtime": "tiny"`) and plays it in
+JavaScript (`tiny_voice.js`): the same Piper 1.8 ids as the nano voices go into one small network that predicts each
+phoneme's duration and, for every 256-sample frame, the 66 controls of the same harmonic-plus-noise synth
+(`nano_dsp.js`). There is no mel spectrogram and no neural decoder; besides the weights the synth stores 80 phase
+constants.
+
+```js
+const r = await tts.synthesize('Hello! I am a tiny voice living in your browser.', { voice: 'en-hfc-26k' });
+```
+
+What to expect:
+
+- **The text front is far bigger than the voice.** The voice folder is 60 KB (`tiny_f16.bin`, `meta.json`,
+  `piper-phoneme-config.json`), but it needs the Piper 1.8 espeak build `snt_g2p_piper18.{js,wasm,data}`:
+  11,978,299 bytes (11.55 MB of data, 332 KB of wasm, 94 KB of JS), 6.5 MB gzipped. That is about 225 times the
+  voice. It is shared with the nano voices and fetched once.
+- **Quality:** predicted MOS 3.68, against 4.19 for the 110k-parameter English nano voice. Pick it for size, not
+  sound.
+- **Speed:** in Node 26 on an M-series Mac, 7.9 s of audio renders in 46 ms (real-time factor 0.006); the first
+  streamed piece (768 samples) is ready 8.6 ms after the call.
+- **Commercial use:** for commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
+- **Integrity:** the blob's size and sha256 are checked against `meta.json` on every origin (WebCrypto, or a
+  built-in SHA-256 where WebCrypto is unavailable, e.g. plain `http://` pages), and its header is validated
+  strictly; a mismatch throws instead of playing.
+
+Without `SanoTTS`, the voice can be loaded directly; `g2p` is an instantiated `snt_g2p_piper18` module (leave it out
+to speak phoneme ids only):
+
+```js
+import { loadTinyVoiceFromUrl } from 'sanotts-web';
+const voice = await loadTinyVoiceFromUrl('https://huggingface.co/ampixa/sanoTTS/resolve/main/web/voices/en-hfc-26k/', { g2p });
+const { samples, sampleRate } = voice.synthesize('Hello there.');   // Float32Array at 24000 Hz
+const pcm = voice.synthesizeIds(voice.sentences('Hello there.')[0], { lengthScale: 1.2 });   // Piper ids, BOS ... EOS
+for (const { samples } of voice.stream('Hello there. How are you?')) { /* play each piece */ }
+```
+
+`npm test` also checks this voice against the numpy reference runtime on 8 sentences (durations identical, audio
+correlation 1.0, max |diff| 9e-8), the streamed pieces against the whole render, text -> ids against Piper 1.8.0 on
+388 held-out English sentences (all exact), and that malformed blobs, a wrong sha256 and out-of-range ids are refused.
+
 ## Deploy on your own site
 
 ### Option A — npm install
@@ -179,7 +230,7 @@ playAudio(result);
 ```
 
 Copy this package's `dist/` (the wasm runtime and JS modules: ~16 MB, of which
-11.6 MB is the Piper 1.8 espeak data only the nano voices need) and the `voices/` directory from
+11.6 MB is the Piper 1.8 espeak data only the nano and tiny voices need) and the `voices/` directory from
 [the sanoTTS repo](https://github.com/Ampixa/sanoTTS) (or scrape it from the
 live Pages site) to your own static host, and point `assetBase`/`voiceBase`
 at it.

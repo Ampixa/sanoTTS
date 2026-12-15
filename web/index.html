@@ -333,6 +333,10 @@
       In Python: <code>pip install "sanotts[piper]"</code> (<code>sanotts 0.7.0</code>, which also
       upgrades <code>heart</code> to the 888k harmonic-plus-noise voice).
       <a href="#nano">Scores and details</a></li>
+    <li><b>new (2026-12-16):</b> <b>hfc in 26,435 parameters</b> (53&nbsp;KB): pick the <b>26k</b> size on
+      the hfc tile to compare it with the 110k voice and the classic one. WER 4.23&nbsp;%, UTMOS 3.69 on 200
+      held-out sentences (110k: 3.89&nbsp;%, 4.19). In Python: <code>sanotts 0.7.1</code>,
+      <code>--voice en-hfc-26k</code>; in npm: <code>sanotts-web 0.4.1</code>.</li>
     <li>open source, <b>GPL-3.0</b> (MIT core Python runtime); for commercial use or licensing inquiries,
       contact <a href="https://ampixa.com">Ampixa Labs</a> (<a href="mailto:yash@ampixa.com">yash@ampixa.com</a>)</li>
   </ul>
@@ -541,7 +545,7 @@
       <tr>
         <td class="lt-lang">English &#x1F1FA;&#x1F1F8;</td>
         <td class="lt-m none" data-h="WER">&mdash;</td>
-        <td class="lt-samp"><button class="samp" data-voice="amy-nano" title="synthesize a sentence of English live, right now (110k nano voice)">&#9654; amy-nano</button><button class="samp" data-voice="hfc-nano" title="synthesize a sentence of English live, right now (110k nano voice)">&#9654; hfc-nano</button><button class="samp" data-voice="kristin-nano" title="synthesize a sentence of English live, right now (110k nano voice)">&#9654; kristin-nano</button><button class="samp" data-voice="amy" title="synthesize a sentence of English live, right now">&#9654; amy</button><button class="samp" data-voice="heart" title="synthesize a sentence of English live, right now">&#9654; heart</button><button class="samp" data-voice="heartnano" title="synthesize a sentence of English live, right now">&#9654; heart-nano</button><span class="sampnote"></span></td>
+        <td class="lt-samp"><button class="samp" data-voice="amy-nano" title="synthesize a sentence of English live, right now (110k nano voice)">&#9654; amy-nano</button><button class="samp" data-voice="hfc-nano" title="synthesize a sentence of English live, right now (110k nano voice)">&#9654; hfc-nano</button><button class="samp" data-voice="en-hfc-26k" title="synthesize a sentence of English live, right now (26,435-parameter voice, 53 KB)">&#9654; hfc-26k</button><button class="samp" data-voice="kristin-nano" title="synthesize a sentence of English live, right now (110k nano voice)">&#9654; kristin-nano</button><button class="samp" data-voice="amy" title="synthesize a sentence of English live, right now">&#9654; amy</button><button class="samp" data-voice="heart" title="synthesize a sentence of English live, right now">&#9654; heart</button><button class="samp" data-voice="heartnano" title="synthesize a sentence of English live, right now">&#9654; heart-nano</button><span class="sampnote"></span></td>
       </tr>
       <tr>
         <td class="lt-lang">Nepali &#x1F1F3;&#x1F1F5;</td>
@@ -678,6 +682,11 @@ const VOICES = [
   {key:"hfc",      group:"hfc", label:"hfc (classic)", params:"1.83M", flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD89"},
   {key:"hfc-nano", group:"hfc", label:"hfc", params:"110k", exact:110143, flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD89",
     metaRuntime:true},
+  // en-hfc-26k (meta.json runtime "tiny", web/tiny_voice.js): the hfc speaker at 26,435 float16 parameters,
+  // 53 KB, on the same Piper 1.8 ids and the same harmonic-plus-noise synthesizer as the nano voices. It is a
+  // size chip of the hfc tile; notDefault keeps the 110k voice as the tile's default.
+  {key:"en-hfc-26k", group:"hfc", label:"hfc 26k", params:"26k", exact:26435, bytes:"53 KB",
+    flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD89", metaRuntime:true, notDefault:true},
   {key:"vietnamese", group:"vietnamese", label:"Vietnamese (classic)", params:"1.46M", flag:"\uD83C\uDDFB\uD83C\uDDF3", live:true, emj:"\uD83D\uDC03"},
   {key:"vietnamese-nano", group:"vietnamese", label:"Vietnamese", params:"110k", exact:110143, flag:"\uD83C\uDDFB\uD83C\uDDF3", live:true, emj:"\uD83D\uDC03",
     metaRuntime:true},
@@ -750,8 +759,9 @@ const VOICES = [
   // `metaRuntime`: the runtime is chosen from the voice folder's own meta.json, not from this table. Today that
   // is one kind of voice: frontend.type "piper-espeak" plus a dsp_decoder (a nano voice on a Piper voice's phoneme
   // ids: Piper 1.8 ids from snt_g2p_piper18, the int8 local-feature front in nano_front.js, the
-  // harmonic-plus-noise decoder in nano_dsp.js, streamed per sentence by nano_piper_voice.js). Another
-  // language of that kind is a new web/voices/<key>/ folder plus one line here.
+  // harmonic-plus-noise decoder in nano_dsp.js, streamed per sentence by nano_piper_voice.js). A voice with
+  // meta.json runtime "tiny" (tiny_voice.js) uses the same ids and synthesizer. Another voice of either kind
+  // is a new web/voices/<key>/ folder plus one line here.
   //
   // Since 2026-11-30 the nano voice is the default of its language: the picker sorts a tile's sizes small to
   // large and a tile click picks the smallest, which is the nano voice. The voices it replaced stay selectable
@@ -861,12 +871,14 @@ function renderMascots() {
   // (by their smallest size, by their largest size, or by name).
   for (const g of order) byGroup.get(g).sort((a, b) => paramCount(a) - paramCount(b));
   const lo = g => paramCount(byGroup.get(g)[0]), hi = g => paramCount(byGroup.get(g).at(-1));
-  const name = g => byGroup.get(g)[0].label.toLowerCase();
+  // A tile's default (its name, art and what a tile click picks) is its smallest voice not marked notDefault.
+  const headOf = g => byGroup.get(g).find(v => !v.notDefault) || byGroup.get(g)[0];
+  const name = g => headOf(g).label.toLowerCase();
   if (pickSort === "small") order.sort((a, b) => lo(a) - lo(b) || name(a).localeCompare(name(b)));
   else if (pickSort === "large") order.sort((a, b) => hi(b) - hi(a) || name(a).localeCompare(name(b)));
   else order.sort((a, b) => name(a).localeCompare(name(b)));
   for (const g of order) {
-    const sizes = byGroup.get(g), head = sizes[0];
+    const sizes = byGroup.get(g), head = headOf(g);
     const tile = document.createElement("div");
     tile.className = "m" + (sizes.indexOf(voice) >= 0 ? " on" : "");
     const art = document.createElement("button");
@@ -900,7 +912,8 @@ function renderMascots() {
       selectVoice(sizes.indexOf(voice) >= 0 ? voice : head);
     };
     tile.appendChild(art);
-    const describe = v => v.label + " \u2014 " + (v.exact ? v.exact.toLocaleString() + " parameters" : v.params + " params");
+    const describe = v => v.label + " \u2014 " + (v.exact ? v.exact.toLocaleString() + " parameters" : v.params + " params")
+                          + (v.bytes ? ", " + v.bytes : "");
     if (sizes.length === 1) {
       // One size only: say how big it is, but do not draw it as something to press.
       const sz = document.createElement("span");
@@ -1655,21 +1668,28 @@ function loadMetaVoice(key, onProgress){
     const pending = (async () => {
       const meta = await fetchVoiceJson(key + "/meta.json");
       const engine = await import("./nano_piper_voice.js?v=20261130");
-      if(!engine.isPiperNanoMeta(meta))
+      const tinyEngine = await import("./tiny_voice.js?v=20261213");
+      const isNano = engine.isPiperNanoMeta(meta), isTiny = tinyEngine.isTinyMeta(meta);
+      if(!isNano && !isTiny)
         throw new Error(key + ": meta.json runtime \"" + meta.runtime + "\" (frontend " +
                         (meta.frontend && meta.frontend.type) + ") is not one this page can play");
       const note = progressTracker(onProgress, key + " voice");
       const expect = {};
-      expect[meta.front] = {bytes:meta.front_bytes, sha256:meta.front_sha256};
-      expect[meta.dsp_decoder] = {bytes:meta.dsp_decoder_bytes, sha256:meta.dsp_decoder_sha256};
+      if(isNano){
+        expect[meta.front] = {bytes:meta.front_bytes, sha256:meta.front_sha256};
+        expect[meta.dsp_decoder] = {bytes:meta.dsp_decoder_bytes, sha256:meta.dsp_decoder_sha256};
+      } else expect[meta.model] = {bytes:meta.model_bytes, sha256:meta.model_sha256};
       const files = new Map();   // start every download now, in parallel with the g2p module
       const readFile = name => {
         if(!files.has(name)) files.set(name, fetchVoiceFile(key + "/" + name, {note, expect:expect[name]}));
         return files.get(name);
       };
-      [meta.front, meta.offsets_header, meta.dsp_decoder, meta.frontend.phoneme_config].forEach(readFile);
+      (isNano ? [meta.front, meta.offsets_header, meta.dsp_decoder, meta.frontend.phoneme_config]
+              : [meta.model, meta.frontend.phoneme_config]).forEach(readFile);
       const g2p = await loadPiperG2P();
-      const v = await engine.loadPiperNanoVoice({meta, g2p, readFile});
+      // tiny_voice.js checks the model's size and sha256 against meta.json itself, on every origin
+      const v = isNano ? await engine.loadPiperNanoVoice({meta, g2p, readFile})
+                       : await tinyEngine.loadTinyVoice({meta, g2p, readFile});
       if(onProgress) onProgress(note.summary(), "done");
       return v;
     })();

@@ -5,7 +5,7 @@
 # after being copied out of mcu/ and patched with the sibilant-injection
 # addition.
 #
-# Two phases:
+# Phases:
 #   1. Compile every src/*.c file to an object file with a plain
 #      cc -std=c99 -c -- proves no file secretly depends on Arduino.h or
 #      an ESP-IDF header to even compile.
@@ -39,6 +39,27 @@ CXX=${CXX:-c++}
 "$CXX" -O2 -std=c++11 -Wall -Wextra -I"$src" -DFSD_FAST_MATH \
   -c "$src/SanoTTS.cpp" -o "$tmp/SanoTTS.cpp.o"
 echo "OK: SanoTTS.cpp compiles standalone"
+echo
+
+echo "== phase 1c: tiny voice -- copies match mcu/, SanoTTSTiny end to end =="
+# src/snt_tiny.{c,h} are byte-identical copies of mcu/; a drifted copy is a bug.
+for f in src/snt_tiny.c include/snt_tiny.h; do
+  if [ -f "$lib/../mcu/$f" ]; then
+    cmp "$lib/../mcu/$f" "$src/$(basename "$f")" || { echo "FAIL: arduino/src/$(basename "$f") differs from mcu/$f"; exit 1; }
+  fi
+done
+"$CC" -O2 -std=c99 -Wall -Wextra -Werror -pedantic -I"$src" -c "$src/snt_tiny.c" -o "$tmp/tiny.o"
+"$CXX" -O2 -std=c++11 -Wall -Wextra -Werror -I"$src" -c "$src/SanoTTSTiny.cpp" -o "$tmp/tiny_wrap.o"
+"$CXX" -O2 -std=c++11 -Wall -Wextra -Werror -I"$src" -c "$here/host_check_tiny_main.cpp" -o "$tmp/tiny_main.o"
+"$CXX" "$tmp/tiny.o" "$tmp/tiny_wrap.o" "$tmp/tiny_main.o" -lm -o "$tmp/tiny_check"
+# The reference audio comes from `make -C mcu tiny-fixtures` (not versioned).
+tiny_fix="$lib/../mcu/build/tiny_golden"
+if [ -f "$tiny_fix/t0s0.audio" ]; then
+  "$tmp/tiny_check" "$tiny_fix"
+else
+  echo "(no $tiny_fix -- run 'make -C mcu tiny-fixtures' to add the reference-audio check)"
+  "$tmp/tiny_check"
+fi
 echo
 
 echo "== phase 2: link + golden correctness gate =="

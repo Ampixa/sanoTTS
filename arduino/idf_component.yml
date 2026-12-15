@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.2.0"
 description: >-
   On-device neural text-to-speech: a portable C99 int8 iSTFT engine
   (567,008 params, ~680 KB weights). Feed it Piper phoneme ids (from a host

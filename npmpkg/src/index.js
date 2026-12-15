@@ -27,6 +27,8 @@ const DEFAULT_ASSET_BASE = 'https://ampixa.github.io/sanoTTS/';
 export { createPiperFrontend } from './piper_front.js';
 import { isPiperNanoMeta, loadPiperNanoVoice, DEFAULT_NANO_SEED } from './nano_piper_voice.js';
 export { isPiperNanoMeta, loadPiperNanoVoice, DEFAULT_NANO_SEED };
+import { isTinyMeta, loadTinyVoice } from './tiny_voice.js';
+export { isTinyMeta, loadTinyVoice, loadTinyVoiceFromUrl, TinyFormatError } from './tiny_voice.js';
 
 // Where the voice WEIGHTS live, which is a different question: they are
 // 0.3-9 MB each and are plain fetch() calls, so they come from Hugging Face,
@@ -41,7 +43,7 @@ const VOICE_SCRIPT = 'snt_voice.js';
 const G2P_GLOBAL = 'SaanoG2P';
 const VOICE_GLOBAL = 'SaanoVoice';
 
-// The Piper 1.8 espeak build (11.6 MB of espeak data) used by the nano voices only; loaded the
+// The Piper 1.8 espeak build (11.6 MB of espeak data) used by the nano and tiny voices only; loaded the
 // first time such a voice is used.
 const PIPER_G2P_SCRIPT = 'snt_g2p_piper18.js';
 const PIPER_G2P_GLOBAL = 'SaanoG2PPiper18';
@@ -224,6 +226,7 @@ export const KNOWN_VOICES = Object.freeze([
   { key: 'hindi-nano', label: 'Hindi (nano)', language: 'Hindi', flag: '🇮🇳' },
   { key: 'indonesian-nano', label: 'Indonesian (nano)', language: 'Indonesian', flag: '🇮🇩' },
   { key: 'nepali-nano', label: 'Nepali (nano)', language: 'Nepali', flag: '🇳🇵' },
+  { key: 'en-hfc-26k', label: 'hfc 26k (tiny)', language: 'English', flag: '🇺🇸' },
 ]);
 
 export class SanoTTS {
@@ -350,6 +353,13 @@ export class SanoTTS {
         if (isPiperNanoMeta(meta)) {
           const g2p = await this._loadPiperG2P();
           const voice = await loadPiperNanoVoice({ meta, g2p, readFile: (name) => fetchBytes(dir + name) });
+          return { meta, voice };
+        }
+        // A tiny voice (meta.json runtime "tiny"): the same Piper 1.8 ids -> one 53 KB float16 network that
+        // predicts the synth's controls directly (tiny_voice.js) -> the same harmonic-plus-noise synth.
+        if (isTinyMeta(meta)) {
+          const g2p = await this._loadPiperG2P();
+          const voice = await loadTinyVoice({ meta, g2p, readFile: (name) => fetchBytes(dir + name) });
           return { meta, voice };
         }
         // Blob filenames come from meta.json rather than being assumed: the
@@ -563,7 +573,7 @@ export class SanoTTS {
 }
 
 /**
- * Stream speech piece by piece (nano voices: the first piece is 768 samples, about 32 ms, and is
+ * Stream speech piece by piece (nano and tiny voices: the first piece is 768 samples, about 32 ms, and is
  * ready a few milliseconds after the call). Other voices yield their whole synthesize() result once.
  *
  * @param {SanoTTS} tts

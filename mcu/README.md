@@ -166,6 +166,51 @@ it clipped amy's duration planes to 0.56x of their range for no latent gain and
 cost four tokens their frame count. `export_front_q8.py` defaults to
 `--calib-mode max`.
 
+## The tiny voice (en-hfc-26k): 26,435 weights, float32, streaming
+
+`src/snt_tiny.c` + `include/snt_tiny.h` run the "tiny" voice runtime (Python
+reference: `pypkg/sanotts/nano_tiny.py` + `nano_dsp.py`). One self-describing
+float16 blob (`models/en-hfc-26k/tiny_f16.bin`, 53,254 B: 26,435 weights + 80
+synth phase constants) drives a harmonic-plus-noise synthesizer. Piper phoneme
+ids in, 24 kHz float PCM out, `(T - 1) * 256` samples.
+
+- Same contract as the other runtimes: blob read in place (flash is fine,
+  float16 decoded on the fly, never copied), one caller arena, no malloc, no
+  globals, PCM through a callback in caller-sized chunks, distinct negative
+  error codes + `snt_tiny_strerror()`. The blob header, size, layout and every
+  weight are validated by `snt_tiny_load()`.
+- RAM is bounded independently of utterance length: the token stage runs on
+  the whole sentence (164 B per phoneme), the frame network and the synth
+  stream frame by frame. `snt_tiny_arena_bytes()` is exact: 25,648 B for a
+  1-phoneme sentence, 39,424 B for the longest fixture row (85 ids), 46,464 B
+  for 128 ids, 67,456 B for 256 ids (256-sample chunks). Stack ~1 KB.
+- float32 arithmetic; the harmonic phase is a 64-bit fixed-point turn
+  counter (no drift), the noise is the reference's counter-based splitmix64 +
+  Box-Muller, and the reference's 82 KB precomputed matrix is replaced by
+  two 1024-point real FFTs per frame (own radix-2 real FFT, one 1 KB sine
+  table in flash).
+- Needs a 64-bit `double` (per-frame phase setup); `snt_tiny_load()` refuses
+  AVR-style 32-bit doubles with `SNT_TINY_E_UNSUPPORTED`.
+
+Gate (`make test-tiny`; `make test-tiny-sanitize` for ASan + UBSan; fixtures
+via `tools/tiny_fixtures_to_bin.py`, numpy only), 8 fixture rows, gcc 13
+x86-64 and Apple clang 16 arm64:
+
+| check | result | gate |
+| --- | --- | --- |
+| durations | exact on every row | exact |
+| controls vs float32 PyTorch reference | max abs err 4.6e-4 (gcc), 5.1e-4 (clang) | 2e-3 |
+| audio vs numpy runtime (seed 7) | 1 - corr <= 2.5e-8, max abs err <= 1.7e-4, RMS ratio 1.000000 | corr >= 0.999, RMS within 0.5 % |
+| synth alone from the reference controls | 1 - corr <= 3.8e-9 | reported |
+| PCM chunk sizes 1, 7, 256, 1000, 4096, 65536 | bit-identical PCM | bit-identical |
+| arena | `arena_bytes` exact; one byte less fails with `SNT_TINY_E_ARENA` | exact |
+
+Real-time factor, single thread, CPU time, all 8 rows (15.8 s of audio):
+0.0115 on the shared x86-64 build box (mean of 10 reps; load average ~46 at the time), 0.0024
+on an Apple M4 Pro. **No microcontroller has run it yet**: the Arduino
+packaging (`arduino/`, class `SanoTTSTiny`, example `TinyVoice`) is
+compile-checked for ESP32-S3/ESP32/ESP32-C3/RP2040/RP2350/Teensy 4.1 only.
+
 ## Hard-won portability rules (measured, not theoretical)
 
 1. SIMD reads require resident operands — flash-XIP vector loads return

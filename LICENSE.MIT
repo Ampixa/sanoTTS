@@ -36,6 +36,8 @@ espeak-ng, which is GPL-3.0. Nothing below embeds, links, or derives from it.
   mcu/src/snt_nano.c
   mcu/src/snt_tts.c
   mcu/src/snt_kernels_ref.c
+  mcu/include/snt_tiny.h
+  mcu/src/snt_tiny.c
   mcu/ports/host/snt_port_host.c
   mcu/ports/wasm/snt_port_wasm.c
   mcu/models/*/nano_q8_meta.h        (generated offset headers)

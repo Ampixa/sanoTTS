@@ -45,11 +45,11 @@ Then go to **Settings → Devices & services → Add integration → sanoTTS** a
 pick a voice.
 
 Home Assistant installs the [`sanotts`](https://pypi.org/project/sanotts/)
-package (`sanotts[all]==0.7.0`) on first setup.
+package (`sanotts[all]==0.7.1`) on first setup.
 
 ## Voices
 
-42 voice entries across 17 languages — including the 888k `heart`, 104k `heart-nano`,
+44 voice entries across 17 languages — including the 888k `heart`, 104k `heart-nano`, the 26k `en-hfc-26k`,
 twelve ~110k streaming nano voices (`amy-nano`, `hfc-nano`, `kristin-nano`, `de-nano`,
 `fr-nano`, `es-nano`, `it-nano`, `vi-nano`, `ru-nano`, `hi-nano`, `id-nano`, `ne-nano`),
 and the classic piperlite voices (`amy`, `kristin`, `hfc`, `vi`, `id`, `zh`, `ar`, `cs`,

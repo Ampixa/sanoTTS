@@ -1,7 +1,7 @@
 {
   "name": "sanotts-web",
-  "version": "0.4.0",
-  "description": "Browser-native neural text-to-speech, WebAssembly and JavaScript, no server. Includes twelve ~110k-parameter nano voices across ten languages (English, German, French, Spanish, Italian, Vietnamese, Russian, Hindi, Indonesian and Nepali); weights stream from Hugging Face. Live at https://ampixa.com/sanotts/",
+  "version": "0.4.1",
+  "description": "Browser-native neural text-to-speech, WebAssembly and JavaScript, no server. Includes twelve ~110k-parameter nano voices across ten languages (English, German, French, Spanish, Italian, Vietnamese, Russian, Hindi, Indonesian and Nepali) and en-hfc-26k, a 26,435-parameter English voice (53 KB); weights stream from Hugging Face. Live at https://ampixa.com/sanotts/",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "main": "./dist/index.js",
@@ -15,7 +15,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "prepack": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node test/piper_nano.test.mjs"
+    "test": "node scripts/build.mjs && node test/piper_nano.test.mjs && node test/tiny.test.mjs"
   },
   "sideEffects": false,
   "keywords": [

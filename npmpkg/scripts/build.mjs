@@ -5,7 +5,7 @@
 //
 // dist/ gets:
 //   - index.js, copied from src/index.js;
-//   - the browser ES modules from web/ (piper_front, nano_piper_voice, nano_front, nano_dsp), copied flat beside
+//   - the browser ES modules from web/ (piper_front, nano_piper_voice, nano_front, nano_dsp, tiny_voice), copied flat beside
 //     index.js so their relative imports resolve inside the package. src/ only holds one-line re-exports of
 //     ../../web/, which resolve inside the repo and nowhere else;
 //   - the wasm runtime that SanoTTS.load() injects from assetBase, for self-hosting.
@@ -22,7 +22,7 @@ const PKG = join(dirname(fileURLToPath(import.meta.url)), '..');
 const WEB = join(PKG, '..', 'web');
 const DIST = join(PKG, 'dist');
 
-const MODULES = ['piper_front.js', 'nano_piper_voice.js', 'nano_front.js', 'nano_dsp.js'];
+const MODULES = ['piper_front.js', 'nano_piper_voice.js', 'nano_front.js', 'nano_dsp.js', 'tiny_voice.js'];
 const RUNTIME = [
   'snt_g2p.js', 'snt_g2p.wasm', 'snt_g2p.data',
   'snt_voice.js', 'snt_voice.wasm',

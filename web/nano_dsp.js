@@ -18,6 +18,9 @@
  *
  * stream_local drives the nano duration/acoustic front end (web/nano_front.js) into DspStream; only its
  * prefix_ids === null form is ported (the whole-text path the Piper-front voices use, one call per sentence).
+ *
+ * render_controls / ControlStream are the synth alone, fed per-frame controls [T, 66] instead of a mel: render()
+ * is control network + render_controls(). The tiny voices (web/tiny_voice.js) predict the controls themselves.
  */
 
 import { acoustic_frames, acoustic_halo_frames, acoustic_plan, duration_forward } from './nano_front.js';
@@ -856,7 +859,30 @@ function sampleGrid(n0, n1, t) {
 export function render(w, mel, seed = 7) {
   const t = mel.length / N_MEL;
   if (!Number.isInteger(t) || t < 2) throw new Error('nano_dsp.render: need a [100, T] mel with T >= 2');
-  const h = controls(w, mel, true, true);
+  return render_controls(w, controls(w, mel, true, true), seed);
+}
+
+/** Controls as { data, rows } (frame-major [rows, n_ctl]); a bare Float32/Float64Array is taken as [length / n_ctl, n_ctl]. */
+function asControls(h, nCtl, what) {
+  const c = h && h.data !== undefined ? h : { data: h, rows: h && h.length / nCtl };
+  if (!(c.data instanceof Float64Array || c.data instanceof Float32Array)) {
+    throw new Error(`${what}: controls must be a Float64Array or Float32Array (or { data, rows } of one)`);
+  }
+  if (!Number.isInteger(c.rows) || c.rows < 0 || c.data.length !== c.rows * nCtl) {
+    throw new Error(`${what}: need controls [rows, ${nCtl}], got ${c.data.length} values for ${c.rows} rows`);
+  }
+  return c;
+}
+
+/**
+ * Head outputs (controls) [T, 66] -> Float32Array of (T - 1) * 256 samples (Python render_controls). `w` needs only
+ * the synth fields of a DspWeights (theta { data }, minphase, mp_noclamp, harm_bands, noise_bands, noise_fft): the
+ * tiny voices (tiny_voice.js) predict the controls themselves. h: { data, rows } or a flat frame-major array.
+ */
+export function render_controls(w, h, seed = 7) {
+  h = asControls(h, 2 + w.harm_bands + w.noise_bands, 'nano_dsp.render_controls');
+  const t = h.rows;
+  if (t < 2) throw new Error(`nano_dsp.render_controls: need at least 2 frames of controls, got ${t}`);
   const syn = new _Synth(w, seed);
   const { f0, amp, env, th } = syn.frame_params(h);
   const n = (t - 1) * HOP;
@@ -975,6 +1001,75 @@ export class DspStream {
     for (let i = 0; i < n; i++) out[i] = this.harm_buf[i] + this.noise_buf[i];
     this.harm_buf = this.harm_buf.slice(n); this.noise_buf = this.noise_buf.slice(n);
     this.out_done += n;
+    return out;
+  }
+}
+
+/**
+ * Incremental synth from controls (Python ControlStream): push(h, final) -> newly final samples (Float32Array).
+ * h is { data, rows } or a flat frame-major [k, 66] array, k >= 1. The pieces concatenate to render_controls() of all
+ * pushed controls to float rounding: the noise is per-frame counter-based and the harmonic phase is carried in float64.
+ */
+export class ControlStream {
+  constructor(w, seed = 7) {
+    this.syn = new _Synth(w, seed);
+    this.n_ctl = 2 + w.harm_bands + w.noise_bands;
+    this.frames = 0;
+    this.final = false;
+    this.f0 = new Float64Array(0);          // views of the first `frames` rows of growable buffers
+    this.tab = new Float32Array(0);
+    this._f0Buf = new Float64Array(64);
+    this._tabBuf = new Float32Array(64 * (TABLE + 3));
+    this.istft = new _OLA(w.noise_fft);
+    this.noise_buf = new Float64Array(0);
+    this.harm_buf = new Float64Array(0);
+    this.harm_done = 0; this.out_done = 0;
+    this.phase = 0.0;                       // running phase (float64) after harm_done samples
+  }
+
+  push(h, final = false) {
+    if (this.final) throw new Error('push after final');
+    h = asControls(h, this.n_ctl, 'nano_dsp.ControlStream.push');
+    if (h.rows === 0) throw new Error('nano_dsp.ControlStream.push: empty chunk');
+    const done = this.frames;
+    if (final && done + h.rows < 2) throw new Error('nano_dsp.ControlStream: need at least 2 frames in total');
+    this.frames += h.rows;
+    this.final = final;
+    const { f0, amp, env, th } = this.syn.frame_params(h);
+    const t = this.frames, W = TABLE + 3;
+    if (t > this._f0Buf.length) { // grow by doubling (Python concatenates; same contents)
+      const cap = Math.max(t, 2 * this._f0Buf.length);
+      const nf = new Float64Array(cap); nf.set(this._f0Buf.subarray(0, done)); this._f0Buf = nf;
+      const nt = new Float32Array(cap * W); nt.set(this._tabBuf.subarray(0, done * W)); this._tabBuf = nt;
+    }
+    this._f0Buf.set(f0, done);
+    this._tabBuf.set(this.syn.tables(amp, th, h.rows), done * W);
+    this.f0 = this._f0Buf.subarray(0, t);
+    this.tab = this._tabBuf.subarray(0, t * W);
+    if (final) this.istft.set_total(t);
+    const spec = noiseSpec(env, this.syn.white(done, t), h.rows, this.syn.n_nb);
+    this.noise_buf = concatF64(this.noise_buf, this.istft.push(spec, h.rows));
+    const ready = (t - 1) * HOP;
+    if (ready > this.harm_done) {
+      const { lo, hi, a } = sampleGrid(this.harm_done, ready, t);
+      const n = ready - this.harm_done, phase = new Float64Array(n);
+      let s = 0.0, cum = 0.0;
+      for (let i = 0; i < n; i++) { // self.phase + np.cumsum(...): the running sum first, then the offset
+        s += 2.0 * Math.PI * (this.f0[lo[i]] * (1 - a[i]) + this.f0[hi[i]] * a[i]) / SR;
+        cum = this.phase + s;
+        phase[i] = cum % (2.0 * Math.PI);
+      }
+      this.phase = cum;
+      this.harm_buf = concatF64(this.harm_buf, _harm_from_tables(this.tab, lo, hi, a, phase));
+      this.harm_done = ready;
+    }
+    let k = Math.min(this.harm_buf.length, this.noise_buf.length);
+    if (final) k = Math.min(k, (t - 1) * HOP - this.out_done);
+    k = Math.max(k, 0);
+    const out = new Float32Array(k);
+    for (let i = 0; i < k; i++) out[i] = this.harm_buf[i] + this.noise_buf[i];
+    this.harm_buf = this.harm_buf.slice(k); this.noise_buf = this.noise_buf.slice(k);
+    this.out_done += k;
     return out;
   }
 }

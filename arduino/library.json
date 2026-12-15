@@ -1,7 +1,7 @@
 {
   "name": "SanoTTS",
-  "version": "0.1.0",
-  "description": "On-device neural text-to-speech: a portable C99 int8 iSTFT engine (567,008 params, ~680 KB weights) wrapped for Arduino/PlatformIO. Feed it Piper phoneme ids (from a host G2P tool); it synthesizes 22.05 kHz PCM on-chip. Also ships an int8-decoder path for bigger Piper-class voices and the sibilant fricative-noise fix, off by default.",
+  "version": "0.2.0",
+  "description": "On-device neural text-to-speech: a portable C99 int8 iSTFT engine (567,008 params, ~680 KB weights) wrapped for Arduino/PlatformIO. Feed it Piper phoneme ids (from a host G2P tool); it synthesizes 22.05 kHz PCM on-chip. Also ships an int8-decoder path for bigger Piper-class voices and the sibilant fricative-noise fix, off by default. Also ships the tiny en-hfc-26k voice: 26,435 float16 weights compiled into flash and a streaming harmonic-plus-noise synth in a ~26 KB + 164 B/phoneme arena (SanoTTSTiny).",
   "keywords": [
     "tts",
     "text-to-speech",
@@ -11,7 +11,9 @@
     "rp2040",
     "istft",
     "int8",
-    "piper"
+    "piper",
+    "tiny",
+    "harmonic-plus-noise"
   ],
   "repository": {
     "type": "git",
@@ -34,7 +36,10 @@
     "raspberrypi",
     "*"
   ],
-  "headers": "SanoTTS.h",
+  "headers": [
+    "SanoTTS.h",
+    "SanoTTSTiny.h"
+  ],
   "build": {
     "flags": [
       "-DFSD_FAST_MATH"

@@ -27,7 +27,7 @@ in the browser via WASM and JavaScript.
     voice stays available as `heart-2p27m`
   - **heart-nano** at **104k parameters** (int8 front end + float16
     harmonic-plus-noise decoder, streaming)
-- **16 languages** in the browser demo and **42 voice entries** in `pip install sanotts`
+- **16 languages** in the browser demo and **44 voice entries** in `pip install sanotts`
 - open source, **GPL-3.0** (MIT core Python runtime); **for commercial use or
   licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com)**
 
@@ -48,6 +48,32 @@ client-side.
 | Arduino / PlatformIO | zip-install or `lib_deps = https://github.com/Ampixa/sanoTTS.git` | [`arduino/README.md`](arduino/README.md) |
 | Hugging Face | [`huggingface.co/ampixa/sanoTTS`](https://huggingface.co/ampixa/sanoTTS) | voice packages + samples |
 | Browser | nothing | [ampixa.github.io/sanoTTS](https://ampixa.github.io/sanoTTS/) |
+
+### The 26,435-parameter English voice: `en-hfc-26k`
+
+The hfc speaker in **26,435 parameters, a single 53 KB file**, on the same harmonic-plus-noise synthesizer as the
+nano voices (the file also stores the synthesizer's 80 phase constants: 26,515 numbers). Choose it next to
+`hfc-nano` (110k) and the classic `hfc`. The same file runs everywhere:
+
+| Where | How |
+| --- | --- |
+| Python | `pip install "sanotts[piper]"`, then `sanotts say "The front door is unlocked." --voice en-hfc-26k -o out.wav` |
+| Browser / Node | `npm install sanotts-web`, then `await tts.synthesize('Hello', {voice: 'en-hfc-26k'})` |
+| C99, any 32-bit MCU | `mcu/src/snt_tiny.c`: no malloc, one arena of about 25-40 KB, streams frame by frame ([`mcu/README.md`](mcu/README.md)) |
+| Arduino / PlatformIO | library `SanoTTS` 0.2.0, class `SanoTTSTiny`, example `TinyVoice`; the voice compiles into flash ([`arduino/README.md`](arduino/README.md)) |
+
+On 200 held-out English sentences, rendered end to end through the Python package: **WER 4.23 %, UTMOS 3.69**.
+`hfc-nano` (110,143 parameters) scores 3.89 % and 4.19 on the same set: pick the 26k voice for size. The C99 and JavaScript runtimes match the Python one to 1 - 2.5e-8
+audio correlation.
+
+What it does not do yet:
+
+- **Text to phonemes is not on the chip.** The voice reads Piper/espeak-ng phoneme ids. Python and the browser make
+  them from text; on a microcontroller they come from the host or are prepared at build time
+  (`arduino/extras/gen_tiny_phrases.py`). The browser's espeak-ng data (all languages) is 11.6 MB, over 200 times the voice.
+- **No board has run it yet.** It compiles for ESP32, ESP32-S3, ESP32-C3, RP2040, RP2350 and Teensy 4.1, adding
+  80-122 KB of flash and about 25-40 KB of arena RAM. Its speed on any chip is not yet measured.
+- **Commercial use:** for commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
 
 ### Python
 

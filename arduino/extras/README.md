@@ -10,6 +10,8 @@ into a sketch.
 | `gen_golden_ids.py` | Turns an `e2e_ids.bin` (int32 LE Piper phoneme ids) into a small C header. Used to produce `examples/SpeakGolden/golden_ids.h`. |
 | `host_check.sh` | Compiles every `src/*.c` + `src/SanoTTS.cpp` file standalone with plain `cc`/`c++` (proves the source set has no hidden Arduino/ESP-IDF dependency), then links the primary pipeline against the golden fixture and checks it still clears the upstream `mcu/` correctness gate. Run it from a full sanoTTS checkout: `./host_check.sh`. |
 | `host_check_main.c` / `host_check_cpp_main.cpp` | The two test harnesses `host_check.sh` builds and runs (raw C API, then the `SanoTTS` C++ class). |
+| `host_check_tiny_main.cpp` | Phase 1c of `host_check.sh`: the `SanoTTSTiny` class with the generated `src/voices/en_hfc_26k.h` and `examples/TinyVoice/tiny_phrases.h`, end to end, optionally against the numpy reference audio. |
+| `gen_tiny_phrases.py` | Phonemizes phrases on the host with Piper's espeak-ng (`piper-tts` >= 1.8, via `pypkg/sanotts/piper_front.py`) and writes `examples/TinyVoice/tiny_phrases.h` (Piper ids without pads, one array per sentence). `--check-fixture mcu/test/fixtures/en_hfc_26k` cross-checks "Hello world." against the golden ids. |
 
 ## Flashing the model blobs (LittleFS / SPIFFS)
 

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Headless-Chrome smoke test of web/index.html with a meta.json-driven nano voice (default german-nano):
+// Headless-Chrome smoke test of web/index.html with a meta.json-driven voice (nano or tiny; default german-nano):
 // serves web/ with `python3 -m http.server`, drives Chrome over the DevTools protocol (no npm dependencies; Node
 // >= 22 for the global WebSocket), selects the voice, presses Synthesize, and checks that audio was produced
-// and scheduled on WebAudio. It then renders the same text in Node with web/nano_piper_voice.js and compares.
+// and scheduled on WebAudio. It then renders the same text in Node with web/nano_piper_voice.js (nano voices) or
+// web/tiny_voice.js (meta.json runtime "tiny", e.g. en-hfc-26k) and compares.
 //
 //   node tools/browser_smoke_nano.mjs [--voice german-nano] [--hosts local|default] [--chrome PATH]
 //                                     [--regress german,heartnano]   (also synthesize these existing voices)
@@ -124,10 +125,12 @@ try {
   // Same text in Node through the same modules
   const { default: SaanoG2PPiper18 } = await import(pathToFileURL(join(ROOT, 'web/snt_g2p_piper18.js')));
   const { loadPiperNanoVoice } = await import('../web/nano_piper_voice.js');
+  const { isTinyMeta, loadTinyVoice } = await import('../web/tiny_voice.js');
   const g2p = await SaanoG2PPiper18({ locateFile: (n) => join(ROOT, 'web', n), print: () => {}, printErr: () => {} });
   const vdir = join(ROOT, 'web/voices', KEY);
   const meta = JSON.parse(readFileSync(join(vdir, 'meta.json'), 'utf8'));
-  const v = await loadPiperNanoVoice({ meta, g2p, readFile: async (n) => new Uint8Array(readFileSync(join(vdir, n))) });
+  const readFile = async (n) => new Uint8Array(readFileSync(join(vdir, n)));
+  const v = isTinyMeta(meta) ? await loadTinyVoice({ meta, g2p, readFile }) : await loadPiperNanoVoice({ meta, g2p, readFile });
   const node = v.synthesize(text).samples;
   let d = node.length === res.pcm.length ? 0 : Infinity;
   if (d === 0) for (let i = 0; i < node.length; i++) d = Math.max(d, Math.abs(node[i] - res.pcm[i]));

@@ -121,3 +121,10 @@ def test_old_names_are_kept():
         "hfc": "hfc-en-1p8m",
     }.items():
         assert voices[name]["package"] == package, name
+
+
+def test_tiny_voice_is_registered():
+    e = voicepack._registry_entry("en-hfc-26k")
+    assert (e["package"], e["runtime"], e["release"], e["parameters"]) == ("en-hfc-26k", "tiny", "voices-v3", 26_435)
+    assert e["requires_extra"] == "piper" and e["sample_rate"] == 24000
+    assert voicepack.voice_runtime("en-hfc-26k") == "tiny"
