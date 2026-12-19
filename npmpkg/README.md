@@ -164,7 +164,7 @@ for await (const piece of synthesizeStream(tts, 'Guten Morgen! Wie geht es dir?'
 | `hindi-nano` | Hindi | 109,630 | 10.73% / 14.43% | 3.27 |
 | `nepali-nano` | Nepali | 110,143 | – | 2.10 |
 
-For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
+For commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).
 
 `npm test` builds `dist/` and checks all twelve nano voices end-to-end through the built package (plus exact
 numerical parity against the Python package wherever golden fixtures are present).
@@ -192,7 +192,7 @@ What to expect:
   sound.
 - **Speed:** in Node 26 on an M-series Mac, 7.9 s of audio renders in 46 ms (real-time factor 0.006); the first
   streamed piece (768 samples) is ready 8.6 ms after the call.
-- **Commercial use:** for commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
+- **Commercial use:** for commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).
 - **Integrity:** the blob's size and sha256 are checked against `meta.json` on every origin (WebCrypto, or a
   built-in SHA-256 where WebCrypto is unavailable, e.g. plain `http://` pages), and its header is validated
   strictly; a mismatch throws instead of playing.

@@ -29,7 +29,7 @@ in the browser via WASM and JavaScript.
     harmonic-plus-noise decoder, streaming)
 - **16 languages** in the browser demo and **44 voice entries** in `pip install sanotts`
 - open source, **GPL-3.0** (MIT core Python runtime); **for commercial use or
-  licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com)**
+  licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com)**
 
 ## Live demo
 
@@ -73,7 +73,7 @@ What it does not do yet:
   (`arduino/extras/gen_tiny_phrases.py`). The browser's espeak-ng data (all languages) is 11.6 MB, over 200 times the voice.
 - **No board has run it yet.** It compiles for ESP32, ESP32-S3, ESP32-C3, RP2040, RP2350 and Teensy 4.1, adding
   80-122 KB of flash and about 25-40 KB of arena RAM. Its speed on any chip is not yet measured.
-- **Commercial use:** for commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
+- **Commercial use:** for commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).
 
 ### Python
 
@@ -110,7 +110,7 @@ if Hugging Face cannot be reached. Set `SANOTTS_VOICE_SOURCE=hf` or `=github`
 to pin one host. Pure numpy inference, no torch, no onnxruntime.
 
 For commercial use or licensing inquiries, please contact Ampixa Labs
-(`yash@ampixa.com` / https://ampixa.com).
+(`ashish@ampixa.com` / https://ampixa.com).
 
 ### Arduino / PlatformIO
 

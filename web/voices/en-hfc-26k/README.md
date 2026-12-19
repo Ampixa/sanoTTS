@@ -18,7 +18,7 @@ The page and the npm package check the weight file's size and sha256 against `me
 
 ## Commercial use
 
-For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
+For commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).
 
 ## Use
 

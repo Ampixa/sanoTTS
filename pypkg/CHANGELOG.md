@@ -18,7 +18,7 @@
   first (a few milliseconds), then the synthesizer runs chunk by chunk.
 - `nano_dsp.render_controls()` and `nano_dsp.ControlStream`: the harmonic-plus-noise synthesizer fed with controls
   directly. `nano_dsp.render()` is now `render_controls()` of the decoder's controls, sample for sample the same.
-- For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
+- For commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).
 
 ## 0.7.0 (2026-12-13)
 
@@ -61,4 +61,4 @@
   normalization, and English `"live"`/`"lived"` pronunciation fixes.
 - Core `sanotts` remains pure-numpy and MIT; `piper` (`piper-tts>=1.8,<2`), `espeak` (`phonemizer-fork` +
   `espeakng-loader`), and `all` are optional extras.
-- For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
+- For commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).

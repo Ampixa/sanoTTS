@@ -56,7 +56,7 @@ and the classic piperlite voices (`amy`, `kristin`, `hfc`, `vi`, `id`, `zh`, `ar
 `de`, `es`, `fr`, `it`, `pt`, `ro`, `ru`, `tr`, and `heart-2p27m`).
 
 For commercial use or licensing inquiries, please contact Ampixa Labs
-(`yash@ampixa.com` / https://ampixa.com).
+(`ashish@ampixa.com` / https://ampixa.com).
 
 The voice chosen during setup is the default. Any voice can be selected per
 call, and Assist shows the ones matching the pipeline language.

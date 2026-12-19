@@ -83,7 +83,7 @@ A second, much smaller English voice with its own runtime:
   `tiny_phrases.h` (it cross-checks "Hello world." against the golden
   fixture's ids).
 - **Commercial use:** for commercial use or licensing inquiries, please
-  contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
+  contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).
 
 ```cpp
 #include <SanoTTSTiny.h>

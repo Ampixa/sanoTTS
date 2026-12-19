@@ -23,7 +23,7 @@
  * extras/gen_tiny_phrases.py). This voice does no text-to-phoneme on the
  * chip; to say something else, regenerate that header.
  *
- * For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
+ * For commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).
  */
 #include <SanoTTSTiny.h>
 #include <voices/en_hfc_26k.h>

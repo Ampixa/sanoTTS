@@ -6,7 +6,7 @@
  * Sample rate 24000 Hz. Phoneme ids: Piper ids without pads, from piper-phoneme-config.json
  * (espeak voice 'en-us').
  *
- * For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).
+ * For commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).
  *
  * Include this header in exactly ONE translation unit (the array is static).
  * It is const, so it stays in flash on ESP32, RP2040, nRF52, STM32 and SAMD

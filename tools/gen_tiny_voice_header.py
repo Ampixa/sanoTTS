@@ -61,7 +61,7 @@ def main() -> int:
         f"{meta.get('frontend', {}).get('phoneme_config', 'the voice package')}",
         f" * (espeak voice {meta.get('frontend', {}).get('espeak_voice', '?')!r}).",
         " *",
-        " * For commercial use or licensing inquiries, please contact Ampixa Labs (yash@ampixa.com / https://ampixa.com).",
+        " * For commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).",
         " *",
         " * Include this header in exactly ONE translation unit (the array is static).",
         " * It is const, so it stays in flash on ESP32, RP2040, nRF52, STM32 and SAMD",
