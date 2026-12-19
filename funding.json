@@ -5,7 +5,7 @@
     "type": "organisation",
     "role": "owner",
     "name": "Ampixa Labs",
-    "email": "yash@ampixa.com",
+    "email": "ashish@ampixa.com",
     "description": "Ampixa Labs is a Nepal-based AI company with a team of approximately six people working on speech and language technology. We maintain open-source tools for local speech synthesis, recognition and evaluation. This application seeks support specifically for sustaining sanoTTS and its public contributor ecosystem.",
     "webpageUrl": {
       "url": "https://ampixa.com"
@@ -43,7 +43,7 @@
       {
         "guid": "ampixa-bank",
         "type": "bank",
-        "description": "Contact yash@ampixa.com to arrange grant disbursement. Bank instructions and compliance documents will be shared privately. International grant-receipt eligibility is being confirmed."
+        "description": "Contact ashish@ampixa.com to arrange grant disbursement. Bank instructions and compliance documents will be shared privately. International grant-receipt eligibility is being confirmed."
       }
     ],
     "plans": [
