@@ -7,7 +7,8 @@ in the browser via WASM and JavaScript.
 
 ![sanoTTS — tiny neural voices across sixteen languages, browser + $3 chip](docs/assets/saanotts-hero-v2.png)
 
-- smallest neural TTS family known — **104k to 2.3M parameters**
+- smallest neural TTS family known — **8,979 parameters (`2.8 KB` in 1 QR) up to 2.3M parameters**
+- **new (2026-12-20) — neural TTS voice in a single QR code (`2,795 bytes`):** all **8,979 weights + 80 synth phases** packed into one scannable Version 40-L QR ([`qr/`](qr/), live scanner & runner at [ampixa.com/Q](https://ampixa.com/Q), **11.04% WER / 2.46 UTMOS** on 200 unseen English sentences)
 - runs **real-time on a $3 microcontroller** — measured **RTF 0.383 on an
   ESP32-S3**, 2.6x faster than real time, with the Xtensa LX7 SIMD kernels the
   Arduino library assembles by default ([BOARDS.md](BOARDS.md), 2026-09-04).
@@ -74,6 +75,29 @@ What it does not do yet:
 - **No board has run it yet.** It compiles for ESP32, ESP32-S3, ESP32-C3, RP2040, RP2350 and Teensy 4.1, adding
   80-122 KB of flash and about 25-40 KB of arena RAM. Its speed on any chip is not yet measured.
 - **Commercial use:** for commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).
+
+### Neural TTS in a single QR code (`8,979` parameters · `2,795 bytes`)
+
+Every single neural weight (**8,979 parameters**) plus the **80 DSP synthesizer phase constants** of our smallest English voice fits inside **one scannable Version 40-L QR code (`2,795 bytes`, `2.49 bits/param`)**. It runs on the exact same `SNT1` tiny runtime and harmonic-plus-noise synthesizer as `en-hfc-26k`.
+
+[![sanoTTS — 8,979-parameter neural TTS voice inside one QR code](qr/sanotts_9k_qr_poster.png)](https://ampixa.com/Q)
+
+| Model | Params | Stored size | WER (200 EN, Qwen3-ASR 1.7B) | UTMOS22 (mean) |
+| --- | ---: | ---: | ---: | ---: |
+| `en-hfc-nano` (`0.7.0`) | 110,143 | 203 KB (`q8/f16`) | 3.89% | 4.19 |
+| `en-hfc-26k` (`0.7.1`) | 26,435 | 53.3 KB (`f16`) | 4.23% | 3.69 |
+| `9.0k` baseline (16-bit) | 8,979 | 18.3 KB (`f16`) | 6.09% | 2.92 |
+| **`9.0k` in 1 QR** | **8,979** | **2,795 B (`V40-L QR`)** | **11.04%** | **2.46** *(2.17–2.79 p10–p90)* |
+
+**Verify & run it yourself (0 bytes fetched for weights):**
+
+- **Scan with your phone:** point your camera at [`qr/sanotts_9k_qr.png`](qr/sanotts_9k_qr.png) (or the poster above) → opens [`ampixa.com/Q#<weights>`](https://ampixa.com/Q) and decodes all 8,979 weights locally in RAM from the URL `#fragment`.
+- **Run completely offline in Python:**
+  ```bash
+  python3 qr/qr_to_tts.py --inspect qr/sanotts_9k_qr.png
+  python3 qr/qr_to_tts.py qr/sanotts_9k_qr.png "Every weight of this voice fits inside a single QR code." -o out.wav
+  ```
+- **Honest boundary:** the `2,795-byte` QR holds **100% of the learned neural weights + 80 synth phases** (phoneme encoder, duration predictor, and frame-level pitch/voicing/spectral-envelope predictor). The parameter-free DSP inference code lives in `sanoTTS` (`tiny_voice.js` / `nano_tiny.py` / `snt_tiny.c`), and arbitrary English text-to-phoneme conversion uses `espeak-ng` outside the QR (or pass phoneme IDs directly with `--ids` for zero-network synthesis). See [`qr/README.md`](qr/README.md) for SHA-256 verification digests and byte layout.
 
 ### Python
 
