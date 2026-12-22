@@ -38,7 +38,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { fqbn: "esp32:esp32:esp32s3", examples: "TinyVoice BoardBenchmark SpeakGolden" }
+          - { fqbn: "esp32:esp32:esp32s3", examples: "TinyVoice" }
+          - { fqbn: "esp32:esp32:esp32s3", examples: "BoardBenchmark" }
+          - { fqbn: "esp32:esp32:esp32s3", examples: "SpeakGolden" }
           - { fqbn: "esp32:esp32:esp32", examples: "TinyVoice BoardBenchmark" }
           - { fqbn: "esp32:esp32:esp32c3", examples: "TinyVoice" }
           - { fqbn: "rp2040:rp2040:rpipico", examples: "TinyVoice" }

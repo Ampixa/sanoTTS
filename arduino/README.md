@@ -20,9 +20,10 @@ repeat a number this library itself hasn't verified.
 1. Download the
    [0.2.1 zip](https://github.com/Ampixa/sanoTTS-arduino/archive/refs/tags/0.2.1.zip).
 2. Sketch → Include Library → Add .ZIP Library... → select the zip.
-3. `File → Examples → SanoTTS → SpeakGolden` to try the bundled example
-   (after flashing the model blobs — see below, it will not run without
-   them).
+3. `File → Examples → SanoTTS → TinyVoice`: the voice is compiled into the
+   sketch, so there is nothing else to flash. `SpeakGolden` runs the larger
+   567k voice; it needs a board with PSRAM and the model blobs flashed
+   separately (see below).
 
 ### PlatformIO
 
@@ -300,9 +301,12 @@ or add `-D_DEFAULT_SOURCE`.
 **Board toolchain compiles.** `examples/TinyVoice` (which builds every
 `src/` file of the library) compiles with `arduino-cli` for the six boards
 in the tiny-voice table above, with `--warnings all` and no warnings from
-the library. `examples/SpeakGolden` has still not been built under
-`arduino-cli` or PlatformIO for a real target, and nothing in this library
-has run on a board, so treat on-hardware behaviour as unproven and report
+the library. CI
+(`.github/workflows/arduino.yml` in the sanoTTS repo) compiles `TinyVoice` for
+all of them except Teensy, `BoardBenchmark` for ESP32 and ESP32-S3, and
+`SpeakGolden` for ESP32-S3. `BoardBenchmark` has been measured on real boards
+(`BOARDS.md` in the sanoTTS repo). `TinyVoice` and `SpeakGolden` have not run
+on a board, so treat their on-hardware behaviour as unproven and report
 anything that breaks. To run that check yourself:
 
 ```bash
