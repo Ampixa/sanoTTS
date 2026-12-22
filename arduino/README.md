@@ -17,36 +17,25 @@ repeat a number this library itself hasn't verified.
 
 ### Arduino IDE (zip)
 
-1. Zip the `arduino/` directory's contents (`library.properties` must be
-   at the zip root, not nested one level down — `cd arduino && zip -r
-   ../SanoTTS.zip .`).
-2. Sketch → Include Library → Add .ZIP Library... → select `SanoTTS.zip`.
-3. `File → Examples → SanoTTS → SpeakGolden` to try the bundled example
-   (after flashing the model blobs — see below, it will not run without
-   them).
+1. Download the
+   [0.2.1 zip](https://github.com/Ampixa/sanoTTS-arduino/archive/refs/tags/0.2.1.zip).
+2. Sketch → Include Library → Add .ZIP Library... → select the zip.
+3. `File → Examples → SanoTTS → TinyVoice`: the voice is compiled into the
+   sketch, so there is nothing else to flash. `SpeakGolden` runs the larger
+   567k voice; it needs a board with PSRAM and the model blobs flashed
+   separately (see below).
 
 ### PlatformIO
 
-This library lives in the `arduino/` subdirectory of the sanoTTS repo, not
-at repo root, so the reliable install is to vendor that directory into your
-project:
-
-```bash
-git clone https://github.com/Ampixa/sanoTTS
-cp -r sanoTTS/arduino <your-project>/lib/SanoTTS
-```
-
-A plain git `lib_deps` URL pulls the whole repo and then depends on your
-PlatformIO version finding `arduino/library.json` inside it, which is not
-guaranteed:
-
 ```ini
-; platformio.ini -- try this, but fall back to vendoring if it doesn't resolve
-lib_deps = https://github.com/Ampixa/sanoTTS.git#master
+; platformio.ini
+lib_deps = https://github.com/Ampixa/sanoTTS-arduino.git#0.2.1
 ```
 
-The layout itself (`library.json` at the directory's own root) is correct
-PlatformIO library format either way.
+[Ampixa/sanoTTS-arduino](https://github.com/Ampixa/sanoTTS-arduino) is a
+generated mirror of the sanoTTS repo's `arduino/` directory, with the library
+at the repository root. Development, issues and pull requests stay in
+[Ampixa/sanoTTS](https://github.com/Ampixa/sanoTTS).
 
 ## The tiny voice: en-hfc-26k (new in 0.2.0)
 
@@ -312,9 +301,12 @@ or add `-D_DEFAULT_SOURCE`.
 **Board toolchain compiles.** `examples/TinyVoice` (which builds every
 `src/` file of the library) compiles with `arduino-cli` for the six boards
 in the tiny-voice table above, with `--warnings all` and no warnings from
-the library. `examples/SpeakGolden` has still not been built under
-`arduino-cli` or PlatformIO for a real target, and nothing in this library
-has run on a board, so treat on-hardware behaviour as unproven and report
+the library. CI
+(`.github/workflows/arduino.yml` in the sanoTTS repo) compiles `TinyVoice` for
+all of them except Teensy, `BoardBenchmark` for ESP32 and ESP32-S3, and
+`SpeakGolden` for ESP32-S3. `BoardBenchmark` has been measured on real boards
+(`BOARDS.md` in the sanoTTS repo). `TinyVoice` and `SpeakGolden` have not run
+on a board, so treat their on-hardware behaviour as unproven and report
 anything that breaks. To run that check yourself:
 
 ```bash
@@ -329,8 +321,8 @@ missing — see "Model blobs" above.)
 
 | Channel | Status today | How to get the library |
 | --- | --- | --- |
-| Arduino IDE (.zip) | works now | zip the `arduino/` directory, Sketch → Include Library → Add .ZIP Library (see "Install" above) |
-| PlatformIO | works now | vendor `arduino/` into your project's `lib/`, or try `lib_deps = https://github.com/Ampixa/sanoTTS.git#master` (see "Install" above) |
+| Arduino IDE (.zip) | works now | download the [mirror](https://github.com/Ampixa/sanoTTS-arduino) as a zip, Sketch → Include Library → Add .ZIP Library (see "Install" above) |
+| PlatformIO | git URL | `lib_deps = https://github.com/Ampixa/sanoTTS-arduino.git#0.2.1` (see "Install" above) |
 | Arduino Library Manager | not yet submitted | none — no registry listing exists yet |
 | PlatformIO Registry (`pio pkg install`) | not yet published | none — no registry listing exists yet |
 | ESP-IDF Component Registry | not yet published | none — `idf_component.yml` manifest is prepared (`arduino/idf_component.yml`) but nothing has been uploaded |
@@ -339,11 +331,13 @@ missing — see "Model blobs" above.)
 
 Nothing has been submitted to any of the three registries below yet.
 
-- **Arduino Library Manager** — tag a GitHub release, then submit a one-time
-  pull request adding the repo URL (`https://github.com/Ampixa/sanoTTS`) to
+- **Arduino Library Manager** — submit a one-time pull request adding
+  `https://github.com/Ampixa/sanoTTS-arduino` to
   [arduino/library-registry](https://github.com/arduino/library-registry).
-  Arduino's indexer re-scans on every later tag, so only the first
-  submission needs a PR. Run `arduino-lint` against `arduino/` first.
+  Its indexer picks up every later tag. To release: bump the version in
+  `library.properties`, `library.json` and `idf_component.yml`, then push the
+  tag `arduino-lib-X.Y.Z` here; `.github/workflows/arduino.yml` lints, compiles,
+  updates the mirror and tags it `X.Y.Z`.
 - **PlatformIO Registry** — `pio pkg publish` from inside `arduino/`
   (needs a PlatformIO account; `library.json` is already in the required
   format).

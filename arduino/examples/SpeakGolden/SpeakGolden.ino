@@ -22,11 +22,12 @@
  *          confirm synthesis produced real, non-degenerate audio without
  *          needing a speaker attached.
  *
- * Memory: the 320 KB synthesis arena below is sized for the shipped
- * 567,008-param voice (SanoTTS::recommendedArenaBytes()). See
- * arduino/README.md for which boards actually have that much free RAM
- * (plain ESP32 and ESP32-S3: yes; RP2040: marginal -- read that section
- * before trying this sketch there).
+ * Memory: this example needs a board WITH PSRAM (2 MB or more), enabled in
+ * Tools -> PSRAM. The two blobs (680 KB), the 320 KB arena and the PCM buffer
+ * add up to more than the internal RAM of any ESP32. With the arena in PSRAM
+ * the ESP32-S3 SIMD kernels stay off, so expect it to be slower than real
+ * time. For a board without PSRAM, use examples/TinyVoice or
+ * examples/BoardBenchmark.
  */
 #include <SanoTTS.h>
 
@@ -39,6 +40,7 @@
  * include and the i2s calls below with driver/i2s.h, or just let the sketch
  * fall through to the RMS printout by not wiring a DAC. */
 #include <ESP_I2S.h>
+#include <esp_heap_caps.h>
 
 /* ---- I2S wiring -- edit to match your DAC breakout ----
  * The defaults differ per target because the classic ESP32's pin numbers do
@@ -58,21 +60,24 @@ static I2SClass i2s;
 #endif
 
 /* PCM output buffer: ~4 s at 22.05 kHz mono, comfortably longer than the
- * ~1.5 s golden utterance. Static (.bss), not on the stack. */
+ * ~1.5 s golden utterance. */
 #define PCM_CAP (4 * 22050)
-static float g_pcm[PCM_CAP];
 
-/* Synthesis working arena -- caller-owned, never malloc'd internally by
- * the runtime. On a PSRAM-equipped board you can point this at a PSRAM
- * buffer instead (e.g. heap_caps_malloc(n, MALLOC_CAP_SPIRAM)); on plain
- * internal SRAM this static buffer is fine for the shipped voice. */
-static uint8_t g_arena[SanoTTS::recommendedArenaBytes()] __attribute__((aligned(16)));
+/* Every large buffer comes from here: PSRAM on ESP32, the heap elsewhere.
+ * 16-byte aligned on ESP32, as the arena requires. Never freed: they are
+ * used for the sketch's whole one-shot lifetime. */
+static void *big_alloc(size_t n) {
+#if defined(ARDUINO_ARCH_ESP32)
+    return heap_caps_aligned_alloc(16, n, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+#else
+    return malloc(n);
+#endif
+}
 
 static SanoTTS tts;
 
-/* Reads an entire LittleFS file into a freshly malloc'd buffer (freed:
- * never -- it must outlive every synthesize() call, so this sketch just
- * leaks it for its one-shot lifetime). Returns nullptr on any failure;
+/* Reads an entire LittleFS file into a big_alloc() buffer, which must
+ * outlive every synthesize() call. Returns nullptr on any failure;
  * a missing file is the most common first-run mistake -- see
  * extras/README.md to build+flash the filesystem image. */
 static uint8_t *load_blob(const char *path, size_t *out_size) {
@@ -83,14 +88,18 @@ static uint8_t *load_blob(const char *path, size_t *out_size) {
         return nullptr;
     }
     size_t sz = f.size();
-    uint8_t *buf = (uint8_t *)malloc(sz);
+    uint8_t *buf = (uint8_t *)big_alloc(sz);
     if (!buf) {
         Serial.println("out of memory loading blob");
         f.close();
         return nullptr;
     }
-    f.read(buf, sz);
+    size_t got = f.read(buf, sz);
     f.close();
+    if (got != sz) {
+        Serial.printf("short read on %s: %u of %u bytes\n", path, (unsigned)got, (unsigned)sz);
+        return nullptr;
+    }
     if (out_size) *out_size = sz;
     return buf;
 #else
@@ -108,6 +117,11 @@ void setup() {
     Serial.println("SanoTTS SpeakGolden example");
 
 #if defined(ARDUINO_ARCH_ESP32)
+    if (!psramFound()) {
+        Serial.println("no PSRAM: this example needs it. Enable it in Tools -> PSRAM, "
+                       "or run examples/TinyVoice on boards without PSRAM");
+        return;
+    }
     if (!LittleFS.begin(false)) {
         Serial.println("LittleFS mount failed -- flash the filesystem image first "
                        "(see extras/README.md), then reset the board");
@@ -119,10 +133,18 @@ void setup() {
     uint8_t *front_blob = load_blob("/front_q8.bin", &front_sz);
     uint8_t *model_blob = load_blob("/model_q8.bin", &model_sz);
     if (!front_blob || !model_blob) return;
-    Serial.printf("loaded front_q8.bin (%u B) + model_q8.bin (%u B), arena %u B\n",
-                 (unsigned)front_sz, (unsigned)model_sz, (unsigned)sizeof(g_arena));
 
-    if (!tts.begin(model_blob, front_blob, g_arena, sizeof g_arena)) {
+    const size_t arena_sz = SanoTTS::recommendedArenaBytes();
+    uint8_t *arena = (uint8_t *)big_alloc(arena_sz);
+    float *pcm = (float *)big_alloc(PCM_CAP * sizeof(float));
+    if (!arena || !pcm) {
+        Serial.println("out of memory allocating the arena and PCM buffer");
+        return;
+    }
+    Serial.printf("loaded front_q8.bin (%u B) + model_q8.bin (%u B), arena %u B\n",
+                 (unsigned)front_sz, (unsigned)model_sz, (unsigned)arena_sz);
+
+    if (!tts.begin(model_blob, front_blob, arena, arena_sz)) {
         Serial.println("SanoTTS::begin() failed (out of memory allocating internally? "
                        "shouldn't happen -- an arena was supplied)");
         return;
@@ -139,7 +161,7 @@ void setup() {
 
     Serial.printf("synthesizing %d phoneme ids...\n", SANOTTS_GOLDEN_IDS_N);
     snt_stats st;
-    int n = tts.synthesize(SANOTTS_GOLDEN_IDS, SANOTTS_GOLDEN_IDS_N, g_pcm, PCM_CAP, &st);
+    int n = tts.synthesize(SANOTTS_GOLDEN_IDS, SANOTTS_GOLDEN_IDS_N, pcm, PCM_CAP, &st);
     if (n <= 0) {
         Serial.printf("synthesize() failed (rc=%d)\n", n);
         return;
@@ -153,18 +175,26 @@ void setup() {
         Serial.println("I2S init failed -- check wiring/pins above");
         return;
     }
-    static int16_t pcm16[PCM_CAP];
-    for (int i = 0; i < n; i++) {
-        float v = g_pcm[i];
-        if (v > 1.0f) v = 1.0f;
-        else if (v < -1.0f) v = -1.0f;
-        pcm16[i] = (int16_t)(v * 32767.0f);
+    static int16_t chunk[256];
+    for (int done = 0; done < n;) {
+        int k = n - done < 256 ? n - done : 256;
+        for (int i = 0; i < k; i++) {
+            float v = pcm[done + i];
+            if (v > 1.0f) v = 1.0f;
+            else if (v < -1.0f) v = -1.0f;
+            chunk[i] = (int16_t)(v * 32767.0f);
+        }
+        size_t bytes = (size_t)k * sizeof(int16_t);
+        if (i2s.write((const uint8_t *)chunk, bytes) != bytes) {
+            Serial.println("I2S write short -- stopping");
+            return;
+        }
+        done += k;
     }
-    i2s.write((const uint8_t *)pcm16, (size_t)n * sizeof(int16_t));
     Serial.println("played over I2S");
 #else
     double sumsq = 0.0;
-    for (int i = 0; i < n; i++) sumsq += (double)g_pcm[i] * (double)g_pcm[i];
+    for (int i = 0; i < n; i++) sumsq += (double)pcm[i] * (double)pcm[i];
     double rms = sqrt(sumsq / (n > 0 ? n : 1));
     Serial.print("no I2S output wired for this board in this example -- PCM RMS = ");
     Serial.println(rms, 4);
