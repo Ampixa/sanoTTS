@@ -1,0 +1,88 @@
+name: Arduino library
+
+# Lints and compiles arduino/, then copies it to the generated mirror
+# Ampixa/sanoTTS-arduino (Arduino Library Manager needs library.properties at a
+# repository root).
+#   push to master        -> mirror main is updated
+#   tag arduino-lib-X.Y.Z -> the mirror is also tagged X.Y.Z
+# The push uses a deploy key that can write to the mirror only.
+
+on:
+  pull_request:
+    paths: &paths
+      - "arduino/**"
+      - "tools/sync_arduino_mirror.sh"
+      - ".github/workflows/arduino.yml"
+  push:
+    branches: [master]
+    tags: ["arduino-lib-*"]
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/arduino-lint-action@v2
+        with:
+          path: arduino
+          compliance: strict
+          library-manager: submit
+
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { fqbn: "esp32:esp32:esp32s3", examples: "TinyVoice BoardBenchmark SpeakGolden" }
+          - { fqbn: "esp32:esp32:esp32", examples: "TinyVoice BoardBenchmark" }
+          - { fqbn: "esp32:esp32:esp32c3", examples: "TinyVoice" }
+          - { fqbn: "rp2040:rp2040:rpipico", examples: "TinyVoice" }
+          - { fqbn: "rp2040:rp2040:rpipico2", examples: "TinyVoice" }
+    env:
+      ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+      FQBN: ${{ matrix.fqbn }}
+      EXAMPLES: ${{ matrix.examples }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - run: |
+          arduino-cli core update-index
+          arduino-cli core install "${FQBN%:*}"
+      - run: |
+          for ex in $EXAMPLES; do
+            echo "::group::$ex on $FQBN"
+            arduino-cli compile --fqbn "$FQBN" --library arduino "arduino/examples/$ex"
+            echo "::endgroup::"
+          done
+
+  mirror:
+    needs: [lint, compile]
+    if: github.event_name == 'push' && github.repository == 'Ampixa/sanoTTS'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: arduino-mirror
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sanoTTS
+      - uses: actions/checkout@v4
+        with:
+          repository: Ampixa/sanoTTS-arduino
+          ref: main
+          fetch-depth: 0
+          ssh-key: ${{ secrets.ARDUINO_MIRROR_DEPLOY_KEY }}
+          path: mirror
+      - name: Sync, tag and push
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          version=""
+          if [ "$GITHUB_REF_TYPE" = tag ]; then version="${GITHUB_REF_NAME#arduino-lib-}"; fi
+          sanoTTS/tools/sync_arduino_mirror.sh HEAD mirror ${version:+"$version"}
+          git -C mirror push --follow-tags origin HEAD:main
