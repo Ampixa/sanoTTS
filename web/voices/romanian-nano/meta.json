@@ -1,0 +1,24 @@
+{
+  "key": "romanian-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 99216,
+  "front_sha256": "7fa6fb846859f1a7aa32cfaf5e8a04ef7351930f60f1ae869f867fa7939736a6",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 166,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "ro"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "b33fe62164a3564c2060e48682f151065ed3bccfde83b61e1416bd8cddce0832",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "30f43154af48ae41bed4fa29d0179cf8613cdea5c13ed988fc8c61eb9a135a01"
+}

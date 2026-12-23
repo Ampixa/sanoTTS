@@ -325,9 +325,86 @@
       "archive": "en-hfc-26k-20261213",
       "size_bytes": 62037,
       "requires_extra": "piper"
+    },
+    "pt-nano": {
+      "package": "pt-cadu-nano",
+      "language": "pt_BR",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v4",
+      "parameters": 110143,
+      "archive": "pt-cadu-nano-20261223",
+      "size_bytes": 217983,
+      "requires_extra": "piper"
+    },
+    "cs-nano": {
+      "package": "cs-jirka-nano",
+      "language": "cs_CZ",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v4",
+      "parameters": 110143,
+      "archive": "cs-jirka-nano-20261223",
+      "size_bytes": 217850,
+      "requires_extra": "piper"
+    },
+    "ro-nano": {
+      "package": "ro-mihai-nano",
+      "language": "ro_RO",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v4",
+      "parameters": 110143,
+      "archive": "ro-mihai-nano-20261223",
+      "size_bytes": 217867,
+      "requires_extra": "piper"
+    },
+    "tr-nano": {
+      "package": "tr-dfki-nano",
+      "language": "tr_TR",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v4",
+      "parameters": 110143,
+      "archive": "tr-dfki-nano-20261223",
+      "size_bytes": 217965,
+      "requires_extra": "piper"
+    },
+    "pl-nano": {
+      "package": "pl-gosia-nano",
+      "language": "pl_PL",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v4",
+      "parameters": 110143,
+      "archive": "pl-gosia-nano-20261223",
+      "size_bytes": 217829,
+      "requires_extra": "piper"
+    },
+    "ar-nano": {
+      "package": "ar-kareem-nano",
+      "language": "ar_JO",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v4",
+      "parameters": 109744,
+      "archive": "ar-kareem-nano-20261223",
+      "size_bytes": 215209,
+      "requires_extra": "piper"
+    },
+    "zh-nano": {
+      "package": "zh-xiaoya-nano",
+      "language": "zh_CN",
+      "sample_rate": 24000,
+      "runtime": "nano",
+      "release": "voices-v4",
+      "parameters": 104842,
+      "archive": "zh-xiaoya-nano-20261223",
+      "size_bytes": 193478
     }
   },
   "_comment_nano": "Voices with \"runtime\": \"nano\" run through sanotts.nano / sanotts.nano_dsp (24 kHz, streaming).",
   "_comment_v3": "voices-v3 (sanotts 0.7.0): heart is the 888k voice with the harmonic-plus-noise decoder (package heart-dsp/); the 2.27M voice stays as heart-2p27m (package heart/). The twelve *-nano voices use frontend type \"piper-espeak\" and require the optional extra: pip install \"sanotts[piper]\".",
-  "_comment_tiny": "Voices with \"runtime\": \"tiny\" (en-hfc-26k, 26,435 weights, 53 KB) run through sanotts.nano_tiny and the same harmonic-plus-noise synthesizer as the nano voices. parameters counts the weights; the synthesizer adds 80 phase constants (meta.json stored_numbers). They need the piper extra."
+  "_comment_tiny": "Voices with \"runtime\": \"tiny\" (en-hfc-26k, 26,435 weights, 53 KB) run through sanotts.nano_tiny and the same harmonic-plus-noise synthesizer as the nano voices. parameters counts the weights; the synthesizer adds 80 phase constants (meta.json stored_numbers). They need the piper extra.",
+  "_comment_v4": "voices-v4 (sanotts 0.8.0): adds the remaining seven flagship ~110k nano voices — pt-nano, cs-nano, ro-nano, tr-nano, pl-nano, ar-nano (requires piper extra), and zh-nano (104,842 params, works out of the box via bundled sanotts.zh_g2p or piper g2pW) — bringing flagship nano coverage to 19 voices across 17 languages."
 }

@@ -16,19 +16,21 @@ in the browser via WASM and JavaScript.
 - runs right in your browser — **WebAssembly & JavaScript**, no server
 - **~215 KB to 8.7 MB** per voice depending on architecture and precision — ~215 KB
   for the ~110k nano voices, 3.44 MB for `heart` (888k), ~3 MB fp16, 5.5-8.7 MB fp32
-- **new (2026-12-13, `sanotts 0.7.0` & `sanotts-web 0.4.0`):**
-  - **twelve ~110k-parameter nano voices** (~215 KB each, 24 kHz, streaming,
-    harmonic-plus-noise decoder) across **10 languages**: English (`amy-nano`,
+- **new (2026-12-23, `sanotts 0.8.0` & `sanotts-web 0.5.0`):**
+  - **nineteen ~105k–110k-parameter nano voices** (~193–218 KB each, 24 kHz, streaming,
+    harmonic-plus-noise decoder) across **all 17 flagship languages**: English (`amy-nano`,
     `hfc-nano`, `kristin-nano`), German (`de-nano`), French (`fr-nano`),
-    Spanish (`es-nano`), Italian (`it-nano`), Vietnamese (`vi-nano`),
-    Russian (`ru-nano`), Hindi (`hi-nano`), Indonesian (`id-nano`), and
+    Spanish (`es-nano`), Italian (`it-nano`), Portuguese (`pt-nano`), Czech (`cs-nano`),
+    Romanian (`ro-nano`), Turkish (`tr-nano`, CC-BY-NC-SA-4.0), Polish (`pl-nano`),
+    Russian (`ru-nano`), Arabic (`ar-nano`), Chinese (`zh-nano`, 105k, non-commercial BZNSYP),
+    Vietnamese (`vi-nano`), Hindi (`hi-nano`), Indonesian (`id-nano`), and
     Nepali (`ne-nano`)
   - **heart** upgraded to **888k parameters** (3.44 MB, streaming
     harmonic-plus-noise decoder, UTMOS 4.05, WER 2.83%); the previous 2.27M
     voice stays available as `heart-2p27m`
   - **heart-nano** at **104k parameters** (int8 front end + float16
     harmonic-plus-noise decoder, streaming)
-- **16 languages** in the browser demo and **44 voice entries** in `pip install sanotts`
+- **17 languages** (all with ~110k nano voices!) in the browser demo & Playground, and **51 voice entries** in `pip install sanotts`
 - open source, **GPL-3.0** (MIT core Python runtime); **for commercial use or
   licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com)**
 
@@ -105,7 +107,7 @@ CLI + library; voices download on first use:
 
 ```bash
 pip install sanotts                  # pure numpy, MIT (heart, heart-nano, amy, kristin, hfc, vi, id, zh)
-pip install "sanotts[piper]"         # adds the 12 ~110k nano voices (de-nano, fr-nano, ne-nano, amy-nano, ...)
+pip install "sanotts[piper]"         # adds the espeak-based ~110k nano voices across 16 languages (zh-nano works without extras)
 pip install "sanotts[espeak]"        # adds espeak-ng for the classic European/Arabic piperlite voices
 
 sanotts say "Hello from an 888k voice." --voice heart -o hello.wav

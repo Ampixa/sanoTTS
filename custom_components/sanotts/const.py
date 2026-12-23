@@ -38,8 +38,10 @@ class VoiceInfo:
 # added to the package but not here is a test failure rather than a surprise.
 VOICES: Final[tuple[VoiceInfo, ...]] = (
     VoiceInfo("ar", "Arabic (1.57M)", "ar-JO"),
+    VoiceInfo("ar-nano", "Arabic nano (110k)", "ar-JO"),
     VoiceInfo("cs", "Czech (1.57M)", "cs-CZ"),
     VoiceInfo("cs-tiny", "Czech small (510k)", "cs-CZ"),
+    VoiceInfo("cs-nano", "Czech nano (110k)", "cs-CZ"),
     VoiceInfo("de", "German (1.57M)", "de-DE"),
     VoiceInfo("de-tiny", "German small (510k)", "de-DE"),
     VoiceInfo("de-nano", "German nano (110k)", "de-DE"),
@@ -69,18 +71,23 @@ VOICES: Final[tuple[VoiceInfo, ...]] = (
     VoiceInfo("it-tiny", "Italian small (510k)", "it-IT"),
     VoiceInfo("it-nano", "Italian nano (110k)", "it-IT"),
     VoiceInfo("ne-nano", "Nepali nano (110k)", "ne-NP"),
+    VoiceInfo("pl-nano", "Polish nano (110k)", "pl-PL"),
     VoiceInfo("pt", "Portuguese (1.57M)", "pt-BR"),
     VoiceInfo("pt-tiny", "Portuguese small (510k)", "pt-BR"),
+    VoiceInfo("pt-nano", "Portuguese nano (110k)", "pt-BR"),
     VoiceInfo("ro", "Romanian (1.57M)", "ro-RO"),
     VoiceInfo("ro-tiny", "Romanian small (510k)", "ro-RO"),
+    VoiceInfo("ro-nano", "Romanian nano (110k)", "ro-RO"),
     VoiceInfo("ru", "Russian (1.57M)", "ru-RU"),
     VoiceInfo("ru-tiny", "Russian small (510k)", "ru-RU"),
     VoiceInfo("ru-nano", "Russian nano (109k)", "ru-RU"),
     VoiceInfo("tr", "Turkish (1.56M)", "tr-TR"),
     VoiceInfo("tr-tiny", "Turkish small (510k)", "tr-TR"),
+    VoiceInfo("tr-nano", "Turkish nano (110k)", "tr-TR"),
     VoiceInfo("vi", "Vietnamese (1.57M)", "vi-VN"),
     VoiceInfo("vi-nano", "Vietnamese nano (110k)", "vi-VN"),
     VoiceInfo("zh", "Chinese (1.55M)", "zh-CN"),
+    VoiceInfo("zh-nano", "Chinese nano (105k)", "zh-CN"),
 )
 
 VOICES_BY_ALIAS: Final[dict[str, VoiceInfo]] = {v.alias: v for v in VOICES}

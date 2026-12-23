@@ -29,8 +29,12 @@ globalThis.fetch = async (url) => {
 };
 
 const { default: SaanoG2PPiper18 } = await import(pathToFileURL(join(ROOT, 'web', 'snt_g2p_piper18.js')));
+const { loadTashkeel } = await import(pathToFileURL(join(ROOT, 'web', 'tashkeel', 'tashkeel.mjs')));
+const { loadZhG2P } = await import(pathToFileURL(join(ROOT, 'web', 'g2p-lazy', 'zh', 'zh_g2p.mjs')));
 const piperG2P = await SaanoG2PPiper18({ locateFile: (n) => join(RUNTIME_DIR, n), print: () => {}, printErr: () => {} });
-const tts = new SanoTTS({ G2P: null, Voice: null, assetBase: BASE, piperG2P });
+const tashkeel = await loadTashkeel(BASE + 'tashkeel/', (u, o) => fetch(u, o));
+const zhG2P = await loadZhG2P(BASE + 'g2p-lazy/zh/', (u, o) => fetch(u, o));
+const tts = new SanoTTS({ G2P: null, Voice: null, assetBase: BASE, piperG2P, tashkeel, zhG2P });
 
 const VOICES = [
   ['german-nano', 'nano_front_golden', 'Hallo! Ich bin eine winzige Stimme in deinem Browser.'],
@@ -45,6 +49,13 @@ const VOICES = [
   ['amy-nano', null, 'Hello! I am a tiny voice living in your browser.'],
   ['hfc-nano', null, 'Hello! I am a tiny voice living in your browser.'],
   ['kristin-nano', null, 'Hello! I am a tiny voice living in your browser.'],
+  ['portuguese-nano', null, 'Olá! Sou uma vozinha que mora no seu navegador.'],
+  ['czech-nano', null, 'Ahoj! Jsem malý hlas ve tvém prohlížeči.'],
+  ['romanian-nano', null, 'Salut! Sunt o voce mică ce trăiește în browserul tău.'],
+  ['turkish-nano', null, 'Merhaba! Tarayıcınızda yaşayan küçük bir sesim.'],
+  ['polish-nano', null, 'Cześć! Jestem małym głosem żyjącym w twojej przeglądarce.'],
+  ['arabic-nano', null, 'مرحبا! أنا صوت صغير يعيش في متصفحك.'],
+  ['chinese-nano', null, '你好！今天天气很好。'],
 ];
 
 for (const [key, fixture, sampleText] of VOICES) {

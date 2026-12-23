@@ -226,16 +226,25 @@ export const KNOWN_VOICES = Object.freeze([
   { key: 'hindi-nano', label: 'Hindi (nano)', language: 'Hindi', flag: '🇮🇳' },
   { key: 'indonesian-nano', label: 'Indonesian (nano)', language: 'Indonesian', flag: '🇮🇩' },
   { key: 'nepali-nano', label: 'Nepali (nano)', language: 'Nepali', flag: '🇳🇵' },
+  { key: 'portuguese-nano', label: 'Portuguese (nano)', language: 'Portuguese', flag: '🇧🇷' },
+  { key: 'czech-nano', label: 'Czech (nano)', language: 'Czech', flag: '🇨🇿' },
+  { key: 'romanian-nano', label: 'Romanian (nano)', language: 'Romanian', flag: '🇷🇴' },
+  { key: 'turkish-nano', label: 'Turkish (nano)', language: 'Turkish', flag: '🇹🇷' },
+  { key: 'polish-nano', label: 'Polish (nano)', language: 'Polish', flag: '🇵🇱' },
+  { key: 'arabic-nano', label: 'Arabic (nano)', language: 'Arabic', flag: '🇯🇴' },
+  { key: 'chinese-nano', label: 'Chinese (nano)', language: 'Chinese', flag: '🇨🇳' },
   { key: 'en-hfc-26k', label: 'hfc 26k (tiny)', language: 'English', flag: '🇺🇸' },
 ]);
 
 export class SanoTTS {
   /** @private — use SanoTTS.load() */
-  constructor({ G2P, Voice, assetBase, piperG2P = null }) {
+  constructor({ G2P, Voice, assetBase, piperG2P = null, tashkeel = null, zhG2P = null }) {
     this._G2P = G2P;
     this._Voice = Voice;
     this._assetBase = assetBase;
     this._piperG2P = piperG2P ? Promise.resolve(piperG2P) : null; // snt_g2p_piper18 module (lazy)
+    this._tashkeel = tashkeel ? Promise.resolve(tashkeel) : null; // Arabic diacritizer (lazy)
+    this._zhG2P = zhG2P ? Promise.resolve(zhG2P) : null;          // Chinese pinyin lexicon (lazy)
     this._setVoiceFn = null;
     this._voiceBundles = new Map(); // "voiceBase\0key" -> Promise<{meta,front,dec}>
     this._nanoModules = new Map();  // export name -> Promise<Emscripten module>
@@ -337,6 +346,32 @@ export class SanoTTS {
     return this._piperG2P;
   }
 
+  /** @private — lazy Arabic diacritizer for arabic-nano. */
+  _loadTashkeel() {
+    if (!this._tashkeel) {
+      const base = joinUrl(this._assetBase, 'tashkeel/');
+      this._tashkeel = (async () => {
+        const mod = await import(/* @vite-ignore */ joinUrl(base, 'tashkeel.mjs'));
+        return mod.loadTashkeel(base, (u, o) => fetch(u, o));
+      })();
+      this._tashkeel.catch(() => { this._tashkeel = null; });
+    }
+    return this._tashkeel;
+  }
+
+  /** @private — lazy Chinese pinyin lexicon for chinese-nano. */
+  _loadZhG2P() {
+    if (!this._zhG2P) {
+      const base = joinUrl(this._assetBase, 'g2p-lazy/zh/');
+      this._zhG2P = (async () => {
+        const mod = await import(/* @vite-ignore */ joinUrl(base, 'zh_g2p.mjs'));
+        return mod.loadZhG2P(base, (u, o) => fetch(u, o));
+      })();
+      this._zhG2P.catch(() => { this._zhG2P = null; });
+    }
+    return this._zhG2P;
+  }
+
   /** @private */
   _loadVoiceBundle(key, opts) {
     const explicitBase = typeof opts.voiceBase === 'string';
@@ -351,8 +386,17 @@ export class SanoTTS {
         // A nano voice on Piper phoneme ids (meta.json frontend "piper-espeak" + dsp_decoder) runs in
         // JavaScript (nano_piper_voice.js): Piper 1.8 ids -> int8 front -> harmonic-plus-noise decoder.
         if (isPiperNanoMeta(meta)) {
-          const g2p = await this._loadPiperG2P();
-          const voice = await loadPiperNanoVoice({ meta, g2p, readFile: (name) => fetchBytes(dir + name) });
+          const ev = meta.frontend && meta.frontend.espeak_voice;
+          if (ev === 'zh') {
+            const zhG2P = await this._loadZhG2P();
+            const voice = await loadPiperNanoVoice({ meta, zhG2P, readFile: (name) => fetchBytes(dir + name) });
+            return { meta, voice };
+          }
+          const [g2p, tashkeel] = await Promise.all([
+            this._loadPiperG2P(),
+            ev === 'ar' ? this._loadTashkeel() : null,
+          ]);
+          const voice = await loadPiperNanoVoice({ meta, g2p, tashkeel, readFile: (name) => fetchBytes(dir + name) });
           return { meta, voice };
         }
         // A tiny voice (meta.json runtime "tiny"): the same Piper 1.8 ids -> one 53 KB float16 network that

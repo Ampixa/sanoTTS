@@ -1,0 +1,24 @@
+{
+  "key": "czech-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 99216,
+  "front_sha256": "3620097581914c924c21e58e2f0ec57041cd8b34e00affcc44a86325504dff24",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 166,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "cs"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "3f83d417cf4451ab56eaffa7e476e71e7b56dfe944b4ac137ee45d4fa0a0ccbd",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "cb99316353a5d98fe8cf8af9377ace98d70b3a993f5cba827c253efa8423eafa"
+}

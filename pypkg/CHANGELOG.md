@@ -1,5 +1,20 @@
 # sanotts changelog
 
+## 0.8.0 (2026-12-23)
+
+### Voices
+
+- **Seven new flagship ~110k nano voices (`voices-v4`)**, completing flagship 105k–110k nano coverage across all **17 languages (19 nano voices)**:
+  - `pt-nano` (`pt-cadu-nano`, 110,143 params, CC0, 6.69% plain / 7.33% symbols WER, 3.27 UTMOS)
+  - `cs-nano` (`cs-jirka-nano`, 110,143 params, CC0, 18.74% plain / 17.58% symbols WER, 2.81 UTMOS)
+  - `ro-nano` (`ro-mihai-nano`, 110,143 params, CC0, 18.82% plain / 19.79% symbols WER, 3.03 UTMOS)
+  - `tr-nano` (`tr-dfki-nano`, 110,143 params, CC-BY-NC-SA-4.0, 10.91% plain / 17.32% symbols WER, 3.23 UTMOS)
+  - `pl-nano` (`pl-gosia-nano`, 110,143 params, CC0, 12.06% plain / 13.17% symbols WER, 2.85 UTMOS)
+  - `ar-nano` (`ar-kareem-nano`, 109,744 params, 10.13% plain / 21.21% symbols WER, 2.55 UTMOS, with automatic tashkeel diacritization)
+  - `zh-nano` (`zh-xiaoya-nano`, 104,842 params, non-commercial BZNSYP, 3.20% plain / 8.94% symbols WER, 2.81 UTMOS)
+- **`zh-nano` works out of the box with pure `pip install sanotts`**: `PiperFront` automatically uses the bundled 358 KB MIT `sanotts.zh_g2p` pinyin lexicon when Piper's 152 MB `g2pW` model is not installed.
+- **Browser & `sanotts-web 0.5.0`**: `nano_piper_voice.js` natively supports Arabic tashkeel diacritization (`tashkeel.mjs`) and Chinese pinyin (`zh_g2p.mjs`), bringing all 17 flagship languages to ~110k nano in the browser.
+
 ## 0.7.1 (2026-12-16)
 
 ### Voices

@@ -128,3 +128,23 @@ def test_tiny_voice_is_registered():
     assert (e["package"], e["runtime"], e["release"], e["parameters"]) == ("en-hfc-26k", "tiny", "voices-v3", 26_435)
     assert e["requires_extra"] == "piper" and e["sample_rate"] == 24000
     assert voicepack.voice_runtime("en-hfc-26k") == "tiny"
+
+
+NANO_V4 = {
+    "pt-nano": ("pt_BR", "piper"),
+    "cs-nano": ("cs_CZ", "piper"),
+    "ro-nano": ("ro_RO", "piper"),
+    "tr-nano": ("tr_TR", "piper"),
+    "pl-nano": ("pl_PL", "piper"),
+    "ar-nano": ("ar_JO", "piper"),
+    "zh-nano": ("zh_CN", None),
+}
+
+
+def test_v4_nano_voices_are_registered():
+    voices = _voices()
+    for name, (lang, extra) in NANO_V4.items():
+        e = voices[name]
+        assert e["language"] == lang and e["runtime"] == "nano" and e["release"] == "voices-v4", name
+        assert e.get("requires_extra") == extra and e["sample_rate"] == 24000, name
+        assert 100_000 < e["parameters"] < 120_000 and 180_000 < e["size_bytes"] < 230_000, name

@@ -144,13 +144,36 @@ class PiperFront:
         if not clean:
             raise FrontendError("text is empty")
         if self.phoneme_type == "pinyin":
-            try:
-                from piper.phonemize_chinese import ChinesePhonemizer
-            except ImportError as exc:
-                raise FrontendError(f"this voice uses Piper's Chinese phonemizer; {PIPER_INSTALL_HINT}") from exc
-            if self._phonemizer is None:
-                self._phonemizer = ChinesePhonemizer(Path.home() / ".local/share/piper/g2pW")
-            phoneme_sentences = self._phonemizer.phonemize(clean)
+            import sys as _sys  # noqa: PLC0415
+            g2pw_dir = Path.home() / ".local/share/piper/g2pW"
+            use_piper_zh = False
+            if g2pw_dir.is_dir() or "piper.phonemize_chinese" in _sys.modules:
+                try:
+                    from piper.phonemize_chinese import ChinesePhonemizer  # noqa: PLC0415
+                    if self._phonemizer is None:
+                        self._phonemizer = ChinesePhonemizer(g2pw_dir)
+                    phoneme_sentences = self._phonemizer.phonemize(clean)
+                    use_piper_zh = True
+                except (ImportError, FileNotFoundError, OSError):
+                    use_piper_zh = False
+            if not use_piper_zh:
+                from . import frontend as _fe, zh_g2p  # noqa: PLC0415
+                table = _fe.PhonemeTable(
+                    id_map=self.id_map,
+                    espeak_voice=self.espeak_voice or "zh",
+                    phoneme_type="pinyin",
+                )
+                out_zh: list[list[int]] = []
+                for sent in zh_g2p.split_sentences(clean.replace('"', "").replace("“", "").replace("”", "")):
+                    expanded = zh_g2p.numbers_to_words(sent)
+                    syls = zh_g2p.sentence_syllables(expanded)
+                    phs = zh_g2p.sentence_phonemes(expanded, syls, table)
+                    ids = [pid for pid in zh_g2p.phonemes_to_ids(phs, table) if pid != PAD_ID]
+                    if len(ids) > 2:
+                        out_zh.append(ids)
+                if not out_zh:
+                    raise FrontendError(f"phonemization produced no usable phonemes for: {text!r}")
+                return out_zh
         else:
             if self.espeak_voice == "ar":
                 try:

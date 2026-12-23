@@ -1,7 +1,7 @@
 /*
- * A nano voice that speaks a Piper voice's phoneme ids, end to end: text -> Piper 1.8 ids (snt_g2p_piper18 + piper_front.js)
- * -> int8 local-feature duration + acoustic front (nano_front.js) -> mel-100 -> harmonic-plus-noise decoder
- * (nano_dsp.js) -> 24 kHz audio, streamed sentence by sentence.
+ * A nano voice that speaks a Piper voice's phoneme ids, end to end: text -> Piper 1.8 ids (snt_g2p_piper18 + piper_front.js,
+ * with tashkeel diacritization for Arabic or zh_g2p pinyin lexicon for Chinese) -> int8 local-feature duration + acoustic
+ * front (nano_front.js) -> mel-100 -> harmonic-plus-noise decoder (nano_dsp.js) -> 24 kHz audio, streamed sentence by sentence.
  *
  * Mirrors sanotts.engine for such a voice (meta.json frontend.type "piper-espeak" plus a dsp_decoder):
  * Engine.synthesize_stream -> _piper_stream -> per Piper sentence synthesize_ids_stream -> nano_dsp.stream_local
@@ -45,11 +45,13 @@ async function checked(bytes, name, size, sha) {
 
 /**
  * Build a playable voice.
- *   meta     the voice's parsed meta.json
- *   readFile async (fileName) -> Uint8Array, a file of the same voice folder
- *   g2p      an instantiated snt_g2p_piper18 Emscripten module (SaanoG2PPiper18)
+ *   meta      the voice's parsed meta.json
+ *   readFile  async (fileName) -> Uint8Array, a file of the same voice folder
+ *   g2p       an instantiated snt_g2p_piper18 Emscripten module (required for espeak voices; omitted for pinyin voices)
+ *   tashkeel  optional TashkeelDiacritizer for Arabic (espeak_voice === "ar")
+ *   zhG2P     optional ZhG2P lexicon frontend for Chinese pinyin voices (phoneme_type === "pinyin")
  */
-export async function loadPiperNanoVoice({ meta, readFile, g2p }) {
+export async function loadPiperNanoVoice({ meta, readFile, g2p = null, tashkeel = null, zhG2P = null }) {
   if (!isPiperNanoMeta(meta)) throw new Error('nano voice: meta.json is not a piper-espeak voice with a dsp_decoder');
   for (const k of ['front', 'offsets_header', 'dsp_decoder']) {
     if (typeof meta[k] !== 'string') throw new Error(`nano voice: meta.json lacks "${k}"`);
@@ -57,7 +59,6 @@ export async function loadPiperNanoVoice({ meta, readFile, g2p }) {
   if (!meta.frontend.phoneme_config || !meta.frontend.espeak_voice) {
     throw new Error('nano voice: meta.json frontend needs phoneme_config and espeak_voice');
   }
-  if (!g2p || typeof g2p.cwrap !== 'function') throw new Error('nano voice: a snt_g2p_piper18 module is required');
   const [front, header, dsp, cfg] = await Promise.all([
     readFile(meta.front).then((b) => checked(b, meta.front, meta.front_bytes, meta.front_sha256)),
     readFile(meta.offsets_header).then((b) => checked(b, meta.offsets_header, undefined, meta.offsets_header_sha256)),
@@ -74,23 +75,64 @@ export async function loadPiperNanoVoice({ meta, readFile, g2p }) {
   const frontW = new NanoWeights(front, offsets);
   const dspW = await DspWeights.load_npz(dsp);
   const config = JSON.parse(new TextDecoder().decode(cfg));
-  if (typeof g2p._snt_g2p_init === 'function') {
-    const rc = g2p._snt_g2p_init();
-    if (rc !== 0) throw new Error(`nano voice: snt_g2p_init failed (${rc})`);
-  }
-  const setVoice = g2p.cwrap('snt_g2p_set_voice', 'number', ['string', 'number']);
-  const espeakVoice = meta.frontend.espeak_voice, slot = Number(meta.frontend.g2p_voice_slot ?? 0);
-  const front_end = createPiperFrontend({ module: g2p, config });
   const sampleRate = meta.sample_rate || 24000;
+  const isPinyin = config.phoneme_type === 'pinyin';
 
-  /** Piper's sentences of `text` -> one id array per sentence (pads removed, BOS ... EOS). */
-  function sentences(text) {
-    const rc = setVoice(espeakVoice, slot); // the g2p module may be shared with other voices: select ours each time
-    if (rc !== 0) throw new Error(`nano voice: snt_g2p_set_voice("${espeakVoice}", ${slot}) failed (${rc})`);
-    return front_end.sentences(text);
+  let sentences;
+  let dispose = () => {};
+
+  if (isPinyin) {
+    if (!zhG2P || typeof zhG2P.textToIds !== 'function') {
+      throw new Error('nano voice: a zhG2P lexicon frontend is required for pinyin voices');
+    }
+    const flatIdMap = Object.fromEntries(
+      Object.entries(config.phoneme_id_map || {}).map(([k, ids]) => [k, Array.isArray(ids) ? ids[0] : ids]),
+    );
+    const padId = flatIdMap._ ?? 0;
+    sentences = (text) => {
+      const clean = String(text).trim();
+      if (!clean) throw new Error('text is empty');
+      const parts = clean.match(/[^。？！.?!]+[。？！.?!]*/gu) || [clean];
+      const out = [];
+      for (const part of parts) {
+        const s = part.trim();
+        if (!s) continue;
+        try {
+          const ids = Array.from(zhG2P.textToIds(s, flatIdMap).ids).filter((id) => id !== padId);
+          if (ids.length > 2) out.push(ids);
+        } catch {
+          // skip punctuation-only fragments
+        }
+      }
+      if (!out.length) {
+        const ids = Array.from(zhG2P.textToIds(clean, flatIdMap).ids).filter((id) => id !== padId);
+        if (ids.length > 2) out.push(ids);
+      }
+      if (!out.length) throw new Error(`nano voice: pinyin produced no usable ids for ${JSON.stringify(text)}`);
+      return out;
+    };
+  } else {
+    if (!g2p || typeof g2p.cwrap !== 'function') throw new Error('nano voice: a snt_g2p_piper18 module is required');
+    if (typeof g2p._snt_g2p_init === 'function') {
+      const rc = g2p._snt_g2p_init();
+      if (rc !== 0) throw new Error(`nano voice: snt_g2p_init failed (${rc})`);
+    }
+    const setVoice = g2p.cwrap('snt_g2p_set_voice', 'number', ['string', 'number']);
+    const espeakVoice = meta.frontend.espeak_voice, slot = Number(meta.frontend.g2p_voice_slot ?? 0);
+    const front_end = createPiperFrontend({ module: g2p, config });
+    sentences = (text) => {
+      let input = String(text).trim();
+      if (!input) throw new Error('text is empty');
+      if (espeakVoice === 'ar' && tashkeel && typeof tashkeel.diacritize === 'function') {
+        input = tashkeel.diacritize(input);
+      }
+      const rc = setVoice(espeakVoice, slot);
+      if (rc !== 0) throw new Error(`nano voice: snt_g2p_set_voice("${espeakVoice}", ${slot}) failed (${rc})`);
+      return front_end.sentences(input);
+    };
+    dispose = () => front_end.dispose();
   }
 
-  /** Engine.synthesize_ids_stream: ids -> clipped Float32Array pieces. */
   function* streamIds(ids, { seed = DEFAULT_NANO_SEED, lengthScale = 1.0, firstChunkFrames = NANO_FIRST_CHUNK_FRAMES,
     chunkFrames = NANO_CHUNK_FRAMES } = {}) {
     if (!(lengthScale > 0)) throw new Error(`duration length scale must be positive, got ${lengthScale}`);
@@ -101,7 +143,6 @@ export async function loadPiperNanoVoice({ meta, readFile, g2p }) {
     }
   }
 
-  /** Engine.synthesize_stream: text -> pieces, sentence by sentence ({ samples, sentence, sentences }). */
   function* stream(text, opts = {}) {
     const all = sentences(text);
     for (let s = 0; s < all.length; s++) {
@@ -109,7 +150,6 @@ export async function loadPiperNanoVoice({ meta, readFile, g2p }) {
     }
   }
 
-  /** The stream concatenated (Engine.synthesize). */
   function synthesize(text, opts = {}) {
     const parts = [];
     let n = 0, ids = 0, last = -1;
@@ -123,6 +163,5 @@ export async function loadPiperNanoVoice({ meta, readFile, g2p }) {
     return { samples, sampleRate, phonemeCount: ids };
   }
 
-  return { meta, sampleRate, frontWeights: frontW, dspWeights: dspW, sentences, streamIds, stream, synthesize,
-    dispose() { front_end.dispose(); } };
+  return { meta, sampleRate, frontWeights: frontW, dspWeights: dspW, sentences, streamIds, stream, synthesize, dispose };
 }

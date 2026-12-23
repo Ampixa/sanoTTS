@@ -147,8 +147,9 @@ class Synthesizer:
                 # A nano voice that reads Piper's own phoneme ids (sanotts.piper_front). piper-tts is an optional
                 # extra; refuse here, with the install command, rather than on the first synthesize() call.
                 from . import piper_front  # noqa: PLC0415
-                piper_front.require_piper(f"voice {self.pack.name!r}")
                 self._piper_front = piper_front.PiperFront(self.pack.directory / str(fe["phoneme_config"]))
+                if self._piper_front.phoneme_type != "pinyin":
+                    piper_front.require_piper(f"voice {self.pack.name!r}")
                 self._vocabulary = None
             else:
                 self._vocabulary = nano_frontend.vocabulary_for(self.pack.meta)

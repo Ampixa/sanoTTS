@@ -1,0 +1,24 @@
+{
+  "key": "arabic-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 97632,
+  "front_sha256": "b6fdbffff2f35f29428aed16c8283fc3eff4af7ec76a278c325c3b233e3f62d2",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 159,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "ar"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "7b8176debba2cd4df1ba0894e3fcf170d23ba39a045db55925fd46cafa753c7d",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "67f6e5dfaeab0a756ffbb207eb0bde66e1af8b8ce28d3d8be39baf55b16fc839"
+}

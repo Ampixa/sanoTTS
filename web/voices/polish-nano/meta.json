@@ -1,0 +1,24 @@
+{
+  "key": "polish-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 99216,
+  "front_sha256": "92c44ce371003dfacb1985c854414ba14ac064180bbb03d7276d3b1811620703",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 166,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "pl"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "69513ed080ed6bd699d8bb8ed988ba8d9b9c6569fe007bfbef1db065d75dc5df",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "339273b52af5cc7582263657db74ef137659566e40acef1299eaad885d14aadf"
+}
