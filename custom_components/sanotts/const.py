@@ -88,6 +88,19 @@ VOICES: Final[tuple[VoiceInfo, ...]] = (
     VoiceInfo("vi-nano", "Vietnamese nano (110k)", "vi-VN"),
     VoiceInfo("zh", "Chinese (1.55M)", "zh-CN"),
     VoiceInfo("zh-nano", "Chinese nano (105k)", "zh-CN"),
+    VoiceInfo("bn-nano", "Bengali nano (110k)", "bn-BD"),
+    VoiceInfo("el-nano", "Greek nano (110k)", "el-GR"),
+    VoiceInfo("fa-nano", "Persian nano (110k)", "fa-IR"),
+    VoiceInfo("he-nano", "Hebrew nano (110k)", "he-IL"),
+    VoiceInfo("ja-nano", "Japanese nano (110k)", "ja-JP"),
+    VoiceInfo("ko-nano", "Korean nano (110k)", "ko-KR"),
+    VoiceInfo("mr-nano", "Marathi nano (110k)", "mr-IN"),
+    VoiceInfo("nl-nano", "Dutch nano (110k)", "nl-NL"),
+    VoiceInfo("sv-nano", "Swedish nano (108k)", "sv-SE"),
+    VoiceInfo("ta-nano", "Tamil nano (110k)", "ta-IN"),
+    VoiceInfo("te-nano", "Telugu nano (110k)", "te-IN"),
+    VoiceInfo("uk-nano", "Ukrainian nano (109k)", "uk-UA"),
+    VoiceInfo("ur-nano", "Urdu nano (110k)", "ur-PK"),
 )
 
 VOICES_BY_ALIAS: Final[dict[str, VoiceInfo]] = {v.alias: v for v in VOICES}

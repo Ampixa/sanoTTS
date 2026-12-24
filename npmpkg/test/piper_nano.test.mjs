@@ -56,6 +56,17 @@ const VOICES = [
   ['polish-nano', null, 'Cześć! Jestem małym głosem żyjącym w twojej przeglądarce.'],
   ['arabic-nano', null, 'مرحبا! أنا صوت صغير يعيش في متصفحك.'],
   ['chinese-nano', null, '你好！今天天气很好。'],
+  ['dutch-nano', null, "Hallo! Ik ben een piepkleine stem die in je browser leeft."],
+  ['tamil-nano', null, "வணக்கம்! இன்று வானிலை மிகவும் நன்றாக உள்ளது."],
+  ['bengali-nano', null, "নমস্কার! আজ আবহাওয়া খুব ভালো।"],
+  ['telugu-nano', null, "నమస్కారం! ఈ రోజు వాతావరణం చాలా బాగుంది."],
+  ['ukrainian-nano', null, "Привіт! Я крихітний голос у твоєму браузері."],
+  ['greek-nano', null, "Γεια σας! Είμαι μια μικροσκοπική φωνή στον περιηγητή σας."],
+  ['marathi-nano', null, "नमस्कार! आज हवामान खूप छान आहे."],
+  ['korean-nano', null, "안녕하세요! 저는 브라우저에서 동작하는 작은 음성입니다."],
+  ['swedish-nano', null, "Hej! Jag är en liten röst som lever i din webbläsare."],
+  ['urdu-nano', null, "سلام! میں آپ کے براؤزر میں چلنے والی ایک چھوٹی آواز ہوں۔"],
+  ['persian-nano', null, "سلام! من یک صدای کوچک هستم که در مرورگر شما اجرا می‌شوم."],
 ];
 
 for (const [key, fixture, sampleText] of VOICES) {

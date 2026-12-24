@@ -566,6 +566,61 @@
         <td class="lt-m" data-h="WER">0.024<span class="alt">CER, not WER</span></td>
         <td class="lt-samp"><button class="samp" data-voice="chinese-nano" title="synthesize a sentence of Chinese live, right now (105k nano voice, the default)">&#9654; 105k nano</button><button class="samp" data-voice="chinese-xiaoya" title="synthesize a sentence of Chinese live, right now (classic voice)">&#9654; 1.55M</button><span class="sampnote"></span></td>
       </tr>
+      <tr>
+        <td class="lt-lang">Dutch 🇳🇱</td>
+        <td class="lt-m none" data-h="WER">&mdash;</td>
+        <td class="lt-samp"><button class="samp" data-voice="dutch-nano" title="synthesize a sentence of Dutch live, right now (110k nano voice)">&#9654; 110k nano</button><span class="sampnote"></span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Tamil 🇮🇳</td>
+        <td class="lt-m none" data-h="WER">&mdash;</td>
+        <td class="lt-samp"><button class="samp" data-voice="tamil-nano" title="synthesize a sentence of Tamil live, right now (110k nano voice)">&#9654; 110k nano</button><span class="sampnote"></span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Bengali 🇧🇩</td>
+        <td class="lt-m none" data-h="WER">&mdash;</td>
+        <td class="lt-samp"><button class="samp" data-voice="bengali-nano" title="synthesize a sentence of Bengali live, right now (110k nano voice)">&#9654; 110k nano</button><span class="sampnote"></span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Telugu 🇮🇳</td>
+        <td class="lt-m none" data-h="WER">&mdash;</td>
+        <td class="lt-samp"><button class="samp" data-voice="telugu-nano" title="synthesize a sentence of Telugu live, right now (110k nano voice)">&#9654; 110k nano</button><span class="sampnote"></span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Ukrainian 🇺🇦</td>
+        <td class="lt-m none" data-h="WER">&mdash;</td>
+        <td class="lt-samp"><button class="samp" data-voice="ukrainian-nano" title="synthesize a sentence of Ukrainian live, right now (109k nano voice)">&#9654; 109k nano</button><span class="sampnote"></span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Greek 🇬🇷</td>
+        <td class="lt-m none" data-h="WER">&mdash;</td>
+        <td class="lt-samp"><button class="samp" data-voice="greek-nano" title="synthesize a sentence of Greek live, right now (110k nano voice)">&#9654; 110k nano</button><span class="sampnote"></span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Marathi 🇮🇳</td>
+        <td class="lt-m none" data-h="WER">&mdash;</td>
+        <td class="lt-samp"><button class="samp" data-voice="marathi-nano" title="synthesize a sentence of Marathi live, right now (110k nano voice)">&#9654; 110k nano</button><span class="sampnote"></span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Korean 🇰🇷</td>
+        <td class="lt-m none" data-h="WER">&mdash;</td>
+        <td class="lt-samp"><button class="samp" data-voice="korean-nano" title="synthesize a sentence of Korean live, right now (110k nano voice (non-commercial))">&#9654; 110k nano</button><span class="sampnote"></span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Swedish 🇸🇪</td>
+        <td class="lt-m none" data-h="WER">&mdash;</td>
+        <td class="lt-samp"><button class="samp" data-voice="swedish-nano" title="synthesize a sentence of Swedish live, right now (108k nano voice)">&#9654; 108k nano</button><span class="sampnote"></span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Urdu 🇵🇰</td>
+        <td class="lt-m none" data-h="WER">&mdash;</td>
+        <td class="lt-samp"><button class="samp" data-voice="urdu-nano" title="synthesize a sentence of Urdu live, right now (110k nano voice)">&#9654; 110k nano</button><span class="sampnote"></span></td>
+      </tr>
+      <tr>
+        <td class="lt-lang">Persian 🇮🇷</td>
+        <td class="lt-m none" data-h="WER">&mdash;</td>
+        <td class="lt-samp"><button class="samp" data-voice="persian-nano" title="synthesize a sentence of Persian live, right now (110k nano voice)">&#9654; 110k nano</button><span class="sampnote"></span></td>
+      </tr>
     </tbody>
   </table>
   <p class="note">Lower is better. Press play to judge the rest.</p>
@@ -834,6 +889,17 @@ const VOICES = [
   {key:"arabic-nano", group:"arabic", label:"Arabic", params:"110k", exact:109744, flag:"\uD83C\uDDEF\uD83C\uDDF4", live:true, emj:"\uD83D\uDC2A", metaRuntime:true},
   {key:"polish", group:"polish", label:"Polish (classic)", params:"1.57M", exact:1565324, flag:"\uD83C\uDDF5\uD83C\uDDF1", live:true, emj:"\uD83E\uDD85"},
   {key:"polish-nano", group:"polish", label:"Polish", params:"110k", exact:110143, flag:"\uD83C\uDDF5\uD83C\uDDF1", live:true, emj:"\uD83E\uDD85", metaRuntime:true},
+  {key:"dutch-nano", group:"dutch", label:"Dutch", params:"110k", exact:110143, flag:"\ud83c\uddf3\ud83c\uddf1", live:true, emj:"\ud83c\udf37", metaRuntime:true},
+  {key:"tamil-nano", group:"tamil", label:"Tamil", params:"110k", exact:110143, flag:"\ud83c\uddee\ud83c\uddf3", live:true, emj:"\ud83e\udd9a", metaRuntime:true},
+  {key:"bengali-nano", group:"bengali", label:"Bengali", params:"110k", exact:110143, flag:"\ud83c\udde7\ud83c\udde9", live:true, emj:"\ud83d\udc2f", metaRuntime:true},
+  {key:"telugu-nano", group:"telugu", label:"Telugu", params:"110k", exact:109630, flag:"\ud83c\uddee\ud83c\uddf3", live:true, emj:"\ud83e\udeb7", metaRuntime:true},
+  {key:"ukrainian-nano", group:"ukrainian", label:"Ukrainian", params:"109k", exact:109459, flag:"\ud83c\uddfa\ud83c\udde6", live:true, emj:"\ud83c\udf3b", metaRuntime:true},
+  {key:"greek-nano", group:"greek", label:"Greek", params:"110k", exact:110143, flag:"\ud83c\uddec\ud83c\uddf7", live:true, emj:"\ud83e\udd89", metaRuntime:true},
+  {key:"marathi-nano", group:"marathi", label:"Marathi", params:"110k", exact:110143, flag:"\ud83c\uddee\ud83c\uddf3", live:true, emj:"\ud83e\udd81", metaRuntime:true},
+  {key:"korean-nano", group:"korean", label:"Korean", params:"110k", exact:110143, flag:"\ud83c\uddf0\ud83c\uddf7", live:true, emj:"\ud83d\udc2f", metaRuntime:true},
+  {key:"swedish-nano", group:"swedish", label:"Swedish", params:"108k", exact:108091, flag:"\ud83c\uddf8\ud83c\uddea", live:true, emj:"\ud83e\udece", metaRuntime:true},
+  {key:"urdu-nano", group:"urdu", label:"Urdu", params:"110k", exact:110143, flag:"\ud83c\uddf5\ud83c\uddf0", live:true, emj:"\ud83e\udd85", metaRuntime:true},
+  {key:"persian-nano", group:"persian", label:"Persian", params:"110k", exact:110143, flag:"\ud83c\uddee\ud83c\uddf7", live:true, emj:"\ud83d\udc06", metaRuntime:true},
 ];
 let voice = VOICES[0];
 // Native default sentence per voice, swapped into the textarea on every mascot
@@ -864,6 +930,17 @@ const DEFAULT_TEXT = {
   turkish:    "Merhaba! Tarayıcınızda yaşayan küçük bir sesim.",
   arabic:     "مرحبا! أنا صوت صغير يعيش في متصفحك.",
   polish:     "Cześć! Jestem małym głosem żyjącym w twojej przeglądarce.",
+  dutch: "Hallo! Ik ben een piepkleine stem die in je browser leeft.",
+  tamil: "வணக்கம்! இன்று வானிலை மிகவும் நன்றாக உள்ளது.",
+  bengali: "নমস্কার! আজ আবহাওয়া খুব ভালো।",
+  telugu: "నమస్కారం! ఈ రోజు వాతావరణం చాలా బాగుంది.",
+  ukrainian: "Привіт! Я крихітний голос у твоєму браузері.",
+  greek: "Γεια σας! Είμαι μια μικροσκοπική φωνή στον περιηγητή σας.",
+  marathi: "नमस्कार! आज हवामान खूप छान आहे.",
+  korean: "안녕하세요! 저는 브라우저에서 동작하는 작은 음성입니다.",
+  swedish: "Hej! Jag är en liten röst som lever i din webbläsare.",
+  urdu: "سلام! میں آپ کے براؤزر میں چلنے والی ایک چھوٹی آواز ہوں۔",
+  persian: "سلام! من یک صدای کوچک هستم که در مرورگر شما اجرا می‌شوم.",
 };
 
 // The picker draws one TILE per `group` (a language, or a one-off voice), with
@@ -1707,7 +1784,7 @@ function loadMetaVoice(key, onProgress){
   if(!metaVoices.has(key)){
     const pending = (async () => {
       const meta = await fetchVoiceJson(key + "/meta.json");
-      const engine = await import("./nano_piper_voice.js?v=20261223");
+      const engine = await import("./nano_piper_voice.js?v=20261225");
       const tinyEngine = await import("./tiny_voice.js?v=20261213");
       const isNano = engine.isPiperNanoMeta(meta), isTiny = tinyEngine.isTinyMeta(meta);
       if(!isNano && !isTiny)
@@ -1734,7 +1811,12 @@ function loadMetaVoice(key, onProgress){
       } else {
         const [g2p, tk] = await Promise.all([loadPiperG2P(), (isNano && ev === "ar") ? tashkeel() : null]);
         // tiny_voice.js checks the model's size and sha256 against meta.json itself, on every origin
-        v = isNano ? await engine.loadPiperNanoVoice({meta, g2p, tashkeel:tk, readFile})
+        const readEspeakDict = async (name) => {
+          const r = await fetch("g2p-lazy/espeak/" + name);
+          if(!r.ok) throw new Error("espeak dict HTTP " + r.status + " for " + name);
+          return new Uint8Array(await r.arrayBuffer());
+        };
+        v = isNano ? await engine.loadPiperNanoVoice({meta, g2p, tashkeel:tk, readEspeakDict, readFile})
                    : await tinyEngine.loadTinyVoice({meta, g2p, readFile});
       }
       if(onProgress) onProgress(note.summary(), "done");

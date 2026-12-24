@@ -233,6 +233,17 @@ export const KNOWN_VOICES = Object.freeze([
   { key: 'polish-nano', label: 'Polish (nano)', language: 'Polish', flag: '🇵🇱' },
   { key: 'arabic-nano', label: 'Arabic (nano)', language: 'Arabic', flag: '🇯🇴' },
   { key: 'chinese-nano', label: 'Chinese (nano)', language: 'Chinese', flag: '🇨🇳' },
+  { key: 'dutch-nano', label: 'Dutch (nano)', language: 'Dutch', flag: '🇳🇱' },
+  { key: 'tamil-nano', label: 'Tamil (nano)', language: 'Tamil', flag: '🇮🇳' },
+  { key: 'bengali-nano', label: 'Bengali (nano)', language: 'Bengali', flag: '🇧🇩' },
+  { key: 'telugu-nano', label: 'Telugu (nano)', language: 'Telugu', flag: '🇮🇳' },
+  { key: 'ukrainian-nano', label: 'Ukrainian (nano)', language: 'Ukrainian', flag: '🇺🇦' },
+  { key: 'greek-nano', label: 'Greek (nano)', language: 'Greek', flag: '🇬🇷' },
+  { key: 'marathi-nano', label: 'Marathi (nano)', language: 'Marathi', flag: '🇮🇳' },
+  { key: 'korean-nano', label: 'Korean (nano)', language: 'Korean', flag: '🇰🇷' },
+  { key: 'swedish-nano', label: 'Swedish (nano)', language: 'Swedish', flag: '🇸🇪' },
+  { key: 'urdu-nano', label: 'Urdu (nano)', language: 'Urdu', flag: '🇵🇰' },
+  { key: 'persian-nano', label: 'Persian (nano)', language: 'Persian', flag: '🇮🇷' },
   { key: 'en-hfc-26k', label: 'hfc 26k (tiny)', language: 'English', flag: '🇺🇸' },
 ]);
 
@@ -396,7 +407,8 @@ export class SanoTTS {
             this._loadPiperG2P(),
             ev === 'ar' ? this._loadTashkeel() : null,
           ]);
-          const voice = await loadPiperNanoVoice({ meta, g2p, tashkeel, readFile: (name) => fetchBytes(dir + name) });
+          const readEspeakDict = (name) => fetchBytes(joinUrl(this._assetBase, 'g2p-lazy/espeak/' + name));
+          const voice = await loadPiperNanoVoice({ meta, g2p, tashkeel, readEspeakDict, readFile: (name) => fetchBytes(dir + name) });
           return { meta, voice };
         }
         // A tiny voice (meta.json runtime "tiny"): the same Piper 1.8 ids -> one 53 KB float16 network that

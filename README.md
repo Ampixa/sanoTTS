@@ -23,14 +23,18 @@ in the browser via WASM and JavaScript.
     Spanish (`es-nano`), Italian (`it-nano`), Portuguese (`pt-nano`), Czech (`cs-nano`),
     Romanian (`ro-nano`), Turkish (`tr-nano`, CC-BY-NC-SA-4.0), Polish (`pl-nano`),
     Russian (`ru-nano`), Arabic (`ar-nano`), Chinese (`zh-nano`, 105k, non-commercial BZNSYP),
-    Vietnamese (`vi-nano`), Hindi (`hi-nano`), Indonesian (`id-nano`), and
-    Nepali (`ne-nano`)
+    Vietnamese (`vi-nano`), Hindi (`hi-nano`), Indonesian (`id-nano`),
+    Nepali (`ne-nano`), Dutch (`nl-nano`), Tamil (`ta-nano`), Bengali (`bn-nano`),
+    Telugu (`te-nano`), Ukrainian (`uk-nano`), Japanese (`ja-nano`, CC0),
+    Greek (`el-nano`), Marathi (`mr-nano`), Hebrew (`he-nano`, non-commercial SASpeech),
+    Korean (`ko-nano`, non-commercial KSS), Swedish (`sv-nano`), Urdu (`ur-nano`),
+    and Persian (`fa-nano`)
   - **heart** upgraded to **888k parameters** (3.44 MB, streaming
     harmonic-plus-noise decoder, UTMOS 4.05, WER 2.83%); the previous 2.27M
     voice stays available as `heart-2p27m`
   - **heart-nano** at **104k parameters** (int8 front end + float16
     harmonic-plus-noise decoder, streaming)
-- **17 languages** (all with ~110k nano voices!) in the browser demo & Playground, and **51 voice entries** in `pip install sanotts`
+- **30 languages** (`32` flagship ~110k nano voices, `64` voice entries) in `pip install sanotts` & Hugging Face, and **28 languages** (`30` ~110k nano voices) live in the browser demo & Playground
 - open source, **GPL-3.0** (MIT core Python runtime); **for commercial use or
   licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com)**
 
@@ -107,7 +111,7 @@ CLI + library; voices download on first use:
 
 ```bash
 pip install sanotts                  # pure numpy, MIT (heart, heart-nano, amy, kristin, hfc, vi, id, zh)
-pip install "sanotts[piper]"         # adds the espeak-based ~110k nano voices across 16 languages (zh-nano works without extras)
+pip install "sanotts[piper]"         # adds the ~110k nano voices across 29 languages (zh-nano works without extras; ja-nano uses sanotts[ja])
 pip install "sanotts[espeak]"        # adds espeak-ng for the classic European/Arabic piperlite voices
 
 sanotts say "Hello from an 888k voice." --voice heart -o hello.wav

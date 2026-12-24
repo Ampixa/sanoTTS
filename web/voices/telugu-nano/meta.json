@@ -1,0 +1,24 @@
+{
+  "key": "telugu-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 97168,
+  "front_sha256": "d9dcb68b1ccfe52bb5f66765b4de1476a91c1766894e0278b57a0804acaac2b7",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 157,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "te"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "3202d74dc82d38ed38dd997ac3dcb173350d730a9451eebea057afa2713afe1d",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "cfd6609b9027c8faa455e9ce1f6d83ac711f01fe3884fe54dfb8dcc5a23ab003"
+}

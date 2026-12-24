@@ -82,7 +82,7 @@ class PiperFront:
         with config_path.open("r", encoding="utf-8") as handle:
             config: dict[str, Any] = json.load(handle)
         self.phoneme_type = str(config.get("phoneme_type", "espeak"))
-        if self.phoneme_type not in ("espeak", "pinyin"):
+        if self.phoneme_type not in ("espeak", "pinyin", "hebrew", "japanese", "thai"):
             raise FrontendError(f"{config_path}: unsupported phoneme_type {self.phoneme_type!r}")
         self.espeak_voice = str((config.get("espeak") or {}).get("voice") or "")
         if self.phoneme_type == "espeak" and not self.espeak_voice:
@@ -174,6 +174,33 @@ class PiperFront:
                 if not out_zh:
                     raise FrontendError(f"phonemization produced no usable phonemes for: {text!r}")
                 return out_zh
+        elif self.phoneme_type == "hebrew":
+            if self._phonemizer is None:
+                try:
+                    from piper.phonemize_hebrew import HebrewPhonemizer  # noqa: PLC0415
+                except ImportError as exc:
+                    raise FrontendError(f"Hebrew Piper voices need piper-tts>=1.8; {PIPER_INSTALL_HINT}") from exc
+                self._phonemizer = HebrewPhonemizer()
+            phoneme_sentences = self._phonemizer.phonemize(clean)
+        elif self.phoneme_type == "japanese":
+            if self._phonemizer is None:
+                try:
+                    from piper.phonemize_japanese import JapanesePhonemizer  # noqa: PLC0415
+                except ImportError as exc:
+                    raise FrontendError(
+                        'Japanese Piper voices need piper-tts>=1.8 and pyopenjtalk-plus: '
+                        'install with `pip install "sanotts[ja]"`'
+                    ) from exc
+                self._phonemizer = JapanesePhonemizer()
+            phoneme_sentences = self._phonemizer.phonemize(clean)
+        elif self.phoneme_type == "thai":
+            if self._phonemizer is None:
+                try:
+                    from piper.phonemize_thai import ThaiPhonemizer  # noqa: PLC0415
+                except ImportError as exc:
+                    raise FrontendError(f"Thai Piper voices need piper-tts>=1.8 and tltk; {PIPER_INSTALL_HINT}") from exc
+                self._phonemizer = ThaiPhonemizer()
+            phoneme_sentences = self._phonemizer.phonemize(clean)
         else:
             if self.espeak_voice == "ar":
                 try:

@@ -1,5 +1,24 @@
 # sanotts changelog
 
+## 0.9.0 — 2026-12-25
+
+- **Thirteen new clean studio ~110k nano voices (`voices-v5`)**, taking flagship nano coverage from **17 → 30 languages** (`32` nano voices, `64` total registered voices, `~181–189 KB` gzipped each, `24 kHz`, streaming int8 front end + float16 harmonic-plus-noise DSP decoder):
+  - `nl-nano` (`nl-pim-nano`, 110,143 params, CC0, 3.09 UTMOS)
+  - `ta-nano` (`ta-google-nano`, 110,143 params, CC-BY-SA-4.0, 3.23 UTMOS)
+  - `bn-nano` (`bn-google-nano`, 110,143 params, CC-BY-SA-4.0, 3.22 UTMOS)
+  - `te-nano` (`te-padmavathi-nano`, 109,630 params, CC-BY-4.0, 3.03 UTMOS)
+  - `uk-nano` (`uk-mykyta-nano`, 109,459 params, Apache-2.0, 2.91 UTMOS)
+  - `ja-nano` (`ja-kokoro-nano`, 110,143 params, CC0, 2.91 UTMOS; install `pip install "sanotts[ja]"`)
+  - `el-nano` (`el-rapunzelina-nano`, 110,143 params, CC0, 2.82 UTMOS)
+  - `mr-nano` (`mr-google-nano`, 110,143 params, CC-BY-SA-4.0, 2.79 UTMOS)
+  - `he-nano` (`he-saspeech-nano`, 110,143 params, non-commercial OpenSLR 134 SASpeech, 2.76 UTMOS)
+  - `ko-nano` (`ko-kss-nano`, 110,143 params, non-commercial CC-BY-NC-SA-4.0 KSS, 2.73 UTMOS)
+  - `sv-nano` (`sv-nst-nano`, 108,091 params, CC0, 2.63 UTMOS)
+  - `ur-nano` (`ur-aegis-nano`, 110,143 params, MIT, 2.46 UTMOS)
+  - `fa-nano` (`fa-amir-nano`, 110,143 params, CC0, 2.23 UTMOS)
+- **`PiperFront` expanded**: added support for Piper 1.8 `hebrew`, `japanese`, and `thai` phonemizers alongside `espeak` and `pinyin`.
+- **Browser / `sanotts-web 0.6.0`**: added lazy on-demand eSpeak dictionary mounting (`web/g2p-lazy/espeak/<lang>_dict`) so all 11 new eSpeak studio voices (`dutch-nano`, `tamil-nano`, `bengali-nano`, `telugu-nano`, `ukrainian-nano`, `greek-nano`, `marathi-nano`, `korean-nano`, `swedish-nano`, `urdu-nano`, `persian-nano`) run live in the browser (`28` languages / `30` nano voices) with zero WASM bloat and bit-exact Python parity.
+
 ## 0.8.0 (2026-12-23)
 
 ### Voices

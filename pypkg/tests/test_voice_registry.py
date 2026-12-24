@@ -148,3 +148,29 @@ def test_v4_nano_voices_are_registered():
         assert e["language"] == lang and e["runtime"] == "nano" and e["release"] == "voices-v4", name
         assert e.get("requires_extra") == extra and e["sample_rate"] == 24000, name
         assert 100_000 < e["parameters"] < 120_000 and 180_000 < e["size_bytes"] < 230_000, name
+
+NANO_V5 = {
+    "nl-nano": ("nl_NL", "piper"),
+    "ta-nano": ("ta_IN", "piper"),
+    "bn-nano": ("bn_BD", "piper"),
+    "te-nano": ("te_IN", "piper"),
+    "uk-nano": ("uk_UA", "piper"),
+    "ja-nano": ("ja_JP", "piper"),
+    "el-nano": ("el_GR", "piper"),
+    "mr-nano": ("mr_IN", "piper"),
+    "he-nano": ("he_IL", "piper"),
+    "ko-nano": ("ko_KR", "piper"),
+    "sv-nano": ("sv_SE", "piper"),
+    "ur-nano": ("ur_PK", "piper"),
+    "fa-nano": ("fa_IR", "piper"),
+}
+
+
+def test_v5_nano_voices_are_registered():
+    voices = _voices()
+    for name, (lang, extra) in NANO_V5.items():
+        e = voices[name]
+        assert e["language"] == lang and e["runtime"] == "nano" and e["release"] == "voices-v5", name
+        assert e.get("requires_extra") == extra and e["sample_rate"] == 24000, name
+        assert 100_000 < e["parameters"] < 120_000 and 175_000 < e["size_bytes"] < 230_000, name
+

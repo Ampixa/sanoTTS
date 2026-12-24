@@ -51,7 +51,7 @@ async function checked(bytes, name, size, sha) {
  *   tashkeel  optional TashkeelDiacritizer for Arabic (espeak_voice === "ar")
  *   zhG2P     optional ZhG2P lexicon frontend for Chinese pinyin voices (phoneme_type === "pinyin")
  */
-export async function loadPiperNanoVoice({ meta, readFile, g2p = null, tashkeel = null, zhG2P = null }) {
+export async function loadPiperNanoVoice({ meta, readFile, g2p = null, tashkeel = null, zhG2P = null, readEspeakDict = null }) {
   if (!isPiperNanoMeta(meta)) throw new Error('nano voice: meta.json is not a piper-espeak voice with a dsp_decoder');
   for (const k of ['front', 'offsets_header', 'dsp_decoder']) {
     if (typeof meta[k] !== 'string') throw new Error(`nano voice: meta.json lacks "${k}"`);
@@ -119,6 +119,19 @@ export async function loadPiperNanoVoice({ meta, readFile, g2p = null, tashkeel 
     }
     const setVoice = g2p.cwrap('snt_g2p_set_voice', 'number', ['string', 'number']);
     const espeakVoice = meta.frontend.espeak_voice, slot = Number(meta.frontend.g2p_voice_slot ?? 0);
+    const baseLang = String(espeakVoice).split(/[-_]/)[0];
+    if (g2p.FS && baseLang) {
+      const dictPath = `/espeak/${baseLang}_dict`;
+      let hasDict = false;
+      try { g2p.FS.stat(dictPath); hasDict = true; } catch {}
+      if (!hasDict) {
+        if (typeof readEspeakDict !== 'function') {
+          throw new Error(`nano voice: ${dictPath} is not bundled in snt_g2p_piper18 and no readEspeakDict loader was supplied`);
+        }
+        const dictBytes = await readEspeakDict(`${baseLang}_dict`);
+        g2p.FS.writeFile(dictPath, dictBytes instanceof Uint8Array ? dictBytes : new Uint8Array(dictBytes));
+      }
+    }
     const front_end = createPiperFrontend({ module: g2p, config });
     sentences = (text) => {
       let input = String(text).trim();
