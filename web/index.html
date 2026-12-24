@@ -325,10 +325,6 @@
       It synthesizes live in the picker above, and in Python with <code>pip install sanotts==0.5.7</code>
       (voice <code>heart-nano</code>).
       <a href="https://huggingface.co/ampixa/sanoTTS">Numbers and method</a></li>
-    <li><b>new, experimental:</b> <b>trellis</b> &mdash; a whole new architecture that fits a
-      complete voice in <b>under 1M parameters</b> and runs about <b>5&times; faster</b> in the
-      browser than our 1.4M&ndash;1.8M voices. It synthesizes live up there too &mdash; a research
-      preview, not yet as natural-sounding as <i>amy</i></li>
     <li><b>new (2026-12-13):</b> <b>twelve nano voices</b> across <b>ten languages</b> &mdash;
       <b>English</b> (amy, hfc, kristin), <b>German, French, Spanish, Italian, Vietnamese, Russian,
       Hindi, Indonesian and Nepali</b> &mdash; about <b>110k parameters</b> and ~215&nbsp;KB each,
@@ -808,11 +804,6 @@ const VOICES = [
     flag:"\uD83C\uDDE8\uD83C\uDDF3", live:true, emj:"\uD83D\uDC3C", metaRuntime:true},
   {key:"mcu",      label:"English",    params:"567k",  flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83E\uDD16",
     espeakVoice:"en-us", g2pSlot:0, lengthScale:1.0},
-  // Different architecture and a different frontend contract from every voice
-  // above: character-level Misaki phonemes into the Trellis-RIFT stack, so it
-  // runs through SaanoTrellis rather than SaanoVoice. Marked `trellis:true`.
-  {key:"trellis",  label:"trellis",    params:"995k",  flag:"\uD83C\uDDFA\uD83C\uDDF8", live:true, emj:"\uD83D\uDD78\uFE0F",
-    trellis:true},
   // The mel-100 lineage (snt_nano runtime): the same character-level Misaki
   // phoneme contract as trellis (identical 62-symbol vocabulary, verified
   // against the corpus vocab), a different network behind it. One wasm
@@ -910,7 +901,6 @@ const DEFAULT_TEXT = {
   amy:     "Hello! I am a tiny voice living in your browser.",
   kristin: "Hello! I am a tiny voice living in your browser.",
   hfc:     "Hello! I am a tiny voice living in your browser.",
-  trellis: "Hello! I am a tiny voice living in your browser.",
   heart:   "Hello! I am a tiny voice living in your browser.",
   heartnano: "Hello... This is heart nano and I am a tiny voice living in your browser.",
   vietnamese: "Xin chào! Hôm nay trời đẹp quá.",
