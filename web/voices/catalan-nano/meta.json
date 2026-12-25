@@ -1,0 +1,24 @@
+{
+  "key": "catalan-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 99216,
+  "front_sha256": "55a2599364edbc79ff2c3a2f611b17c7d341831bc53a903944ce530e24759183",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 166,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "ca"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "d0e9806c2fb67adce593bbe705390d1d8025e37351b9771ad690558924a37cf1",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "a242ebaee3955bc2bf5db9efc46f449f2c56829b2909aea9e56c5d05f17f62c8"
+}

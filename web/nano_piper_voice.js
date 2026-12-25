@@ -119,16 +119,18 @@ export async function loadPiperNanoVoice({ meta, readFile, g2p = null, tashkeel 
     }
     const setVoice = g2p.cwrap('snt_g2p_set_voice', 'number', ['string', 'number']);
     const espeakVoice = meta.frontend.espeak_voice, slot = Number(meta.frontend.g2p_voice_slot ?? 0);
+    const ESPEAK_DICT_ALIAS = { nb: 'no', ltg: 'lv', hyw: 'hy' };
     const baseLang = String(espeakVoice).split(/[-_]/)[0];
-    if (g2p.FS && baseLang) {
-      const dictPath = `/espeak/${baseLang}_dict`;
+    const dictLang = ESPEAK_DICT_ALIAS[baseLang] || baseLang;
+    if (g2p.FS && dictLang) {
+      const dictPath = `/espeak/${dictLang}_dict`;
       let hasDict = false;
       try { g2p.FS.stat(dictPath); hasDict = true; } catch {}
       if (!hasDict) {
         if (typeof readEspeakDict !== 'function') {
           throw new Error(`nano voice: ${dictPath} is not bundled in snt_g2p_piper18 and no readEspeakDict loader was supplied`);
         }
-        const dictBytes = await readEspeakDict(`${baseLang}_dict`);
+        const dictBytes = await readEspeakDict(`${dictLang}_dict`);
         g2p.FS.writeFile(dictPath, dictBytes instanceof Uint8Array ? dictBytes : new Uint8Array(dictBytes));
       }
     }

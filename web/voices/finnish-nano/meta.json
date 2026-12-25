@@ -1,0 +1,24 @@
+{
+  "key": "finnish-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 99216,
+  "front_sha256": "610f828ae3dc7628427a7dff4d1b135cd640df4309473fc14f467ea162fe6acd",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 166,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "fi"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "fe0ccbeff6b90e198c9a5a0f801752cabd348d4818367a016732273bf90e9801",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "f325fcba3a428529e101803a77be5465d5b5cac1a83328d778532e3338e80e6e"
+}

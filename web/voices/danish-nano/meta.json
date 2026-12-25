@@ -1,0 +1,24 @@
+{
+  "key": "danish-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 96480,
+  "front_sha256": "5b07c3821e721528204b2de37eb8bf2ab4855f305bc30ea2d3f588567e0b84c8",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 154,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "da"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "71271ff916895a6e9609b4bf8b4dd8dec1301db2d427030927b3c021fa8ef302",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "acf895e228c9a35c71db78a6a5a05b1178a8326d34d39134071f664883ece1ea"
+}

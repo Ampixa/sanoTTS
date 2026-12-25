@@ -4,9 +4,9 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sanotts"
-version = "0.9.0"
-description = "Self-contained, numpy-only inference runtime for sanoTTS voices: heart (888k), heart-nano (104k), thirty-two ~105k-110k nano voices across thirty languages, the 26,435-parameter English voice en-hfc-26k (53 KB), and the classic piperlite voices."
-readme = { text = "sanotts: pip-installable, numpy-only inference for sanoTTS voices. Two graphs are supported: the classic piperlite voices (amy, kristin, hfc, vi, id, zh, and ten European/Arabic languages) and the nano voices (heart at 888k parameters, heart-nano at 104k, and thirty-two ~105k-110k-parameter voices across thirty languages (English [amy-nano, hfc-nano, kristin-nano], German, French, Spanish, Italian, Portuguese, Czech, Romanian, Turkish, Polish, Russian, Arabic, Chinese, Vietnamese, Hindi, Indonesian, Nepali, Dutch, Tamil, Bengali, Telugu, Ukrainian, Japanese, Greek, Marathi, Hebrew, Korean, Swedish, Urdu and Persian)), plus en-hfc-26k, the hfc speaker in 26,435 parameters (53 KB), all streaming, with the nano voices running mel-100 -> a harmonic-plus-noise decoder. The Piper-espeak nano voices phonemize with Piper's espeak-ng: install them with pip install \"sanotts[piper]\" (sanotts itself stays MIT and numpy-only). Voices download on demand or load from a local directory. For commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).", content-type = "text/plain" }
+version = "0.10.0"
+description = "Self-contained, numpy-only inference runtime for sanoTTS voices: heart (888k), heart-nano (104k), fifty-two ~105k-110k nano voices across fifty languages, the 26,435-parameter English voice en-hfc-26k (53 KB), and the classic piperlite voices."
+readme = { text = "sanotts: pip-installable, numpy-only inference for sanoTTS voices. Two graphs are supported: the classic piperlite voices (amy, kristin, hfc, vi, id, zh, and ten European/Arabic languages) and the nano voices (heart at 888k parameters, heart-nano at 104k, and fifty-two ~105k-110k-parameter voices across fifty languages (English [amy-nano, hfc-nano, kristin-nano], German, French, Spanish, Italian, Portuguese, Czech, Romanian, Turkish, Polish, Russian, Arabic, Chinese, Vietnamese, Hindi, Indonesian, Nepali, Dutch, Tamil, Bengali, Telugu, Ukrainian, Japanese, Greek, Marathi, Hebrew, Korean, Swedish, Urdu, Persian, Afrikaans, Hungarian, Latvian, Albanian, Finnish, Malayalam, Thai, Danish, Kannada, Gujarati, Slovenian, Sinhala, Basque, Bulgarian, Catalan, Estonian, Kazakh, Swahili, Norwegian and Slovak)), plus en-hfc-26k, the hfc speaker in 26,435 parameters (53 KB), all streaming, with the nano voices running mel-100 -> a harmonic-plus-noise decoder. The Piper-espeak nano voices phonemize with Piper's espeak-ng: install them with pip install \"sanotts[piper]\" (sanotts itself stays MIT and numpy-only). Voices download on demand or load from a local directory. For commercial use or licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com).", content-type = "text/plain" }
 license = { text = "MIT" }
 requires-python = ">=3.10"
 # numpy is the only runtime dependency, which is the point of this package.
@@ -29,6 +29,10 @@ piper = [
 ja = [
   "piper-tts>=1.8,<2",
   "pyopenjtalk-plus>=0.3",
+]
+th = [
+  "piper-tts>=1.8,<2",
+  "tltk>=1.3",
 ]
 all = [
   "phonemizer-fork>=3.3,<4",

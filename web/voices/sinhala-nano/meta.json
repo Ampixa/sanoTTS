@@ -1,0 +1,24 @@
+{
+  "key": "sinhala-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 99216,
+  "front_sha256": "59d676f23fd5afda05576af6f06823028fb5755936b15aac90afab7ffac00506",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 166,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "si"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "e83d5d1fa093ba5807a73000e30e113bb34dc4d68ab625fdb24a31eb5574c261",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "4cdeec6a80d209ddf0badd94bb3f1dba30c676ff32150f46dfde7b02d6a7eba1"
+}

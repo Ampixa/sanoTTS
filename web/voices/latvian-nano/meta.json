@@ -1,0 +1,24 @@
+{
+  "key": "latvian-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 97168,
+  "front_sha256": "08d691e291a6554cf8dee581a4e871fe1aabf6a5764dcb368173ce03db4dc57b",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 157,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "lv"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "72fb04fda4b4e7188a5aa5489af8667de431e404feb76aa89325aa8404a22674",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "d1916d24a20482ebf83c857c65f2d87cb7b1897a4e7cf99f8b04e37480e3bea2"
+}

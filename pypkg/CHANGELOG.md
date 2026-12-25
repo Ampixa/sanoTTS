@@ -1,5 +1,31 @@
 # sanotts changelog
 
+## 0.10.0 — 2026-12-25
+
+- **Twenty new clean studio ~110k nano voices (`voices-v6`)**, taking flagship nano coverage from **30 → 50 languages** (`52` flagship ~110k nano voices, `84` total registered voices, `~181–189 KB` gzipped each, `24 kHz`, streaming int8 front end + float16 harmonic-plus-noise DSP decoder):
+  - `af-nano` (`af-google-nano`, 110,143 params, CC-BY-SA-4.0, 3.33 UTMOS)
+  - `hu-nano` (`hu-anna-nano`, 110,143 params, CC0, 3.29 UTMOS)
+  - `lv-nano` (`lv-aivars-nano`, 109,630 params, CC0, 3.04 UTMOS)
+  - `sq-nano` (`sq-edon-nano`, 110,143 params, CC0, 3.04 UTMOS)
+  - `fi-nano` (`fi-harri-nano`, 110,143 params, CC0, 2.93 UTMOS)
+  - `ml-nano` (`ml-arjun-nano`, 110,143 params, CC-BY-4.0, 2.79 UTMOS)
+  - `th-nano` (`th-tsync2-nano`, 110,143 params, CC-BY-NC-SA-3.0, non-commercial, 2.77 UTMOS; install `pip install "sanotts[th]"`)
+  - `da-nano` (`da-talesyntese-nano`, 109,459 params, CC0, 2.77 UTMOS)
+  - `kn-nano` (`kn-google-nano`, 110,143 params, CC-BY-SA-4.0, 2.72 UTMOS)
+  - `gu-nano` (`gu-google-nano`, 110,143 params, CC-BY-SA-4.0, 2.71 UTMOS)
+  - `sl-nano` (`sl-artur-nano`, 109,630 params, CC-BY-4.0, 2.69 UTMOS)
+  - `si-nano` (`si-google-nano`, 110,143 params, CC-BY-SA-4.0, 2.67 UTMOS)
+  - `eu-nano` (`eu-antton-nano`, 110,143 params, CC-BY-4.0, 2.65 UTMOS)
+  - `bg-nano` (`bg-dimitar-nano`, 110,143 params, CC0, 2.57 UTMOS)
+  - `ca-nano` (`ca-ona-nano`, 110,143 params, CC-BY-SA-3.0, 2.51 UTMOS)
+  - `et-nano` (`et-news-nano`, 110,143 params, CC-BY, 2.50 UTMOS)
+  - `kk-nano` (`kk-issai-nano`, 108,091 params, CC-BY-4.0, 2.45 UTMOS)
+  - `sw-nano` (`sw-lanfrica-nano`, 110,143 params, CC-BY-4.0, 2.44 UTMOS)
+  - `no-nano` (`no-talesyntese-nano`, 110,143 params, CC0, 2.28 UTMOS)
+  - `sk-nano` (`sk-lili-nano`, 110,143 params, CC0, 1.99 UTMOS)
+- **Optional `th` extra**: added `pip install "sanotts[th]"` (`piper-tts>=1.8` + `tltk`) for `th-nano`.
+- **Browser / `sanotts-web 0.7.0`**: added lazy eSpeak dictionary alias mapping (`nb → no`, `ltg → lv`, `hyw → hy`) in `web/nano_piper_voice.js` and 19 new on-demand eSpeak dicts in `web/g2p-lazy/espeak/` so all 19 new eSpeak studio voices (`afrikaans-nano`, `hungarian-nano`, `latvian-nano`, `albanian-nano`, `finnish-nano`, `malayalam-nano`, `danish-nano`, `kannada-nano`, `gujarati-nano`, `slovenian-nano`, `sinhala-nano`, `basque-nano`, `bulgarian-nano`, `catalan-nano`, `estonian-nano`, `kazakh-nano`, `swahili-nano`, `norwegian-nano`, `slovak-nano`) run live in the browser (**47 languages / 49 Piper ~110k nano voices** + `heart-nano` 104k + `en-hfc-26k`, 100k-class only).
+
 ## 0.9.0 — 2026-12-25
 
 - **Thirteen new clean studio ~110k nano voices (`voices-v5`)**, taking flagship nano coverage from **17 → 30 languages** (`32` nano voices, `64` total registered voices, `~181–189 KB` gzipped each, `24 kHz`, streaming int8 front end + float16 harmonic-plus-noise DSP decoder):

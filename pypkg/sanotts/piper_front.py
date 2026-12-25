@@ -198,7 +198,10 @@ class PiperFront:
                 try:
                     from piper.phonemize_thai import ThaiPhonemizer  # noqa: PLC0415
                 except ImportError as exc:
-                    raise FrontendError(f"Thai Piper voices need piper-tts>=1.8 and tltk; {PIPER_INSTALL_HINT}") from exc
+                    raise FrontendError(
+                        'Thai Piper voices need piper-tts>=1.8 and tltk: '
+                        'install with `pip install "sanotts[th]"`'
+                    ) from exc
                 self._phonemizer = ThaiPhonemizer()
             phoneme_sentences = self._phonemizer.phonemize(clean)
         else:

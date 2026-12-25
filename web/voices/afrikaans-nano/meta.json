@@ -1,0 +1,24 @@
+{
+  "key": "afrikaans-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 99216,
+  "front_sha256": "d86d3bb35e098a27ae9aca0ee5bd7de42b379162b77d7028077d8077029591d4",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 166,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "af"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "e83d5d1fa093ba5807a73000e30e113bb34dc4d68ab625fdb24a31eb5574c261",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "161d0675de6a2766c42b64de018dc03fe4893dde93ccf9fa6be268eaad2115de"
+}

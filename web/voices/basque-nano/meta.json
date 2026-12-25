@@ -1,0 +1,24 @@
+{
+  "key": "basque-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 99216,
+  "front_sha256": "d31ba156326cc63e06fcedf457b0c0232e04b8a7d8d2869ebaf65b46d641754b",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 166,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "eu"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "e83d5d1fa093ba5807a73000e30e113bb34dc4d68ab625fdb24a31eb5574c261",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "c204a4190cd17ff693dc1b163c1d9765e255a1ba4fa8c8fa2427396b22f2f689"
+}
