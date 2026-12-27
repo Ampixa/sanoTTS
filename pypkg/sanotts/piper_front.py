@@ -20,6 +20,7 @@ import importlib.metadata
 import importlib.util
 import json
 import logging
+import re
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -81,8 +82,22 @@ class PiperFront:
             raise FrontendError(f"phoneme config not found: {config_path}")
         with config_path.open("r", encoding="utf-8") as handle:
             config: dict[str, Any] = json.load(handle)
+        if config.get("phoneme_type") == "mms" or ("vocab" in config and "bos_id" in config and "eos_id" in config):
+            self.phoneme_type = "mms"
+            self.espeak_voice = str(config.get("iso") or (config.get("espeak") or {}).get("voice") or "")
+            self.id_map = {}
+            self.vowel_clusters = []
+            self._mms_vocab: dict[str, int] = {str(k): int(v) for k, v in dict(config["vocab"]).items()}
+            self._mms_bos = int(config["bos_id"])
+            self._mms_eos = int(config["eos_id"])
+            self._mms_offset = int(config.get("id_offset", 1))
+            self._mms_is_uroman = bool(config.get("is_uroman", False))
+            self._mms_iso = self.espeak_voice.split("-")[0]
+            self._phonemizer: Any = None
+            self._tashkeel: Any = None
+            return
         self.phoneme_type = str(config.get("phoneme_type", "espeak"))
-        if self.phoneme_type not in ("espeak", "pinyin", "hebrew", "japanese", "thai"):
+        if self.phoneme_type not in ("espeak", "pinyin", "hebrew", "japanese", "thai", "lithuanian", "rules", "uroman"):
             raise FrontendError(f"{config_path}: unsupported phoneme_type {self.phoneme_type!r}")
         self.espeak_voice = str((config.get("espeak") or {}).get("voice") or "")
         if self.phoneme_type == "espeak" and not self.espeak_voice:
@@ -204,6 +219,111 @@ class PiperFront:
                     ) from exc
                 self._phonemizer = ThaiPhonemizer()
             phoneme_sentences = self._phonemizer.phonemize(clean)
+        elif self.phoneme_type == "lithuanian":
+            if self._phonemizer is None:
+                try:
+                    from piper_tts.phonemize_lithuanian import LithuanianPhonemizer  # noqa: PLC0415
+                except ImportError:
+                    try:
+                        from piper.phonemize_lithuanian import LithuanianPhonemizer  # noqa: PLC0415
+                    except ImportError as exc:
+                        raise FrontendError(
+                            'Lithuanian Piper voices need piper-tts>=1.9.2: '
+                            'upgrade with `pip install -U "sanotts[piper]"`'
+                        ) from exc
+                self._phonemizer = LithuanianPhonemizer()
+            phoneme_sentences = self._phonemizer.phonemize(clean)
+        elif self.phoneme_type == "rules":
+            if self._phonemizer is None:
+                try:
+                    from piper_tts.phonemize_rules import RulesPhonemizer  # noqa: PLC0415
+                except ImportError:
+                    try:
+                        from piper.phonemize_rules import RulesPhonemizer  # noqa: PLC0415
+                    except ImportError as exc:
+                        raise FrontendError(
+                            'Rule-based Piper voices need piper-tts>=1.9.2: '
+                            'upgrade with `pip install -U "sanotts[piper]"`'
+                        ) from exc
+                self._phonemizer = RulesPhonemizer(self.espeak_voice)
+            phoneme_sentences = self._phonemizer.phonemize(clean)
+        elif self.phoneme_type == "uroman":
+            if self._phonemizer is None:
+                try:
+                    import uroman as _uroman  # noqa: PLC0415
+                except ImportError as exc:
+                    raise FrontendError(
+                        'This voice uses uroman romanization: '
+                        'install the optional extra with `pip install "sanotts[uroman]"`'
+                    ) from exc
+                self._phonemizer = _uroman.Uroman()
+            parts = [p.strip() for p in re.split(r"(?<=[.?!।])\s+", clean) if p.strip()]
+            if not parts:
+                parts = [clean]
+            out_u: list[list[int]] = []
+            space_id = self.id_map.get(" ")
+            comma_id = self.id_map.get(",", space_id)
+            period_id = self.id_map.get(".", space_id)
+            for part in parts:
+                rom = self._phonemizer.romanize_string(part, lcode=self.espeak_voice or None).lower()
+                raw_toks = rom.split()
+                words: list[tuple[str, str]] = []
+                for rt in raw_toks:
+                    punc = ""
+                    if any(c in rt for c in ",;:—–"):
+                        punc = ","
+                    elif any(c in rt for c in ".?!।"):
+                        punc = "."
+                    w = re.sub(r"[^a-z']", "", rt)
+                    if w:
+                        words.append((w, punc))
+                if not words:
+                    continue
+                ids_u = [BOS_ID]
+                for wi, (w, punc) in enumerate(words):
+                    for ch in w:
+                        pid = self.id_map.get(ch)
+                        if pid is not None and pid != PAD_ID:
+                            ids_u.append(pid)
+                    if wi < len(words) - 1:
+                        sep = comma_id if punc == "," else (period_id if punc == "." else space_id)
+                        if sep is not None and sep != PAD_ID:
+                            ids_u.append(sep)
+                ids_u.append(EOS_ID)
+                if len(ids_u) > 2:
+                    out_u.append(ids_u)
+            if not out_u:
+                raise FrontendError(f"uroman produced no usable tokens for: {text!r}")
+            return out_u
+        elif self.phoneme_type == "mms":
+            parts = [p.strip() for p in re.split(r"(?<=[.?!।؟።။។])\s+|\n+", clean) if p.strip()]
+            if not parts:
+                parts = [clean]
+            if self._mms_is_uroman and self._phonemizer is None:
+                try:
+                    import uroman as _uroman  # noqa: PLC0415
+                except ImportError as exc:
+                    raise FrontendError(
+                        'This voice uses uroman romanization: '
+                        'install the optional extra with `pip install "sanotts[uroman]"`'
+                    ) from exc
+                self._phonemizer = _uroman.Uroman()
+            out_m: list[list[int]] = []
+            sp_key = " " if " " in self._mms_vocab else ("|" if "|" in self._mms_vocab else None)
+            for part in parts:
+                s = self._phonemizer.romanize_string(part, lcode=self._mms_iso or None).strip() if self._mms_is_uroman else part
+                ids_m = [self._mms_bos]
+                for ch in s.lower():
+                    if ch in self._mms_vocab:
+                        ids_m.append(self._mms_vocab[ch] + self._mms_offset)
+                    elif ch.isspace() and sp_key is not None:
+                        ids_m.append(self._mms_vocab[sp_key] + self._mms_offset)
+                ids_m.append(self._mms_eos)
+                if len(ids_m) > 2:
+                    out_m.append(ids_m)
+            if not out_m:
+                raise FrontendError(f"mms vocab produced no usable tokens for: {text!r}")
+            return out_m
         else:
             if self.espeak_voice == "ar":
                 try:

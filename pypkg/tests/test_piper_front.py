@@ -147,3 +147,24 @@ def test_require_piper_warns_on_an_old_piper(monkeypatch, caplog):
 @pytest.mark.parametrize("text,want", [("1.8.0", (1, 8, 0)), ("1.10.2rc1", (1, 10, 2)), ("2", (2,)), ("1.x", (1,))])
 def test_version_tuple(text, want):
     assert piper_front._version_tuple(text) == want
+
+def test_uroman_phonemizer_builds_ids_without_piper(tmp_path, monkeypatch):
+    vocab = ["_", "^", "$", " ", ",", "."] + [chr(c) for c in range(ord("a"), ord("z") + 1)] + ["'"]
+    cfg = tmp_path / "uroman.json"
+    cfg.write_text(json.dumps({
+        "phoneme_type": "uroman",
+        "espeak": {"voice": "pan"},
+        "phoneme_id_map": {ch: [i] for i, ch in enumerate(vocab)},
+    }), encoding="utf-8")
+    mod = types.ModuleType("uroman")
+    class FakeUroman:
+        def romanize_string(self, text, lcode=None):
+            assert lcode == "pan"
+            return "sat sri, akaal."
+    mod.Uroman = FakeUroman
+    monkeypatch.setitem(sys.modules, "uroman", mod)
+    f = piper_front.PiperFront(cfg)
+    sents = f.sentences("ਸਤ ਸ੍ਰੀ, ਅਕਾਲ।")
+    assert len(sents) == 1
+    assert sents[0][0] == 1 and sents[0][-1] == 2
+    assert 4 in sents[0]  # comma separator preserved

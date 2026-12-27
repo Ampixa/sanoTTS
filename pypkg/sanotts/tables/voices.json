@@ -964,6 +964,1451 @@
         "nano_q8_meta.h",
         "piper-phoneme-config.json"
       ]
+    },
+    "lt-nano": {
+      "package": "lt-reginute-nano",
+      "archive": "lt-reginute-nano-20261227",
+      "release": "voices-v7",
+      "language": "lt_LT",
+      "description": "Lithuanian (110,200 params, streaming DSP decoder, CC-BY-4.0)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 110200,
+      "size_bytes": 187876,
+      "sha256": "de024e490ef5586d7983405e185fbed68f1c732ca6dc803e4fcaef72d831f671",
+      "requires_extra": "piper",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "xh-nano": {
+      "package": "xh-google-nano",
+      "archive": "xh-google-nano-20261227",
+      "release": "voices-v7",
+      "language": "xh_ZA",
+      "description": "Xhosa (110,143 params, streaming DSP decoder, CC-BY-SA-4.0)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 110143,
+      "size_bytes": 188141,
+      "sha256": "a740e8adb3c066ea1a554f72dddd7447c3e2a9807265c83e9f4a8cb5afdf8c98",
+      "requires_extra": "piper",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "hy-nano": {
+      "package": "hy-gor-nano",
+      "archive": "hy-gor-nano-20261227",
+      "release": "voices-v7",
+      "language": "hy_AM",
+      "description": "Armenian (109,630 params, streaming DSP decoder, GPL-2.0)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 109630,
+      "size_bytes": 185944,
+      "sha256": "c36a001cf2f35c7cf4fdd9362844cff914f271b993f67c3860c2dfab1d022660",
+      "requires_extra": "piper",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "tt-nano": {
+      "package": "tt-issai-nano",
+      "archive": "tt-issai-nano-20261227",
+      "release": "voices-v7",
+      "language": "tt_RU",
+      "description": "Tatar (110,143 params, streaming DSP decoder, CC-BY-4.0)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 110143,
+      "size_bytes": 188079,
+      "sha256": "89f31d0f89a0220d8e3f85e977966126caf16b441797c6d2af41ecfb81623f71",
+      "requires_extra": "piper",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "is-nano": {
+      "package": "is-bui-nano",
+      "archive": "is-bui-nano-20261227",
+      "release": "voices-v7",
+      "language": "is_IS",
+      "description": "Icelandic (108,091 params, streaming DSP decoder, CC-BY-4.0)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 108091,
+      "size_bytes": 180236,
+      "sha256": "f67bbffb72610af70b97fb58c860bfca1b685ea9a62a8d4e8fd57161dc13c665",
+      "requires_extra": "piper",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "tn-nano": {
+      "package": "tn-google-nano",
+      "archive": "tn-google-nano-20261227",
+      "release": "voices-v7",
+      "language": "tn_ZA",
+      "description": "Tswana (110,143 params, streaming DSP decoder, CC-BY-SA-4.0)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 110143,
+      "size_bytes": 188113,
+      "sha256": "0bae6e8bdc76fb8e1fe35d727f5a71ea8b08c98e236dc75f5ed84689fe971e7b",
+      "requires_extra": "piper",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "st-nano": {
+      "package": "st-google-nano",
+      "archive": "st-google-nano-20261227",
+      "release": "voices-v7",
+      "language": "st_ZA",
+      "description": "Southern Sotho (110,143 params, streaming DSP decoder, CC-BY-SA-4.0)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 110143,
+      "size_bytes": 188090,
+      "sha256": "4bfd83dfe7ac30817ab74a8afcff6f7cb53cfb882cf5669953490e1ed09688d5",
+      "requires_extra": "piper",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "lb-nano": {
+      "package": "lb-marylux-nano",
+      "archive": "lb-marylux-nano-20261227",
+      "release": "voices-v7",
+      "language": "lb_LU",
+      "description": "Luxembourgish (110,143 params, streaming DSP decoder, CC-BY-NC-SA-4.0 (non-commercial))",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 110143,
+      "size_bytes": 188171,
+      "sha256": "5acbc43510a37131a336dc2c2fb7737d51765ab30ac8ffc4b0cedc6a177d5f25",
+      "requires_extra": "piper",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "ku-nano": {
+      "package": "ku-berfin-nano",
+      "archive": "ku-berfin-nano-20261227",
+      "release": "voices-v7",
+      "language": "ku_TR",
+      "description": "Kurdish (109,858 params, streaming DSP decoder, CC-BY-NC-4.0 (non-commercial))",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 109858,
+      "size_bytes": 186685,
+      "sha256": "eab794dc3d431846992a26eafd3c56c46a123e693bab6a1ec13bdcd49104dc98",
+      "requires_extra": "piper",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "cy-nano": {
+      "package": "cy-gwryw-nano",
+      "archive": "cy-gwryw-nano-20261227",
+      "release": "voices-v7",
+      "language": "cy_GB",
+      "description": "Welsh (109,630 params, streaming DSP decoder, CC0)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 109630,
+      "size_bytes": 185840,
+      "sha256": "eb98211f8d3969c33e67878ce84827eae45f3d6da1b212a7b7dae2cea7675b38",
+      "requires_extra": "piper",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "pa-nano": {
+      "package": "pa-rasa-nano",
+      "archive": "pa-rasa-nano-20261227",
+      "release": "voices-v7",
+      "language": "pa_IN",
+      "description": "Punjabi (102,562 params, streaming DSP decoder, CC-BY-4.0) (zero espeak-ng; install `pip install \"sanotts[uroman]\"`)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 102562,
+      "size_bytes": 158820,
+      "sha256": "caa76f96484e2a0258d761e270184b70d07657a84cc57972c0cf5a4eee538608",
+      "requires_extra": "uroman",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "doi-nano": {
+      "package": "doi-rasa-nano",
+      "archive": "doi-rasa-nano-20261227",
+      "release": "voices-v7",
+      "language": "doi_IN",
+      "description": "Dogri (102,562 params, streaming DSP decoder, CC-BY-4.0) (zero espeak-ng; install `pip install \"sanotts[uroman]\"`)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 102562,
+      "size_bytes": 158643,
+      "sha256": "5b20fae7a0a7ec6351affb5e75157c21429fef617bb56f818e954928b83c76e9",
+      "requires_extra": "uroman",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "sd-nano": {
+      "package": "sd-rasa-nano",
+      "archive": "sd-rasa-nano-20261227",
+      "release": "voices-v7",
+      "language": "sd_IN",
+      "description": "Sindhi (102,562 params, streaming DSP decoder, CC-BY-4.0) (zero espeak-ng; install `pip install \"sanotts[uroman]\"`)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 102562,
+      "size_bytes": 158758,
+      "sha256": "8ee949c729f8c3198066ec84f14e3124ec03ea8845379dfcf1b556c2699cede5",
+      "requires_extra": "uroman",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "sa-nano": {
+      "package": "sa-rasa-nano",
+      "archive": "sa-rasa-nano-20261227",
+      "release": "voices-v7",
+      "language": "sa_IN",
+      "description": "Sanskrit (102,562 params, streaming DSP decoder, CC-BY-4.0) (zero espeak-ng; install `pip install \"sanotts[uroman]\"`)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 102562,
+      "size_bytes": 158688,
+      "sha256": "e2c0b523758f99fceb8b80d7a1851cd07c629f489aa7b145e4b6746e8d1750db",
+      "requires_extra": "uroman",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "or-nano": {
+      "package": "or-rasa-nano",
+      "archive": "or-rasa-nano-20261227",
+      "release": "voices-v7",
+      "language": "or_IN",
+      "description": "Odia (102,562 params, streaming DSP decoder, CC-BY-4.0) (zero espeak-ng; install `pip install \"sanotts[uroman]\"`)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 102562,
+      "size_bytes": 158658,
+      "sha256": "bdb5b422f1e7c8724f2dc7f180840daf389980a01e36021cf38c6f459ff4b9f4",
+      "requires_extra": "uroman",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "as-nano": {
+      "package": "as-rasa-nano",
+      "archive": "as-rasa-nano-20261227",
+      "release": "voices-v7",
+      "language": "as_IN",
+      "description": "Assamese (102,562 params, streaming DSP decoder, CC-BY-4.0) (zero espeak-ng; install `pip install \"sanotts[uroman]\"`)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 102562,
+      "size_bytes": 158632,
+      "sha256": "7ab28ca5035521aa187b72eaa46b4377b95ce28e9ddf5bcb4acb9cddce49d279",
+      "requires_extra": "uroman",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "kok-nano": {
+      "package": "kok-rasa-nano",
+      "archive": "kok-rasa-nano-20261227",
+      "release": "voices-v7",
+      "language": "kok_IN",
+      "description": "Konkani (102,562 params, streaming DSP decoder, CC-BY-4.0) (zero espeak-ng; install `pip install \"sanotts[uroman]\"`)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 102562,
+      "size_bytes": 158787,
+      "sha256": "2380c19edfdda248249d6c053364d86e19a2a2cc6ef76747c65a37f604f5e2f4",
+      "requires_extra": "uroman",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "ks-nano": {
+      "package": "ks-rasa-nano",
+      "archive": "ks-rasa-nano-20261227",
+      "release": "voices-v7",
+      "language": "ks_IN",
+      "description": "Kashmiri (102,562 params, streaming DSP decoder, CC-BY-4.0) (zero espeak-ng; install `pip install \"sanotts[uroman]\"`)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 102562,
+      "size_bytes": 158748,
+      "sha256": "4259c306927e13dd1a18f3ab0f69240311be1e324fc7e4e9f837c7e174b6f96a",
+      "requires_extra": "uroman",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "mai-nano": {
+      "package": "mai-rasa-nano",
+      "archive": "mai-rasa-nano-20261227",
+      "release": "voices-v7",
+      "language": "mai_IN",
+      "description": "Maithili (102,562 params, streaming DSP decoder, CC-BY-4.0) (zero espeak-ng; install `pip install \"sanotts[uroman]\"`)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 102562,
+      "size_bytes": 158785,
+      "sha256": "4742217a1b592ea85b70985e38d26d1b6b9036fb18a86d307576e36b9c876a07",
+      "requires_extra": "uroman",
+      "hf_files": [
+        "README.md",
+        "dsp_decoder.npz",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "piper-phoneme-config.json"
+      ]
+    },
+    "ms-nano": {
+      "package": "mms-zlm-nano",
+      "archive": "mms-zlm-nano-20261227",
+      "release": "voices-v7",
+      "language": "ms_MY",
+      "description": "Malay (164,651 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164651,
+      "size_bytes": 172790,
+      "sha256": "54ce2fd8af5bbb62fdddc0ad4a41d99c90dc25ab7068a95f318a87e3518b26c6",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "tl-nano": {
+      "package": "mms-tgl-nano",
+      "archive": "mms-tgl-nano-20261227",
+      "release": "voices-v7",
+      "language": "tl_PH",
+      "description": "Tagalog (165,317 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165317,
+      "size_bytes": 173331,
+      "sha256": "6f114b40a4550b03f03304a7f72a0ced23570aa6c7bb59742f2038c1704dd3a2",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "jv-nano": {
+      "package": "mms-jav-nano",
+      "archive": "mms-jav-nano-20261227",
+      "release": "voices-v7",
+      "language": "jv_ID",
+      "description": "Javanese (164,059 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164059,
+      "size_bytes": 171102,
+      "sha256": "77e3be848cf20a2e6fd9fee31289553a9e3f4f465d863d003e321b7aa1f9ad1e",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "su-nano": {
+      "package": "mms-sun-nano",
+      "archive": "mms-sun-nano-20261227",
+      "release": "voices-v7",
+      "language": "su_ID",
+      "description": "Sundanese (164,873 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164873,
+      "size_bytes": 173019,
+      "sha256": "d04c67b0a21db7395feebf44f728bb445d59d1e79a212efc87b20c942d67845a",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ceb-nano": {
+      "package": "mms-ceb-nano",
+      "archive": "mms-ceb-nano-20261227",
+      "release": "voices-v7",
+      "language": "ceb_PH",
+      "description": "Cebuano (165,169 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165169,
+      "size_bytes": 173892,
+      "sha256": "33dd78c817be3c7bc25124d9b0c5c33ca3e08efc6c9e2ca0d93cfc9ee848429a",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "my-nano": {
+      "package": "mms-mya-nano",
+      "archive": "mms-mya-nano-20261227",
+      "release": "voices-v7",
+      "language": "my_MM",
+      "description": "Burmese (166,353 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 166353,
+      "size_bytes": 179284,
+      "sha256": "2909da14b9380404b084ab6020151a11072b833de1732c4d5171297e8c0eaf96",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "km-nano": {
+      "package": "mms-khm-nano",
+      "archive": "mms-khm-nano-20261227",
+      "release": "voices-v7",
+      "language": "km_KH",
+      "description": "Khmer (167,611 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 167611,
+      "size_bytes": 184502,
+      "sha256": "17acb594867b837e4e2ffdc5e4477f20b1453407da1c0a3a4993e7297126d222",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "lo-nano": {
+      "package": "mms-lao-nano",
+      "archive": "mms-lao-nano-20261227",
+      "release": "voices-v7",
+      "language": "lo_LA",
+      "description": "Lao (165,909 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165909,
+      "size_bytes": 177170,
+      "sha256": "c2ad6ca5eb7692da656dd812d65c38dd5c10d2f7882726aa8c7a5dd6ed08cdee",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "mn-nano": {
+      "package": "mms-mon-nano",
+      "archive": "mms-mon-nano-20261227",
+      "release": "voices-v7",
+      "language": "mn_MN",
+      "description": "Mongolian (166,871 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 166871,
+      "size_bytes": 181588,
+      "sha256": "d86e656be08b2792333115eab42a3baf630455d6cf78a68e16174a27ed476854",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "bo-nano": {
+      "package": "mms-bod-nano",
+      "archive": "mms-bod-nano-20261227",
+      "release": "voices-v7",
+      "language": "bo_CN",
+      "description": "Tibetan (166,575 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 166575,
+      "size_bytes": 179801,
+      "sha256": "c5d6623fbdc0d8b5838abf8d1a248f9e85df40e21178211d0a28513bc5c69d36",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "az-nano": {
+      "package": "mms-azj-script_latin-nano",
+      "archive": "mms-azj-script_latin-nano-20261227",
+      "release": "voices-v7",
+      "language": "az_AZ",
+      "description": "Azerbaijani (165,243 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165243,
+      "size_bytes": 175163,
+      "sha256": "f58d8586e267096a14bb2339df723ad2e5450eac74559949858822ecafe3f91f",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "tg-nano": {
+      "package": "mms-tgk-nano",
+      "archive": "mms-tgk-nano-20261227",
+      "release": "voices-v7",
+      "language": "tg_TJ",
+      "description": "Tajik (165,169 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165169,
+      "size_bytes": 174115,
+      "sha256": "f900f04e23cee3eb030d6c25abe9c2c8f346ecedff2daf842ac6653fbb5dc208",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ky-nano": {
+      "package": "mms-kir-nano",
+      "archive": "mms-kir-nano-20261227",
+      "release": "voices-v7",
+      "language": "ky_KG",
+      "description": "Kyrgyz (164,947 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164947,
+      "size_bytes": 173243,
+      "sha256": "c5f3f69a542483073c851256b2e79d759dfa7daee46cfe695837823d9c68ec73",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ba-nano": {
+      "package": "mms-bak-nano",
+      "archive": "mms-bak-nano-20261227",
+      "release": "voices-v7",
+      "language": "ba_RU",
+      "description": "Bashkir (165,613 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165613,
+      "size_bytes": 176391,
+      "sha256": "31e6b082d6513042ac6ed8214c10cfc72616ec11cea3cc1a33af47760f31ecc1",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "cv-nano": {
+      "package": "mms-chv-nano",
+      "archive": "mms-chv-nano-20261227",
+      "release": "voices-v7",
+      "language": "cv_RU",
+      "description": "Chuvash (165,021 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165021,
+      "size_bytes": 173943,
+      "sha256": "407152ae43938a9fa452efde889e656823c066db8ab28b4a44fc5c07d3b50822",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "am-nano": {
+      "package": "mms-amh-nano",
+      "archive": "mms-amh-nano-20261227",
+      "release": "voices-v7",
+      "language": "am_ET",
+      "description": "Amharic (164,207 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (install `pip install \"sanotts[uroman]\"`)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164207,
+      "size_bytes": 171140,
+      "sha256": "d22183204ace5cf2087976ac79dbf9af26986077b09695e140385777af62a572",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ],
+      "requires_extra": "uroman"
+    },
+    "yo-nano": {
+      "package": "mms-yor-nano",
+      "archive": "mms-yor-nano-20261227",
+      "release": "voices-v7",
+      "language": "yo_NG",
+      "description": "Yoruba (165,317 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165317,
+      "size_bytes": 174180,
+      "sha256": "904dd88bff541870f6c7019548c9314613c63801715187c0ec25a79962efac16",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ha-nano": {
+      "package": "mms-hau-nano",
+      "archive": "mms-hau-nano-20261227",
+      "release": "voices-v7",
+      "language": "ha_NG",
+      "description": "Hausa (164,651 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164651,
+      "size_bytes": 172908,
+      "sha256": "617841dc22c5218df9f0db70fc3f98389907ca3efab05e13d4dbfbd07027e895",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "so-nano": {
+      "package": "mms-som-nano",
+      "archive": "mms-som-nano-20261227",
+      "release": "voices-v7",
+      "language": "so_SO",
+      "description": "Somali (164,133 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164133,
+      "size_bytes": 170938,
+      "sha256": "33f862cf096e67314adbc442c11df3a0c3bec7b54b1ed12497acbbc7e26e632e",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "om-nano": {
+      "package": "mms-orm-nano",
+      "archive": "mms-orm-nano-20261227",
+      "release": "voices-v7",
+      "language": "om_ET",
+      "description": "Oromo (164,281 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164281,
+      "size_bytes": 171815,
+      "sha256": "22f7c207b9fb24f1b5fc7ff2d21a3b35a06abd12385b856b567d3f6015b9dae1",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "rw-nano": {
+      "package": "mms-kin-nano",
+      "archive": "mms-kin-nano-20261227",
+      "release": "voices-v7",
+      "language": "rw_RW",
+      "description": "Kinyarwanda (165,391 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165391,
+      "size_bytes": 175075,
+      "sha256": "57c28452c9f25f688d62fce31deafadc0ec6706652f989d98078f1fa8696af6d",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "rn-nano": {
+      "package": "mms-run-nano",
+      "archive": "mms-run-nano-20261227",
+      "release": "voices-v7",
+      "language": "rn_BI",
+      "description": "Kirundi (164,281 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164281,
+      "size_bytes": 171803,
+      "sha256": "d9063a7815a3e970acf0932f2ed37b06ad90e04f6b5233da2a3532e71d5419c3",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "mg-nano": {
+      "package": "mms-mlg-nano",
+      "archive": "mms-mlg-nano-20261227",
+      "release": "voices-v7",
+      "language": "mg_MG",
+      "description": "Malagasy (164,355 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164355,
+      "size_bytes": 171592,
+      "sha256": "3566c08a39ac68bb646f583847b35d15cb6a4eddbc4d23366226a04c8f08428d",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ny-nano": {
+      "package": "mms-nya-nano",
+      "archive": "mms-nya-nano-20261227",
+      "release": "voices-v7",
+      "language": "ny_MW",
+      "description": "Chichewa (165,021 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165021,
+      "size_bytes": 173194,
+      "sha256": "b6901f560f89d143c5da45fd37a6f4f41b155807248c130745eab35e6dd245a6",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "sn-nano": {
+      "package": "mms-sna-nano",
+      "archive": "mms-sna-nano-20261227",
+      "release": "voices-v7",
+      "language": "sn_ZW",
+      "description": "Shona (164,577 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164577,
+      "size_bytes": 172670,
+      "sha256": "970da1a36d77115f07e6bed88e9b6177aa31e5fdb0d8e34a46211df739121c1d",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "lg-nano": {
+      "package": "mms-lug-nano",
+      "archive": "mms-lug-nano-20261227",
+      "release": "voices-v7",
+      "language": "lg_UG",
+      "description": "Luganda (164,355 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164355,
+      "size_bytes": 171204,
+      "sha256": "e8a34eaac17fe0cea1b4a4d7a0e90c559e39939160322691c91fa650887baee9",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ts-nano": {
+      "package": "mms-tso-nano",
+      "archive": "mms-tso-nano-20261227",
+      "release": "voices-v7",
+      "language": "ts_ZA",
+      "description": "Tsonga (164,355 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164355,
+      "size_bytes": 171953,
+      "sha256": "07645151be6bb6abef6f930534f04aa936c73bf4720eeb1eea720b68efd88949",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ki-nano": {
+      "package": "mms-kik-nano",
+      "archive": "mms-kik-nano-20261227",
+      "release": "voices-v7",
+      "language": "ki_KE",
+      "description": "Kikuyu (164,873 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164873,
+      "size_bytes": 172956,
+      "sha256": "e212b6ea8d99998d0b1a4557170e1c139fd3aecacaffd7d1f97d87c25c5c95ed",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "bem-nano": {
+      "package": "mms-bem-nano",
+      "archive": "mms-bem-nano-20261227",
+      "release": "voices-v7",
+      "language": "bem_ZM",
+      "description": "Bemba (164,577 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164577,
+      "size_bytes": 171859,
+      "sha256": "3f3b6f9584d16cec962add76709eeabfd225aa91a9c4dae4cc60c11aec12f5d7",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ee-nano": {
+      "package": "mms-ewe-nano",
+      "archive": "mms-ewe-nano-20261227",
+      "release": "voices-v7",
+      "language": "ee_GH",
+      "description": "Ewe (165,909 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165909,
+      "size_bytes": 177663,
+      "sha256": "4fe4a6d2a76146913e26793dfe248996b1302c39cbac126af75cb286abbde7dc",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ak-nano": {
+      "package": "mms-aka-nano",
+      "archive": "mms-aka-nano-20261227",
+      "release": "voices-v7",
+      "language": "ak_GH",
+      "description": "Akan (164,355 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164355,
+      "size_bytes": 171563,
+      "sha256": "13f114238a004ed1b86017d2cb3ae9aa7c43f1c71c418320ee2e3d9420c11356",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "fon-nano": {
+      "package": "mms-fon-nano",
+      "archive": "mms-fon-nano-20261227",
+      "release": "voices-v7",
+      "language": "fon_BJ",
+      "description": "Fon (165,539 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165539,
+      "size_bytes": 176249,
+      "sha256": "b78916802807c56ff4322217e8d6a029799b9846c2a4cce4418bf16f8655dfb9",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "bm-nano": {
+      "package": "mms-bam-nano",
+      "archive": "mms-bam-nano-20261227",
+      "release": "voices-v7",
+      "language": "bm_ML",
+      "description": "Bambara (164,799 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164799,
+      "size_bytes": 172937,
+      "sha256": "1f9795fd6be2e93850c3971617aa259467ea12572462410a2b5c866b330f0b1f",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "dyu-nano": {
+      "package": "mms-dyu-nano",
+      "archive": "mms-dyu-nano-20261227",
+      "release": "voices-v7",
+      "language": "dyu_CI",
+      "description": "Dyula (164,503 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164503,
+      "size_bytes": 172087,
+      "sha256": "6a96e6d5afcef1e52eb20a94bd5e4db97bacd0720c45aa6e88283fdf3499615c",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "mos-nano": {
+      "package": "mms-mos-nano",
+      "archive": "mms-mos-nano-20261227",
+      "release": "voices-v7",
+      "language": "mos_BF",
+      "description": "Mossi (164,725 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164725,
+      "size_bytes": 172431,
+      "sha256": "b2fc609b734b665e835b563f82b19bfcd5c368f56be2e7730a081d72faf81e48",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ff-nano": {
+      "package": "mms-ful-nano",
+      "archive": "mms-ful-nano-20261227",
+      "release": "voices-v7",
+      "language": "ff_SN",
+      "description": "Fula (165,169 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165169,
+      "size_bytes": 174326,
+      "sha256": "5430be178e94e29e0f09c3dd62b9d5995c039e5abbc2013842d4b6f230cf883f",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ach-nano": {
+      "package": "mms-ach-nano",
+      "archive": "mms-ach-nano-20261227",
+      "release": "voices-v7",
+      "language": "ach_UG",
+      "description": "Acholi (164,207 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164207,
+      "size_bytes": 171688,
+      "sha256": "7cba4e0bc3d38f92369f83ae7d3a93e07ab84c27fc977121047b968d25f9b0a2",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "teo-nano": {
+      "package": "mms-teo-nano",
+      "archive": "mms-teo-nano-20261227",
+      "release": "voices-v7",
+      "language": "teo_UG",
+      "description": "Ateso (164,133 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164133,
+      "size_bytes": 170507,
+      "sha256": "52bbbc5055742432f1eb24a48baecd6f3baa71e57e91d58f343446a30811d147",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "sg-nano": {
+      "package": "mms-sag-nano",
+      "archive": "mms-sag-nano-20261227",
+      "release": "voices-v7",
+      "language": "sg_CF",
+      "description": "Sango (165,095 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165095,
+      "size_bytes": 174387,
+      "sha256": "700179ad69f20a75d02f54adf2e3b2278f0ee6d0a5b458773391b4b25e2daac8",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ht-nano": {
+      "package": "mms-hat-nano",
+      "archive": "mms-hat-nano-20261227",
+      "release": "voices-v7",
+      "language": "ht_HT",
+      "description": "Haitian Creole (164,503 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164503,
+      "size_bytes": 171679,
+      "sha256": "551a6d8bd07d7a4396e157c7aa72f8b7d6120d1c659fbd2518addc6a191c8360",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "gn-nano": {
+      "package": "mms-grn-nano",
+      "archive": "mms-grn-nano-20261227",
+      "release": "voices-v7",
+      "language": "gn_PY",
+      "description": "Guaraní (166,057 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 166057,
+      "size_bytes": 177486,
+      "sha256": "4c365efc46565346f69a07b681ff33c4fccff5c1719d33d3398cf9d75c253bad",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "quh-nano": {
+      "package": "mms-quh-nano",
+      "archive": "mms-quh-nano-20261227",
+      "release": "voices-v7",
+      "language": "quh_BO",
+      "description": "South Bolivian Quechua (165,317 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165317,
+      "size_bytes": 175135,
+      "sha256": "a7d1b8b62e26df48ef18d9227427f95db7ed89141e9e550330a481a02857fcb7",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "quy-nano": {
+      "package": "mms-quy-nano",
+      "archive": "mms-quy-nano-20261227",
+      "release": "voices-v7",
+      "language": "quy_PE",
+      "description": "Ayacucho Quechua (164,799 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164799,
+      "size_bytes": 172790,
+      "sha256": "eb7a19f43a1e11e64f1025d21ac56d1e74511e443908d7301114ae82b71ddbb9",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ay-nano": {
+      "package": "mms-ayr-nano",
+      "archive": "mms-ayr-nano-20261227",
+      "release": "voices-v7",
+      "language": "ay_BO",
+      "description": "Aymara (165,169 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165169,
+      "size_bytes": 173955,
+      "sha256": "ae20ad40345ec64c8e76d1677c874b7f2fa0c6413df853c210e6e6c6518c069d",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "tpi-nano": {
+      "package": "mms-tpi-nano",
+      "archive": "mms-tpi-nano-20261227",
+      "release": "voices-v7",
+      "language": "tpi_PG",
+      "description": "Tok Pisin (164,873 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164873,
+      "size_bytes": 173620,
+      "sha256": "afa536a578bebf6b950417844122c9bb2eb8e38441a0ab7c688c73550e4956ad",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "fj-nano": {
+      "package": "mms-fij-nano",
+      "archive": "mms-fij-nano-20261227",
+      "release": "voices-v7",
+      "language": "fj_FJ",
+      "description": "Fijian (164,799 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164799,
+      "size_bytes": 173405,
+      "sha256": "2d4393286aba8d4ad9c468113a420a6d40a7e2791cf7eee16ae103532603ebe4",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "sm-nano": {
+      "package": "mms-smo-nano",
+      "archive": "mms-smo-nano-20261227",
+      "release": "voices-v7",
+      "language": "sm_WS",
+      "description": "Samoan (164,059 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164059,
+      "size_bytes": 169815,
+      "sha256": "afbfe54486baba3dad88b8b661cf3c684762d97fa9c96e4773d370d478b59f39",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ilo-nano": {
+      "package": "mms-ilo-nano",
+      "archive": "mms-ilo-nano-20261227",
+      "release": "voices-v7",
+      "language": "ilo_PH",
+      "description": "Ilocano (165,169 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165169,
+      "size_bytes": 174239,
+      "sha256": "be4819014b8f9761f873dcc031e4f2baf2b0ae811144658a93b1de61002e20f3",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "war-nano": {
+      "package": "mms-war-nano",
+      "archive": "mms-war-nano-20261227",
+      "release": "voices-v7",
+      "language": "war_PH",
+      "description": "Waray (165,243 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165243,
+      "size_bytes": 174312,
+      "sha256": "e7d6baf2260e4ffe72b0cbc0fa13c8b4e9f54cdb76bc71420bf5285f2bd52610",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "bcl-nano": {
+      "package": "mms-bcl-nano",
+      "archive": "mms-bcl-nano-20261227",
+      "release": "voices-v7",
+      "language": "bcl_PH",
+      "description": "Central Bikol (164,429 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164429,
+      "size_bytes": 171775,
+      "sha256": "02c6afb6cc4535e036acd8e2c140e0e5d2765d13a65abe46e3912a2659c33963",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "hil-nano": {
+      "package": "mms-hil-nano",
+      "archive": "mms-hil-nano-20261227",
+      "release": "voices-v7",
+      "language": "hil_PH",
+      "description": "Hiligaynon (165,243 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165243,
+      "size_bytes": 174656,
+      "sha256": "927efc8c49d0650f74871a26c6a1a925cb0ca1947e2320bcddbde9ec18b239a5",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "min-nano": {
+      "package": "mms-min-nano",
+      "archive": "mms-min-nano-20261227",
+      "release": "voices-v7",
+      "language": "min_ID",
+      "description": "Minangkabau (164,725 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164725,
+      "size_bytes": 172630,
+      "sha256": "c6bf1a0af75d7eadc44613c955d00285665d83c4ef515f81390efff54f2df421",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ace-nano": {
+      "package": "mms-ace-nano",
+      "archive": "mms-ace-nano-20261227",
+      "release": "voices-v7",
+      "language": "ace_ID",
+      "description": "Acehnese (165,243 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 165243,
+      "size_bytes": 175298,
+      "sha256": "e45cad5249d8a41bf7265ff5cd51c88e684f6644f825c6c4e3e933029185805e",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "ban-nano": {
+      "package": "mms-ban-nano",
+      "archive": "mms-ban-nano-20261227",
+      "release": "voices-v7",
+      "language": "ban_ID",
+      "description": "Balinese (163,985 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 163985,
+      "size_bytes": 170513,
+      "sha256": "45e3f052c3b3c6ddfce3665667ffc6c4500e2b3e6ee5a5757f44e4388d2abd99",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
+    },
+    "mad-nano": {
+      "package": "mms-mad-nano",
+      "archive": "mms-mad-nano-20261227",
+      "release": "voices-v7",
+      "language": "mad_ID",
+      "description": "Madurese (164,651 front params + shared universal DSP vocoder, MMS CC-BY-NC-4.0 non-commercial) (pure numpy, zero espeak-ng)",
+      "runtime": "nano",
+      "sample_rate": 24000,
+      "parameters": 164651,
+      "size_bytes": 173160,
+      "sha256": "a6b84b0eef67a95abb3a2759102d85511b7bc01e5ac5d6f9dd9562eb269856b7",
+      "hf_files": [
+        "README.md",
+        "front_q8.bin",
+        "meta.json",
+        "nano_q8_meta.h",
+        "vocab.json"
+      ]
     }
   },
   "_comment_nano": "Voices with \"runtime\": \"nano\" run through sanotts.nano / sanotts.nano_dsp (24 kHz, streaming).",

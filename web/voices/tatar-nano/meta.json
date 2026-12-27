@@ -1,0 +1,24 @@
+{
+  "key": "tatar-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 99216,
+  "front_sha256": "3914d6ac12eaaabcc8bf6672ca03cd26852105d8282624af2ec761835a7ea4f1",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 166,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "tt"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "1d35aaa94f62f52fffb8baa9117c3ca74e078c3a8960c40febfbd65dc4d9ddfd",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "2985cd1ba77b662201a35db25499d95082d1194426d7f12ac97ec5c8d6cec883"
+}

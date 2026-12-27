@@ -51,7 +51,7 @@ async function checked(bytes, name, size, sha) {
  *   tashkeel  optional TashkeelDiacritizer for Arabic (espeak_voice === "ar")
  *   zhG2P     optional ZhG2P lexicon frontend for Chinese pinyin voices (phoneme_type === "pinyin")
  */
-export async function loadPiperNanoVoice({ meta, readFile, g2p = null, tashkeel = null, zhG2P = null, readEspeakDict = null }) {
+export async function loadPiperNanoVoice({ meta, readFile, g2p = null, tashkeel = null, zhG2P = null, readEspeakDict = null, readSharedFile = null }) {
   if (!isPiperNanoMeta(meta)) throw new Error('nano voice: meta.json is not a piper-espeak voice with a dsp_decoder');
   for (const k of ['front', 'offsets_header', 'dsp_decoder']) {
     if (typeof meta[k] !== 'string') throw new Error(`nano voice: meta.json lacks "${k}"`);
@@ -62,7 +62,7 @@ export async function loadPiperNanoVoice({ meta, readFile, g2p = null, tashkeel 
   const [front, header, dsp, cfg] = await Promise.all([
     readFile(meta.front).then((b) => checked(b, meta.front, meta.front_bytes, meta.front_sha256)),
     readFile(meta.offsets_header).then((b) => checked(b, meta.offsets_header, undefined, meta.offsets_header_sha256)),
-    readFile(meta.dsp_decoder).then((b) => checked(b, meta.dsp_decoder, meta.dsp_decoder_bytes, meta.dsp_decoder_sha256)),
+    (meta.shared_vocoder && typeof readSharedFile === 'function' ? readSharedFile(meta.shared_vocoder, meta.dsp_decoder) : readFile(meta.dsp_decoder)).then((b) => checked(b, meta.dsp_decoder, meta.dsp_decoder_bytes, meta.dsp_decoder_sha256)),
     readFile(meta.frontend.phoneme_config),
   ]);
   const offsets = parse_meta_header(new TextDecoder().decode(header));
@@ -77,11 +77,34 @@ export async function loadPiperNanoVoice({ meta, readFile, g2p = null, tashkeel 
   const config = JSON.parse(new TextDecoder().decode(cfg));
   const sampleRate = meta.sample_rate || 24000;
   const isPinyin = config.phoneme_type === 'pinyin';
+  const isMms = config.phoneme_type === 'mms' || (config.vocab && config.bos_id !== undefined && config.eos_id !== undefined);
 
   let sentences;
   let dispose = () => {};
 
-  if (isPinyin) {
+  if (isMms) {
+    if (config.is_uroman) throw new Error('nano voice: uroman MMS voices are not yet supported in browser');
+    const vocab = config.vocab || {};
+    const bosId = Number(config.bos_id), eosId = Number(config.eos_id), offset = Number(config.id_offset ?? 1);
+    const spKey = Object.prototype.hasOwnProperty.call(vocab, ' ') ? ' ' : (Object.prototype.hasOwnProperty.call(vocab, '|') ? '|' : null);
+    sentences = (text) => {
+      const clean = String(text).trim();
+      if (!clean) throw new Error('text is empty');
+      const parts = clean.split(/(?<=[.?!।؟።။។])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
+      const out = [];
+      for (const part of (parts.length ? parts : [clean])) {
+        const ids = [bosId];
+        for (const ch of part.toLowerCase()) {
+          if (Object.prototype.hasOwnProperty.call(vocab, ch)) ids.push(vocab[ch] + offset);
+          else if (/\s/.test(ch) && spKey !== null) ids.push(vocab[spKey] + offset);
+        }
+        ids.push(eosId);
+        if (ids.length > 2) out.push(ids);
+      }
+      if (!out.length) throw new Error(`nano voice: mms vocab produced no usable ids for ${JSON.stringify(text)}`);
+      return out;
+    };
+  } else if (isPinyin) {
     if (!zhG2P || typeof zhG2P.textToIds !== 'function') {
       throw new Error('nano voice: a zhG2P lexicon frontend is required for pinyin voices');
     }

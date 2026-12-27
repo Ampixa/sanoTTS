@@ -148,7 +148,7 @@ class Synthesizer:
                 # extra; refuse here, with the install command, rather than on the first synthesize() call.
                 from . import piper_front  # noqa: PLC0415
                 self._piper_front = piper_front.PiperFront(self.pack.directory / str(fe["phoneme_config"]))
-                if self._piper_front.phoneme_type != "pinyin":
+                if self._piper_front.phoneme_type not in ("pinyin", "uroman", "mms"):
                     piper_front.require_piper(f"voice {self.pack.name!r}")
                 self._vocabulary = None
             else:

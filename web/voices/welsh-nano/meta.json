@@ -1,0 +1,24 @@
+{
+  "key": "welsh-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 97168,
+  "front_sha256": "260c6eb1bc49eb24247687ed87ff1dc6d118b3a6197ea0f69fbf80072e6970ef",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 157,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "cy"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "6cb8a261225f773f9e8a59bb92b1df448f0276654f933021ecc4c6e5a3b10000",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "a8f9f8c5acd53375d2c1f569269b67e57a25b6167a0c5bbb960e65f5bb02b3be"
+}

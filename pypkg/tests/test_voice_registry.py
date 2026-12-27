@@ -205,3 +205,101 @@ def test_v6_nano_voices_are_registered():
         assert e["language"] == lang and e["runtime"] == "nano" and e["release"] == "voices-v6", name
         assert e.get("requires_extra") == extra and e["sample_rate"] == 24000, name
         assert 100_000 < e["parameters"] < 120_000 and 175_000 < e["size_bytes"] < 230_000, name
+
+NANO_V7 = {
+    "lt-nano": ("lt_LT", "piper"),
+    "xh-nano": ("xh_ZA", "piper"),
+    "hy-nano": ("hy_AM", "piper"),
+    "tt-nano": ("tt_RU", "piper"),
+    "is-nano": ("is_IS", "piper"),
+    "tn-nano": ("tn_ZA", "piper"),
+    "st-nano": ("st_ZA", "piper"),
+    "lb-nano": ("lb_LU", "piper"),
+    "ku-nano": ("ku_TR", "piper"),
+    "cy-nano": ("cy_GB", "piper"),
+    "pa-nano": ("pa_IN", "uroman"),
+    "doi-nano": ("doi_IN", "uroman"),
+    "sd-nano": ("sd_IN", "uroman"),
+    "sa-nano": ("sa_IN", "uroman"),
+    "or-nano": ("or_IN", "uroman"),
+    "as-nano": ("as_IN", "uroman"),
+    "kok-nano": ("kok_IN", "uroman"),
+    "ks-nano": ("ks_IN", "uroman"),
+    "mai-nano": ("mai_IN", "uroman"),
+}
+
+
+def test_v7_nano_voices_are_registered():
+    voices = _voices()
+    for name, (lang, extra) in NANO_V7.items():
+        e = voices[name]
+        assert e["language"] == lang and e["runtime"] == "nano" and e["release"] == "voices-v7", name
+        assert e.get("requires_extra") == extra and e["sample_rate"] == 24000, name
+        assert 100_000 < e["parameters"] < 120_000 and 140_000 < e["size_bytes"] < 230_000, name
+
+NANO_V7_MMS = {
+    "ms-nano": ("ms_MY", None),
+    "tl-nano": ("tl_PH", None),
+    "jv-nano": ("jv_ID", None),
+    "su-nano": ("su_ID", None),
+    "ceb-nano": ("ceb_PH", None),
+    "my-nano": ("my_MM", None),
+    "km-nano": ("km_KH", None),
+    "lo-nano": ("lo_LA", None),
+    "mn-nano": ("mn_MN", None),
+    "bo-nano": ("bo_CN", None),
+    "az-nano": ("az_AZ", None),
+    "tg-nano": ("tg_TJ", None),
+    "ky-nano": ("ky_KG", None),
+    "ba-nano": ("ba_RU", None),
+    "cv-nano": ("cv_RU", None),
+    "am-nano": ("am_ET", 'uroman'),
+    "yo-nano": ("yo_NG", None),
+    "ha-nano": ("ha_NG", None),
+    "so-nano": ("so_SO", None),
+    "om-nano": ("om_ET", None),
+    "rw-nano": ("rw_RW", None),
+    "rn-nano": ("rn_BI", None),
+    "mg-nano": ("mg_MG", None),
+    "ny-nano": ("ny_MW", None),
+    "sn-nano": ("sn_ZW", None),
+    "lg-nano": ("lg_UG", None),
+    "ts-nano": ("ts_ZA", None),
+    "ki-nano": ("ki_KE", None),
+    "bem-nano": ("bem_ZM", None),
+    "ee-nano": ("ee_GH", None),
+    "ak-nano": ("ak_GH", None),
+    "fon-nano": ("fon_BJ", None),
+    "bm-nano": ("bm_ML", None),
+    "dyu-nano": ("dyu_CI", None),
+    "mos-nano": ("mos_BF", None),
+    "ff-nano": ("ff_SN", None),
+    "ach-nano": ("ach_UG", None),
+    "teo-nano": ("teo_UG", None),
+    "sg-nano": ("sg_CF", None),
+    "ht-nano": ("ht_HT", None),
+    "gn-nano": ("gn_PY", None),
+    "quh-nano": ("quh_BO", None),
+    "quy-nano": ("quy_PE", None),
+    "ay-nano": ("ay_BO", None),
+    "tpi-nano": ("tpi_PG", None),
+    "fj-nano": ("fj_FJ", None),
+    "sm-nano": ("sm_WS", None),
+    "ilo-nano": ("ilo_PH", None),
+    "war-nano": ("war_PH", None),
+    "bcl-nano": ("bcl_PH", None),
+    "hil-nano": ("hil_PH", None),
+    "min-nano": ("min_ID", None),
+    "ace-nano": ("ace_ID", None),
+    "ban-nano": ("ban_ID", None),
+    "mad-nano": ("mad_ID", None),
+}
+
+
+def test_v7_mms_voices_are_registered():
+    voices = _voices()
+    for name, (lang, extra) in NANO_V7_MMS.items():
+        e = voices[name]
+        assert e["language"] == lang and e["runtime"] == "nano" and e["release"] == "voices-v7", name
+        assert e.get("requires_extra") == extra and e["sample_rate"] == 24000, name
+        assert 140_000 < e["parameters"] < 170_000 and 130_000 < e["size_bytes"] < 210_000, name

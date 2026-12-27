@@ -1,5 +1,35 @@
 # sanotts changelog
 
+## 0.11.0 — 2026-12-27
+
+- **Nineteen new clean studio ~102k–110k nano voices (`voices-v7`)**, taking flagship studio coverage from **50 → 69 languages** (`71` flagship ~102k–110k nano voices, `103` total registered voices, `24 kHz`, streaming int8 front end + float16 harmonic-plus-noise DSP decoder):
+  - `lt-nano` (`lt-reginute-nano`, 110,200 params, CC-BY-4.0, 2.89 UTMOS vs 3.64 teacher)
+  - `xh-nano` (`xh-google-nano`, 110,143 params, CC-BY-SA-4.0, 2.78 UTMOS vs 3.34 teacher)
+  - `hy-nano` (`hy-gor-nano`, 109,630 params, GPL-2.0, 2.74 UTMOS vs 3.24 teacher)
+  - `tt-nano` (`tt-issai-nano`, 110,143 params, CC-BY-4.0, 2.72 UTMOS vs 3.73 teacher)
+  - `is-nano` (`is-bui-nano`, 108,091 params, CC-BY-4.0, 2.70 UTMOS vs 3.45 teacher)
+  - `tn-nano` (`tn-google-nano`, 110,143 params, CC-BY-SA-4.0, 2.45 UTMOS vs 2.98 teacher)
+  - `st-nano` (`st-google-nano`, 110,143 params, CC-BY-SA-4.0, 2.43 UTMOS vs 3.14 teacher)
+  - `lb-nano` (`lb-marylux-nano`, 110,143 params, CC-BY-NC-SA-4.0, non-commercial, 2.41 UTMOS vs 3.32 teacher)
+  - `ku-nano` (`ku-berfin-nano`, 109,858 params, CC-BY-NC-4.0, non-commercial, 2.19 UTMOS vs 2.58 teacher)
+  - `cy-nano` (`cy-gwryw-nano`, 109,630 params, CC0, 2.16 UTMOS vs 3.18 teacher)
+  - `pa-nano` (`pa-rasa-nano`, 102,562 params, CC-BY-4.0, 2.65 UTMOS vs 3.87 human; zero espeak-ng, install `pip install "sanotts[uroman]"`)
+  - `doi-nano` (`doi-rasa-nano`, 102,562 params, CC-BY-4.0, 2.61 UTMOS vs 3.81 human; zero espeak-ng, install `pip install "sanotts[uroman]"`)
+  - `sd-nano` (`sd-rasa-nano`, 102,562 params, CC-BY-4.0, 2.52 UTMOS vs 3.85 human; zero espeak-ng, install `pip install "sanotts[uroman]"`)
+  - `sa-nano` (`sa-rasa-nano`, 102,562 params, CC-BY-4.0, 2.37 UTMOS vs 3.59 human; zero espeak-ng, install `pip install "sanotts[uroman]"`)
+  - `or-nano` (`or-rasa-nano`, 102,562 params, CC-BY-4.0, 2.33 UTMOS vs 3.51 human; zero espeak-ng, install `pip install "sanotts[uroman]"`)
+  - `as-nano` (`as-rasa-nano`, 102,562 params, CC-BY-4.0, 2.31 UTMOS vs 3.94 human; zero espeak-ng, install `pip install "sanotts[uroman]"`)
+  - `kok-nano` (`kok-rasa-nano`, 102,562 params, CC-BY-4.0, 2.30 UTMOS vs 3.34 human; zero espeak-ng, install `pip install "sanotts[uroman]"`)
+  - `ks-nano` (`ks-rasa-nano`, 102,562 params, CC-BY-4.0, 2.27 UTMOS vs 3.66 human; zero espeak-ng, install `pip install "sanotts[uroman]"`)
+  - `mai-nano` (`mai-rasa-nano`, 102,562 params, CC-BY-4.0, 2.00 UTMOS vs 2.93 human; zero espeak-ng, install `pip install "sanotts[uroman]"`)
+- **New G2P frontends in `PiperFront`**:
+  - Added Piper 1.9 `lithuanian` (`lt-nano`) and `rules` (`st-nano`, `tn-nano`, `xh-nano`) phonemizers (`sanotts[piper]` now targets `piper-tts>=1.9.2,<2`).
+  - Added pure-Python **`uroman`** frontend (`pip install "sanotts[uroman]"`) for the 9 new `CC-BY-4.0` studio Indian voices trained directly from 48 kHz AI4Bharat Rasa recordings (`pa`, `doi`, `sd`, `sa`, `or`, `as`, `kok`, `ks`, `mai`) — **zero `espeak-ng` and zero GPL runtime dependency**, only `102,562` params (`~169 KB`) each.
+- **Fifty-five MMS-only long-tail languages (`voices-v7`, `CC-BY-NC-4.0`, zero `espeak-ng`)** sharing ONE `761 KB` universal harmonic-plus-noise DSP vocoder (`universal-mms-s128`, 382,738 params, cached once across all languages), taking total coverage from **50 → 124 languages (`158` registered voices in Python & Home Assistant, `107` languages live in the browser)**:
+  - Pure NumPy (zero optional extras in Python, zero WASM in browser!) for 54 languages + `sanotts[uroman]` for Amharic (`am-nano`): `ms-nano` (Malay), `tl-nano` (Tagalog), `jv-nano` (Javanese), `su-nano` (Sundanese), `ceb-nano` (Cebuano), `my-nano` (Burmese), `km-nano` (Khmer), `lo-nano` (Lao), `mn-nano` (Mongolian), `bo-nano` (Tibetan), `az-nano` (Azerbaijani), `tg-nano` (Tajik), `ky-nano` (Kyrgyz), `ba-nano` (Bashkir), `cv-nano` (Chuvash), `am-nano` (Amharic), `yo-nano` (Yoruba), `ha-nano` (Hausa), `so-nano` (Somali), `om-nano` (Oromo), `rw-nano` (Kinyarwanda), `rn-nano` (Kirundi), `mg-nano` (Malagasy), `ny-nano` (Chichewa), `sn-nano` (Shona), `lg-nano` (Luganda), `ts-nano` (Tsonga), `ki-nano` (Kikuyu), `bem-nano` (Bemba), `ee-nano` (Ewe), `ak-nano` (Akan), `fon-nano` (Fon), `bm-nano` (Bambara), `dyu-nano` (Dyula), `mos-nano` (Mossi), `ff-nano` (Fula), `ach-nano` (Acholi), `teo-nano` (Ateso), `sg-nano` (Sango), `ht-nano` (Haitian Creole), `gn-nano` (Guaraní), `quh-nano` (South Bolivian Quechua), `quy-nano` (Ayacucho Quechua), `ay-nano` (Aymara), `tpi-nano` (Tok Pisin), `fj-nano` (Fijian), `sm-nano` (Samoan), `ilo-nano` (Ilocano), `war-nano` (Waray), `bcl-nano` (Central Bikol), `hil-nano` (Hiligaynon), `min-nano` (Minangkabau), `ace-nano` (Acehnese), `ban-nano` (Balinese), `mad-nano` (Madurese).
+- **Shared universal vocoder support**: `sanotts.voicepack`, `web/nano_piper_voice.js`, `sanotts-web 0.8.0`, and Playground now auto-fetch and SHA-256-verify `shared_vocoder` (`universal-mms-s128`) once across all MMS voices.
+- **Browser / `sanotts-web 0.8.0`**: added 6 new studio eSpeak voices (`armenian-nano`, `tatar-nano`, `icelandic-nano`, `luxembourgish-nano`, `kurdish-nano`, `welsh-nano`) PLUS 54 zero-WASM MMS long-tail voices — taking live browser coverage from **47 → 107 languages (`109` nano voices + `heart-nano` 104k + `en-hfc-26k`, zero `trellis`)**.
+
 ## 0.10.0 — 2026-12-25
 
 - **Twenty new clean studio ~110k nano voices (`voices-v6`)**, taking flagship nano coverage from **30 → 50 languages** (`52` flagship ~110k nano voices, `84` total registered voices, `~181–189 KB` gzipped each, `24 kHz`, streaming int8 front end + float16 harmonic-plus-noise DSP decoder):

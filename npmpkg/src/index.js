@@ -263,6 +263,66 @@ export const KNOWN_VOICES = Object.freeze([
   { key: 'swahili-nano', label: 'Swahili (nano)', language: 'Swahili', flag: '🇨🇩' },
   { key: 'norwegian-nano', label: 'Norwegian (nano)', language: 'Norwegian', flag: '🇳🇴' },
   { key: 'slovak-nano', label: 'Slovak (nano)', language: 'Slovak', flag: '🇸🇰' },
+  { key: 'armenian-nano', label: 'Armenian (nano)', language: 'Armenian', flag: '🇦🇲' },
+  { key: 'tatar-nano', label: 'Tatar (nano)', language: 'Tatar', flag: '🇷🇺' },
+  { key: 'icelandic-nano', label: 'Icelandic (nano)', language: 'Icelandic', flag: '🇮🇸' },
+  { key: 'luxembourgish-nano', label: 'Luxembourgish (nano)', language: 'Luxembourgish', flag: '🇱🇺' },
+  { key: 'kurdish-nano', label: 'Kurdish (nano)', language: 'Kurdish', flag: '🇹🇷' },
+  { key: 'welsh-nano', label: 'Welsh (nano)', language: 'Welsh', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿' },
+  { key: 'malay-nano', label: 'Malay (nano)', language: 'Malay', flag: '🇲🇾' },
+  { key: 'tagalog-nano', label: 'Tagalog (nano)', language: 'Tagalog', flag: '🇵🇭' },
+  { key: 'javanese-nano', label: 'Javanese (nano)', language: 'Javanese', flag: '🇮🇩' },
+  { key: 'sundanese-nano', label: 'Sundanese (nano)', language: 'Sundanese', flag: '🇮🇩' },
+  { key: 'cebuano-nano', label: 'Cebuano (nano)', language: 'Cebuano', flag: '🇵🇭' },
+  { key: 'burmese-nano', label: 'Burmese (nano)', language: 'Burmese', flag: '🇲🇲' },
+  { key: 'khmer-nano', label: 'Khmer (nano)', language: 'Khmer', flag: '🇰🇭' },
+  { key: 'lao-nano', label: 'Lao (nano)', language: 'Lao', flag: '🇱🇦' },
+  { key: 'mongolian-nano', label: 'Mongolian (nano)', language: 'Mongolian', flag: '🇲🇳' },
+  { key: 'tibetan-nano', label: 'Tibetan (nano)', language: 'Tibetan', flag: '🏔️' },
+  { key: 'azerbaijani-nano', label: 'Azerbaijani (nano)', language: 'Azerbaijani', flag: '🇦🇿' },
+  { key: 'tajik-nano', label: 'Tajik (nano)', language: 'Tajik', flag: '🇹🇯' },
+  { key: 'kyrgyz-nano', label: 'Kyrgyz (nano)', language: 'Kyrgyz', flag: '🇰🇬' },
+  { key: 'bashkir-nano', label: 'Bashkir (nano)', language: 'Bashkir', flag: '🇷🇺' },
+  { key: 'chuvash-nano', label: 'Chuvash (nano)', language: 'Chuvash', flag: '🇷🇺' },
+  { key: 'yoruba-nano', label: 'Yoruba (nano)', language: 'Yoruba', flag: '🇳🇬' },
+  { key: 'hausa-nano', label: 'Hausa (nano)', language: 'Hausa', flag: '🇳🇬' },
+  { key: 'somali-nano', label: 'Somali (nano)', language: 'Somali', flag: '🇸🇴' },
+  { key: 'oromo-nano', label: 'Oromo (nano)', language: 'Oromo', flag: '🇪🇹' },
+  { key: 'kinyarwanda-nano', label: 'Kinyarwanda (nano)', language: 'Kinyarwanda', flag: '🇷🇼' },
+  { key: 'kirundi-nano', label: 'Kirundi (nano)', language: 'Kirundi', flag: '🇧🇮' },
+  { key: 'malagasy-nano', label: 'Malagasy (nano)', language: 'Malagasy', flag: '🇲🇬' },
+  { key: 'chichewa-nano', label: 'Chichewa (nano)', language: 'Chichewa', flag: '🇲🇼' },
+  { key: 'shona-nano', label: 'Shona (nano)', language: 'Shona', flag: '🇿🇼' },
+  { key: 'luganda-nano', label: 'Luganda (nano)', language: 'Luganda', flag: '🇺🇬' },
+  { key: 'tsonga-nano', label: 'Tsonga (nano)', language: 'Tsonga', flag: '🇿🇦' },
+  { key: 'kikuyu-nano', label: 'Kikuyu (nano)', language: 'Kikuyu', flag: '🇰🇪' },
+  { key: 'bemba-nano', label: 'Bemba (nano)', language: 'Bemba', flag: '🇿🇲' },
+  { key: 'ewe-nano', label: 'Ewe (nano)', language: 'Ewe', flag: '🇬🇭' },
+  { key: 'akan-nano', label: 'Akan (nano)', language: 'Akan', flag: '🇬🇭' },
+  { key: 'fon-nano', label: 'Fon (nano)', language: 'Fon', flag: '🇧🇯' },
+  { key: 'bambara-nano', label: 'Bambara (nano)', language: 'Bambara', flag: '🇲🇱' },
+  { key: 'dyula-nano', label: 'Dyula (nano)', language: 'Dyula', flag: '🇨🇮' },
+  { key: 'mossi-nano', label: 'Mossi (nano)', language: 'Mossi', flag: '🇧🇫' },
+  { key: 'fula-nano', label: 'Fula (nano)', language: 'Fula', flag: '🇸🇳' },
+  { key: 'acholi-nano', label: 'Acholi (nano)', language: 'Acholi', flag: '🇺🇬' },
+  { key: 'ateso-nano', label: 'Ateso (nano)', language: 'Ateso', flag: '🇺🇬' },
+  { key: 'sango-nano', label: 'Sango (nano)', language: 'Sango', flag: '🇨🇫' },
+  { key: 'haitian-nano', label: 'Haitian Creole (nano)', language: 'Haitian Creole', flag: '🇭🇹' },
+  { key: 'guarani-nano', label: 'Guaraní (nano)', language: 'Guaraní', flag: '🇵🇾' },
+  { key: 'quechua-bo-nano', label: 'South Bolivian Quechua (nano)', language: 'South Bolivian Quechua', flag: '🇧🇴' },
+  { key: 'quechua-pe-nano', label: 'Ayacucho Quechua (nano)', language: 'Ayacucho Quechua', flag: '🇵🇪' },
+  { key: 'aymara-nano', label: 'Aymara (nano)', language: 'Aymara', flag: '🇧🇴' },
+  { key: 'tokpisin-nano', label: 'Tok Pisin (nano)', language: 'Tok Pisin', flag: '🇵🇬' },
+  { key: 'fijian-nano', label: 'Fijian (nano)', language: 'Fijian', flag: '🇫🇯' },
+  { key: 'samoan-nano', label: 'Samoan (nano)', language: 'Samoan', flag: '🇼🇸' },
+  { key: 'ilocano-nano', label: 'Ilocano (nano)', language: 'Ilocano', flag: '🇵🇭' },
+  { key: 'waray-nano', label: 'Waray (nano)', language: 'Waray', flag: '🇵🇭' },
+  { key: 'bikol-nano', label: 'Central Bikol (nano)', language: 'Central Bikol', flag: '🇵🇭' },
+  { key: 'hiligaynon-nano', label: 'Hiligaynon (nano)', language: 'Hiligaynon', flag: '🇵🇭' },
+  { key: 'minangkabau-nano', label: 'Minangkabau (nano)', language: 'Minangkabau', flag: '🇮🇩' },
+  { key: 'acehnese-nano', label: 'Acehnese (nano)', language: 'Acehnese', flag: '🇮🇩' },
+  { key: 'balinese-nano', label: 'Balinese (nano)', language: 'Balinese', flag: '🇮🇩' },
+  { key: 'madurese-nano', label: 'Madurese (nano)', language: 'Madurese', flag: '🇮🇩' },
   { key: 'en-hfc-26k', label: 'hfc 26k (tiny)', language: 'English', flag: '🇺🇸' },
 ]);
 
@@ -417,9 +477,23 @@ export class SanoTTS {
         // JavaScript (nano_piper_voice.js): Piper 1.8 ids -> int8 front -> harmonic-plus-noise decoder.
         if (isPiperNanoMeta(meta)) {
           const ev = meta.frontend && meta.frontend.espeak_voice;
+          const ptype = meta.frontend && meta.frontend.phoneme_type;
+          const readSharedFile = (pkg, name) => {
+            const skey = `${pkg}/${name}`;
+            if (!this._sharedCache) this._sharedCache = new Map();
+            if (!this._sharedCache.has(skey)) {
+              const sharedDir = dir.replace(/[^/]+\/$/, `${pkg}/`);
+              this._sharedCache.set(skey, fetchBytes(sharedDir + name));
+            }
+            return this._sharedCache.get(skey);
+          };
+          if (ptype === 'mms') {
+            const voice = await loadPiperNanoVoice({ meta, readSharedFile, readFile: (name) => fetchBytes(dir + name) });
+            return { meta, voice };
+          }
           if (ev === 'zh') {
             const zhG2P = await this._loadZhG2P();
-            const voice = await loadPiperNanoVoice({ meta, zhG2P, readFile: (name) => fetchBytes(dir + name) });
+            const voice = await loadPiperNanoVoice({ meta, zhG2P, readSharedFile, readFile: (name) => fetchBytes(dir + name) });
             return { meta, voice };
           }
           const [g2p, tashkeel] = await Promise.all([
@@ -427,7 +501,7 @@ export class SanoTTS {
             ev === 'ar' ? this._loadTashkeel() : null,
           ]);
           const readEspeakDict = (name) => fetchBytes(joinUrl(this._assetBase, 'g2p-lazy/espeak/' + name));
-          const voice = await loadPiperNanoVoice({ meta, g2p, tashkeel, readEspeakDict, readFile: (name) => fetchBytes(dir + name) });
+          const voice = await loadPiperNanoVoice({ meta, g2p, tashkeel, readEspeakDict, readSharedFile, readFile: (name) => fetchBytes(dir + name) });
           return { meta, voice };
         }
         // A tiny voice (meta.json runtime "tiny"): the same Piper 1.8 ids -> one 53 KB float16 network that

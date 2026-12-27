@@ -1,0 +1,12 @@
+{
+  "key": "universal-mms-s128",
+  "runtime": "snt_nano_vocoder",
+  "weights": "float16 harmonic-plus-noise DSP decoder (dim=128, blocks=5)",
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 779628,
+  "dsp_decoder_sha256": "5e492bc00f8268365e10cec092abe26a99cfefe96987b9920e53d6c39675ae9c",
+  "params": 382738,
+  "sample_rate": 24000,
+  "hop": 256,
+  "mel_channels": 100
+}

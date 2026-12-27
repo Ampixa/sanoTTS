@@ -1,0 +1,24 @@
+{
+  "key": "kurdish-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, float16 DSP decoder weights",
+  "front": "front_q8.bin",
+  "front_bytes": 98080,
+  "front_sha256": "72f6870667b75af8975acbabfb183f77454e386bd1318d1931535e0e00dfc116",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 161,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "piper-phoneme-config.json",
+    "espeak_voice": "ku"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "455b882f873204ffdf8faacb8f1f8a0d4d5c789cc1ea19cbdbbd4cf009febd2c",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "dsp_decoder_bytes": 104164,
+  "dsp_decoder_sha256": "d6590ba84683eb3ca9a04c3cc8ce0e00085b4c68b9145f4a22b5195cf8bbaa76"
+}

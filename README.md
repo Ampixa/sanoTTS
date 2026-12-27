@@ -33,13 +33,20 @@ in the browser via WASM and JavaScript.
     Thai (`th-nano`, non-commercial Vaja tsync2), Danish (`da-nano`), Kannada (`kn-nano`),
     Gujarati (`gu-nano`), Slovenian (`sl-nano`), Sinhala (`si-nano`), Basque (`eu-nano`),
     Bulgarian (`bg-nano`), Catalan (`ca-nano`), Estonian (`et-nano`), Kazakh (`kk-nano`),
-    Swahili (`sw-nano`), Norwegian (`no-nano`), and Slovak (`sk-nano`)
+    Swahili (`sw-nano`), Norwegian (`no-nano`), Slovak (`sk-nano`), Lithuanian (`lt-nano`),
+    Xhosa (`xh-nano`), Armenian (`hy-nano`), Tatar (`tt-nano`), Icelandic (`is-nano`),
+    Tswana (`tn-nano`), Southern Sotho (`st-nano`), Luxembourgish (`lb-nano`, non-commercial),
+    Kurdish (`ku-nano`, non-commercial), Welsh (`cy-nano`), plus 9 `CC-BY-4.0` studio Indian
+    voices trained from 48 kHz AI4Bharat Rasa recordings (`102k` params, zero `espeak-ng`,
+    `sanotts[uroman]`): Punjabi (`pa-nano`), Dogri (`doi-nano`), Sindhi (`sd-nano`),
+    Sanskrit (`sa-nano`), Odia (`or-nano`), Assamese (`as-nano`), Konkani (`kok-nano`),
+    Kashmiri (`ks-nano`), and Maithili (`mai-nano`)
   - **heart** upgraded to **888k parameters** (3.44 MB, streaming
     harmonic-plus-noise decoder, UTMOS 4.05, WER 2.83%); the previous 2.27M
     voice stays available as `heart-2p27m`
   - **heart-nano** at **104k parameters** (int8 front end + float16
     harmonic-plus-noise decoder, streaming)
-- **50 languages** (`52` flagship ~110k nano voices, `84` voice entries) in `pip install sanotts` & Hugging Face, and **47 languages** (`49` Piper ~110k nano voices + `heart-nano` 104k + `en-hfc-26k`) live in the browser demo & Playground
+- **124 languages** (**69 clean studio languages** + **55 zero-eSpeak MMS long-tail languages** sharing one `761 KB` universal DSP vocoder; `158` voice entries total) in `pip install sanotts` & Hugging Face, and **107 languages** (`109` nano voices + `heart-nano` 104k + `en-hfc-26k`) live in the browser demo & Playground
 - open source, **GPL-3.0** (MIT core Python runtime); **for commercial use or
   licensing inquiries, please contact Ampixa Labs (ashish@ampixa.com / https://ampixa.com)**
 
@@ -116,7 +123,8 @@ CLI + library; voices download on first use:
 
 ```bash
 pip install sanotts                  # pure numpy, MIT (heart, heart-nano, amy, kristin, hfc, vi, id, zh)
-pip install "sanotts[piper]"         # adds the ~110k nano voices across 49 languages (zh-nano works without extras; ja-nano uses sanotts[ja], th-nano uses sanotts[th])
+pip install "sanotts[piper]"         # adds the ~110k Piper nano voices across 59 languages (zh-nano works without extras; ja-nano uses sanotts[ja], th-nano uses sanotts[th])
+pip install "sanotts[uroman]"        # adds the 9 CC-BY-4.0 studio Indian voices (102k, zero espeak-ng: pa, doi, sd, sa, or, as, kok, ks, mai)
 pip install "sanotts[espeak]"        # adds espeak-ng for the classic European/Arabic piperlite voices
 
 sanotts say "Hello from an 888k voice." --voice heart -o hello.wav
@@ -139,7 +147,7 @@ They are fetched from
 [huggingface.co/ampixa/sanoTTS](https://huggingface.co/ampixa/sanoTTS) into
 `~/.cache/sanotts/`, and fall back to the GitHub
 [voices-v1](https://github.com/Ampixa/sanoTTS/releases/tag/voices-v1) through
-[voices-v6](https://github.com/Ampixa/sanoTTS/releases/tag/voices-v6) releases
+[voices-v7](https://github.com/Ampixa/sanoTTS/releases/tag/voices-v7) releases
 if Hugging Face cannot be reached. Set `SANOTTS_VOICE_SOURCE=hf` or `=github`
 to pin one host. Pure numpy inference, no torch, no onnxruntime.
 

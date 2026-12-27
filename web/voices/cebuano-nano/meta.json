@@ -1,0 +1,26 @@
+{
+  "key": "cebuano-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, shared float16 universal DSP vocoder",
+  "front": "front_q8.bin",
+  "front_bytes": 183776,
+  "front_sha256": "2889a6d4f6a10f1b9ff304f7dc7ae33b1e5edc3b57f701d1fb0b3a50d9c203dc",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 45,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "vocab.json",
+    "phoneme_type": "mms",
+    "espeak_voice": "ceb"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "fd2e98e69f8888e9995ac6a8b352e22d20f17fc38506361356819c784130ef34",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "shared_vocoder": "universal-mms-s128",
+  "dsp_decoder_bytes": 779628,
+  "dsp_decoder_sha256": "5e492bc00f8268365e10cec092abe26a99cfefe96987b9920e53d6c39675ae9c"
+}

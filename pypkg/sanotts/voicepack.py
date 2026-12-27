@@ -222,7 +222,7 @@ def _load_tiny_directory(name: str, directory: Path, meta: dict[str, Any]) -> Ti
     return TinyVoicePack(name=name, directory=directory, meta=meta, model=data)
 
 
-def _load_nano_directory(name: str, directory: Path) -> NanoVoicePack | TinyVoicePack:
+def _load_nano_directory(name: str, directory: Path, cache_dir: Path | None = None) -> NanoVoicePack | TinyVoicePack:
     meta_path = directory / "meta.json"
     if not meta_path.is_file():
         raise VoicePackError(f"{directory}: missing meta.json")
@@ -291,6 +291,21 @@ def _load_nano_directory(name: str, directory: Path) -> NanoVoicePack | TinyVoic
     dsp_name = meta.get("dsp_decoder")
     if dsp_name:
         dsp_path = directory / dsp_name
+        shared_pkg = meta.get("shared_vocoder")
+        if not dsp_path.is_file() and shared_pkg:
+            # Look in sibling directory first (supports --voice-dir offline), then cache_dir (auto-downloading if needed)
+            sib = directory.parent / str(shared_pkg) / dsp_name
+            if sib.is_file():
+                dsp_path = sib
+            else:
+                resolved_cache = cache_dir if cache_dir is not None else DEFAULT_CACHE_DIR
+                shared_dir = _download_shared_package(
+                    str(shared_pkg),
+                    release=str(meta.get("shared_vocoder_release", "voices-v7")),
+                    archive=str(meta.get("shared_vocoder_archive", shared_pkg)),
+                    cache_dir=resolved_cache,
+                )
+                dsp_path = shared_dir / dsp_name
         if not dsp_path.is_file():
             raise VoicePackError(f"{directory}: meta.json names dsp_decoder {dsp_name} but the file is missing")
         dsp = dsp_path.read_bytes()
@@ -438,6 +453,33 @@ def _fetch_from_github(entry: dict[str, Any], package_name: str, dest_dir: Path)
         archive.extractall(dest_dir)  # noqa: S202 - paths validated above
 
 
+
+def _download_shared_package(package_name: str, *, release: str, archive: str, cache_dir: Path) -> Path:
+    dest_dir = cache_dir / package_name
+    if (dest_dir / "dsp_decoder.npz").is_file() or (dest_dir / "meta.json").is_file():
+        return dest_dir
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    pinned = os.environ.get(VOICE_SOURCE_ENV, "").strip().lower()
+    if pinned not in ("", "hf", "huggingface", "github"):
+        raise VoicePackError(f"{VOICE_SOURCE_ENV}={pinned!r} is not recognised; use 'hf' or 'github'")
+    entry = {"release": release, "archive": archive}
+    sources: list[tuple[str, Any]] = []
+    if pinned in ("", "hf", "huggingface"):
+        sources.append((f"Hugging Face ({HF_REPO})", lambda: _fetch_from_hf(package_name, dest_dir)))
+    if pinned in ("", "github"):
+        sources.append(("GitHub releases", lambda: _fetch_from_github(entry, package_name, dest_dir)))
+    failures: list[str] = []
+    for label, fetch in sources:
+        logger.info("sanotts: downloading shared vocoder %r from %s", package_name, label)
+        try:
+            fetch()
+        except (OSError, urllib.error.URLError, VoicePackError, ValueError) as exc:
+            failures.append(f"{label}: {exc}")
+            continue
+        return dest_dir
+    raise VoicePackError(f"could not download shared vocoder {package_name!r} ({'; '.join(failures)})")
+
+
 def _download_and_extract(voice: str, cache_dir: Path) -> Path:
     entry = _registry_entry(voice)
     package_name = str(entry["package"])
@@ -499,8 +541,9 @@ def load_voice(
         if not directory.is_dir():
             raise VoicePackError(f"--voice-dir {directory} is not a directory")
         name = voice or directory.name
+        resolved_cache = Path(cache_dir).expanduser() if cache_dir else DEFAULT_CACHE_DIR
         if (directory / "meta.json").is_file() and not (directory / "manifest.json").is_file():
-            return _load_nano_directory(name, directory)
+            return _load_nano_directory(name, directory, cache_dir=resolved_cache)
         return _load_from_directory(name, directory)
 
     if not voice:
@@ -508,5 +551,5 @@ def load_voice(
     resolved_cache_dir = Path(cache_dir).expanduser() if cache_dir else DEFAULT_CACHE_DIR
     directory = _download_and_extract(voice, resolved_cache_dir)
     if voice_runtime(voice) in ("nano", "tiny"):
-        return _load_nano_directory(voice, directory)
+        return _load_nano_directory(voice, directory, cache_dir=resolved_cache_dir)
     return _load_from_directory(voice, directory)
