@@ -267,7 +267,7 @@ export const KNOWN_VOICES = Object.freeze([
   { key: 'tatar-nano', label: 'Tatar (nano)', language: 'Tatar', flag: '🇷🇺' },
   { key: 'icelandic-nano', label: 'Icelandic (nano)', language: 'Icelandic', flag: '🇮🇸' },
   { key: 'luxembourgish-nano', label: 'Luxembourgish (nano)', language: 'Luxembourgish', flag: '🇱🇺' },
-  { key: 'kurdish-nano', label: 'Kurdish (nano)', language: 'Kurdish', flag: '🇹🇷' },
+  { key: 'kurdish-nano', label: 'Kurdish (nano)', language: 'Kurdish', flag: '☀️' },
   { key: 'welsh-nano', label: 'Welsh (nano)', language: 'Welsh', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿' },
   { key: 'malay-nano', label: 'Malay (nano)', language: 'Malay', flag: '🇲🇾' },
   { key: 'tagalog-nano', label: 'Tagalog (nano)', language: 'Tagalog', flag: '🇵🇭' },

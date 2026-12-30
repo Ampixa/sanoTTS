@@ -734,7 +734,7 @@
         <td class="lt-samp"><button class="samp" data-voice="luxembourgish-nano" title="synthesize a sentence of Luxembourgish live, right now (110k nano voice)">&#9654; 110k nano</button><span class="sampnote"></span></td>
       </tr>
       <tr>
-        <td class="lt-lang">Kurdish 🇹🇷</td>
+        <td class="lt-lang">Kurdish <svg class="ku-flag" viewBox="0 0 24 16" width="18" height="12" role="img" aria-label="Kurdistan flag" style="display:inline-block;vertical-align:-0.12em;border-radius:2px;box-shadow:0 0 0 0.5px rgba(0,0,0,.2)"><rect width="24" height="5.34" fill="#ED2024"/><rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/><rect y="10.66" width="24" height="5.34" fill="#278E43"/><polygon points="12.00,4.30 12.28,6.17 13.09,4.46 12.80,6.33 14.08,4.94 13.26,6.64 14.89,5.69 13.60,7.08 15.44,6.65 13.80,7.59 15.69,7.72 13.84,8.14 15.61,8.82 13.72,8.68 15.20,9.85 13.45,9.15 14.52,10.71 13.04,9.53 13.61,11.33 12.55,9.77 12.55,11.66 12.00,9.85 11.45,11.66 11.45,9.77 10.39,11.33 10.96,9.53 9.48,10.71 10.55,9.15 8.80,9.85 10.28,8.68 8.39,8.82 10.16,8.14 8.31,7.72 10.20,7.59 8.56,6.65 10.40,7.08 9.11,5.69 10.74,6.64 9.92,4.94 11.20,6.33 10.91,4.46 11.72,6.17" fill="#FEBD11"/></svg></td>
         <td class="lt-m none" data-h="WER">&mdash;</td>
         <td class="lt-samp"><button class="samp" data-voice="kurdish-nano" title="synthesize a sentence of Kurdish live, right now (110k nano voice)">&#9654; 110k nano</button><span class="sampnote"></span></td>
       </tr>
@@ -2745,7 +2745,7 @@ const VOICES = [
   {key:"tatar-nano", group:"tatar", label:"Tatar", params:"110k", exact:110143, flag:"\ud83c\uddf7\ud83c\uddfa", live:true, emj:"\ud83d\udc06", metaRuntime:true},
   {key:"icelandic-nano", group:"icelandic", label:"Icelandic", params:"108k", exact:108091, flag:"\ud83c\uddee\ud83c\uddf8", live:true, emj:"\ud83d\udc27", metaRuntime:true},
   {key:"luxembourgish-nano", group:"luxembourgish", label:"Luxembourgish", params:"110k", exact:110143, flag:"\ud83c\uddf1\ud83c\uddfa", live:true, emj:"\ud83e\udd81", metaRuntime:true},
-  {key:"kurdish-nano", group:"kurdish", label:"Kurdish", params:"110k", exact:109858, flag:"\ud83c\uddf9\ud83c\uddf7", live:true, emj:"\ud83e\udd85", metaRuntime:true},
+  {key:"kurdish-nano", group:"kurdish", label:"Kurdish", params:"110k", exact:109858, flag:"\u2600\ufe0f", live:true, emj:"\ud83e\udd85", metaRuntime:true},
   {key:"welsh-nano", group:"welsh", label:"Welsh", params:"110k", exact:109630, flag:"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc77\udb40\udc6c\udb40\udc73\udb40\udc7f", live:true, emj:"\ud83d\udc09", metaRuntime:true},
   {key:"malay-nano", group:"malay", label:"Malay", params:"165k", exact:164651, flag:"\ud83c\uddf2\ud83c\uddfe", live:true, emj:"\ud83d\udc2f", metaRuntime:true},
   {key:"tagalog-nano", group:"tagalog", label:"Tagalog", params:"165k", exact:165317, flag:"\ud83c\uddf5\ud83c\udded", live:true, emj:"\ud83e\udd85", metaRuntime:true},
@@ -3578,7 +3578,11 @@ function renderMascots() {
     }
     const nm = document.createElement("span");
     nm.className = "name";
-    nm.textContent = head.flag + " " + head.label;
+    if (head.group === "kurdish") {
+      nm.innerHTML = '<svg class="ku-flag" viewBox="0 0 24 16" width="18" height="12" role="img" aria-label="Kurdistan flag" style="display:inline-block;vertical-align:-0.12em;border-radius:2px;box-shadow:0 0 0 0.5px rgba(0,0,0,.2)"><rect width="24" height="5.34" fill="#ED2024"/><rect y="5.33" width="24" height="5.34" fill="#FFFFFF"/><rect y="10.66" width="24" height="5.34" fill="#278E43"/><polygon points="12.00,4.30 12.28,6.17 13.09,4.46 12.80,6.33 14.08,4.94 13.26,6.64 14.89,5.69 13.60,7.08 15.44,6.65 13.80,7.59 15.69,7.72 13.84,8.14 15.61,8.82 13.72,8.68 15.20,9.85 13.45,9.15 14.52,10.71 13.04,9.53 13.61,11.33 12.55,9.77 12.55,11.66 12.00,9.85 11.45,11.66 11.45,9.77 10.39,11.33 10.96,9.53 9.48,10.71 10.55,9.15 8.80,9.85 10.28,8.68 8.39,8.82 10.16,8.14 8.31,7.72 10.20,7.59 8.56,6.65 10.40,7.08 9.11,5.69 10.74,6.64 9.92,4.94 11.20,6.33 10.91,4.46 11.72,6.17" fill="#FEBD11"/></svg> ' + head.label;
+    } else {
+      nm.textContent = head.flag + " " + head.label;
+    }
     art.appendChild(nm);
     // The whole tile selects the voice (it is drawn as one card, so every part of it must answer a
     // click); it keeps the size already chosen for this language. The art stays a <button> so the tile
