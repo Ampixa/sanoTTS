@@ -1,0 +1,26 @@
+{
+  "key": "mms-crk-syllabics-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, shared float16 universal DSP vocoder",
+  "front": "front_q8.bin",
+  "front_bytes": 195024,
+  "front_sha256": "2e32156f9780cccea9d544a7b143c3f72d0f7cbf6f1b56a14ac1ef57702a2aca",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 83,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "vocab.json",
+    "phoneme_type": "mms",
+    "espeak_voice": "crk"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "91dbe90203b2b6d6fc31ebabd2a5bcf316399d6225088b84c1e8d49d7462a32c",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "shared_vocoder": "universal-mms-s128",
+  "dsp_decoder_bytes": 779628,
+  "dsp_decoder_sha256": "5e492bc00f8268365e10cec092abe26a99cfefe96987b9920e53d6c39675ae9c"
+}

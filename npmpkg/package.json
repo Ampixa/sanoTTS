@@ -1,7 +1,7 @@
 {
   "name": "sanotts-web",
-  "version": "0.8.0",
-  "description": "Browser-native neural text-to-speech, WebAssembly and JavaScript, no server. Includes 109 tiny nano voices across 107 languages (53 clean studio eSpeak/pinyin languages + 54 zero-WASM MMS long-tail languages sharing a 761 KB universal DSP vocoder) plus en-hfc-26k (26,435 params, 53 KB). Weights stream from Hugging Face. Live at https://ampixa.com/sanotts/",
+  "version": "0.9.0",
+  "description": "Browser-native neural text-to-speech, WebAssembly and JavaScript, no server. Includes 396 tiny nano voices across 380 unique ISO-639-3 languages (53 clean studio eSpeak/pinyin languages + 341 zero-WASM MMS long-tail voices sharing a 761 KB universal DSP vocoder) plus en-hfc-26k (26,435 params, 53 KB). Weights stream from Hugging Face. Live at https://ampixa.com/sanotts/",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "main": "./dist/index.js",

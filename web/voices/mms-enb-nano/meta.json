@@ -1,0 +1,26 @@
+{
+  "key": "mms-enb-nano",
+  "runtime": "snt_nano-dsp",
+  "weights": "int8 front, shared float16 universal DSP vocoder",
+  "front": "front_q8.bin",
+  "front_bytes": 180816,
+  "front_sha256": "5878ddedb487ad587636da5217fcc664ce9c071a3125d2a2de6514a216cdf189",
+  "sample_rate": 24000,
+  "hop": 256,
+  "n_fft": 1024,
+  "mel_channels": 100,
+  "vocab_size": 35,
+  "frontend": {
+    "type": "piper-espeak",
+    "phoneme_config": "vocab.json",
+    "phoneme_type": "mms",
+    "espeak_voice": "enb"
+  },
+  "offsets_header": "nano_q8_meta.h",
+  "offsets_header_sha256": "fb534e58df766277870e45c51aec76ff14c14e43db3755a27215f19d6f80e947",
+  "local_features": true,
+  "dsp_decoder": "dsp_decoder.npz",
+  "shared_vocoder": "universal-mms-s128",
+  "dsp_decoder_bytes": 779628,
+  "dsp_decoder_sha256": "5e492bc00f8268365e10cec092abe26a99cfefe96987b9920e53d6c39675ae9c"
+}

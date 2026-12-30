@@ -16,6 +16,9 @@ in the browser via WASM and JavaScript.
 - runs right in your browser — **WebAssembly & JavaScript**, no server
 - **~215 KB to 8.7 MB** per voice depending on architecture and precision — ~215 KB
   for the ~110k nano voices, 3.44 MB for `heart` (888k), ~3 MB fp16, 5.5-8.7 MB fp32
+- **new (2026-12-30, `sanotts 0.12.0` & `sanotts-web 0.9.0`, `voices-v8`): 401 unique ISO-639-3 languages (449 voices)!**
+  - **72 clean studio languages** (including **all 22 official Indian languages** via Piper + AI4Bharat Rasa `CC-BY-4.0` studio speech) + **329 zero-eSpeak MMS long-tail languages** (343 script/dialect varieties, `CC-BY-NC-4.0` non-commercial) sharing one `761 KB` universal DSP vocoder (`~180 KB` per language).
+  - **380 languages run 100% client-side in your browser** (zero server, zero GPU) at [ampixa.com/playground/](https://ampixa.com/playground/) and [ampixa.com/sanotts/](https://ampixa.com/sanotts/).
 - **new (2026-12-23, `sanotts 0.8.0` & `sanotts-web 0.5.0`):**
   - **nineteen ~105k–110k-parameter nano voices** (~193–218 KB each, 24 kHz, streaming,
     harmonic-plus-noise decoder) across **all 17 flagship languages**: English (`amy-nano`,

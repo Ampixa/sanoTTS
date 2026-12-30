@@ -1,5 +1,14 @@
 # sanotts changelog
 
+## 0.12.0 — 2026-12-30
+
+- **Crossed 401 unique ISO-639-3 languages (72 clean studio + 329 zero-eSpeak MMS long-tail across 343 script/dialect varieties; 449 total registered voices, `voices-v8`):**
+  - **Completed ALL 22 official Eighth Schedule Indian languages in clean studio quality (`ai4bharat/Rasa`, CC-BY-4.0, 48 kHz studio speech, zero `espeak-ng`, `102,562` params / `~169 KB`):**
+    - `mni-nano` (`mni-rasa-nano`, Manipuri / Meitei, CC-BY-4.0, 2.31 UTMOS)
+    - `brx-nano` (`brx-rasa-nano`, Bodo, CC-BY-4.0, 2.98 UTMOS)
+    - `sat-nano` (`sat-rasa-nano`, Santali, CC-BY-4.0, 2.39 UTMOS)
+  - **+288 new zero-eSpeak MMS long-tail voices (`CC-BY-NC-4.0`, non-commercial)** sharing the single `761 KB` `universal-mms-s128` DSP vocoder (`~180 KB` per language frontend; `287` zero-WASM browser-ready → **`380` unique languages live client-side in browser & Playground**, `1` Python `uroman` voice: `guk-nano`).
+
 ## 0.11.0 — 2026-12-27
 
 - **Nineteen new clean studio ~102k–110k nano voices (`voices-v7`)**, taking flagship studio coverage from **50 → 69 languages** (`71` flagship ~102k–110k nano voices, `103` total registered voices, `24 kHz`, streaming int8 front end + float16 harmonic-plus-noise DSP decoder):
