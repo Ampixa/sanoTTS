@@ -430,6 +430,12 @@ otherwise.
 **[kokopop](https://github.com/tterrasson/kokopop)** — a standalone C++ library
 for running neural TTS from GGUF with no Python, MIT.
 
+**[multimodal.cpp](https://github.com/KittenML/multimodal.cpp)** — a local
+C++ engine for speech, transcription, images, and video, with a CLI, browser
+Playground, and OpenAI-compatible API. Run sanoTTS in one command after
+installation, with concurrent speech requests and the fastest synthesis and
+lowest peak memory in our desktop CPU tests.
+
 If you have built something, open an issue and it goes here.
 
 ## How it works
