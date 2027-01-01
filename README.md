@@ -36,7 +36,7 @@ in the browser via WASM and JavaScript.
     Thai (`th-nano`, non-commercial Vaja tsync2), Danish (`da-nano`), Kannada (`kn-nano`),
     Gujarati (`gu-nano`), Slovenian (`sl-nano`), Sinhala (`si-nano`), Basque (`eu-nano`),
     Bulgarian (`bg-nano`), Catalan (`ca-nano`), Estonian (`et-nano`), Kazakh (`kk-nano`),
-    Swahili (`sw-nano`), Norwegian (`no-nano`), Slovak (`sk-nano`), Lithuanian (`lt-nano`),
+    Swahili (`sw-nano`), Norwegian (`no-nano`), Slovak (`sk-nano`), Lithuanian (`lt-nano`, distilled from Reginutė `lt_LT-reginute1-medium` by [RobertasTa](https://huggingface.co/RobertasTa/lt_LT-reginute1-medium), CC-BY-4.0),
     Xhosa (`xh-nano`), Armenian (`hy-nano`), Tatar (`tt-nano`), Icelandic (`is-nano`),
     Tswana (`tn-nano`), Southern Sotho (`st-nano`), Luxembourgish (`lb-nano`, non-commercial),
     Kurdish (`ku-nano`, non-commercial), Welsh (`cy-nano`), plus 9 `CC-BY-4.0` studio Indian

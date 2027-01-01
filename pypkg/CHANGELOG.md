@@ -12,7 +12,7 @@
 ## 0.11.0 — 2026-12-27
 
 - **Nineteen new clean studio ~102k–110k nano voices (`voices-v7`)**, taking flagship studio coverage from **50 → 69 languages** (`71` flagship ~102k–110k nano voices, `103` total registered voices, `24 kHz`, streaming int8 front end + float16 harmonic-plus-noise DSP decoder):
-  - `lt-nano` (`lt-reginute-nano`, 110,200 params, CC-BY-4.0, 2.89 UTMOS vs 3.64 teacher)
+  - `lt-nano` (`lt-reginute-nano`, 110,200 params, CC-BY-4.0, 2.89 UTMOS vs 3.64 teacher; teacher voice: Reginutė `lt_LT-reginute1-medium` by [RobertasTa](https://huggingface.co/RobertasTa/lt_LT-reginute1-medium))
   - `xh-nano` (`xh-google-nano`, 110,143 params, CC-BY-SA-4.0, 2.78 UTMOS vs 3.34 teacher)
   - `hy-nano` (`hy-gor-nano`, 109,630 params, GPL-2.0, 2.74 UTMOS vs 3.24 teacher)
   - `tt-nano` (`tt-issai-nano`, 110,143 params, CC-BY-4.0, 2.72 UTMOS vs 3.73 teacher)
